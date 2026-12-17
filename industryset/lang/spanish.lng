@@ -1,0 +1,61 @@
+##grflangid 0x04
+##plural 0
+STR_ERR_OFFSHORE            :...debe construirse en el mar, a entre 12 y 64 casillas de la costa
+STR_ERR_NOT_IN_CANAL        :...no se puede construir en un canal
+STR_ERR_FISH_FARM_BAY       :...debe construirse en una bahía resguardada a menos de 40 casillas de un pueblo, con su base en la costa
+STR_IND_arable_farm             :Granja agrícola
+STR_STATION_arable_farm         :Campos de {STRING}
+STR_IND_mixed_farm              :Granja mixta
+STR_STATION_mixed_farm          :Granja de {STRING}
+STR_IND_dairy_farm              :Granja lechera
+STR_STATION_dairy_farm          :Prados de {STRING}
+STR_IND_cotton_farm             :Plantación de algodón
+STR_STATION_cotton_farm         :Algodonales de {STRING}
+STR_IND_greenhouse              :Invernadero
+STR_STATION_greenhouse          :Invernaderos de {STRING}
+STR_IND_fishing_grounds         :Caladero
+STR_STATION_fishing_grounds     :Caladero de {STRING}
+STR_IND_fish_farm               :Piscifactoría
+STR_STATION_fish_farm           :Piscifactoría de {STRING}
+STR_IND_bug_farm                :Granja de bugos
+STR_STATION_bug_farm            :Granja de bugos de {STRING}
+STR_IND_bakery                  :Panificadora
+STR_STATION_bakery              :Panificadora de {STRING}
+STR_IND_dairy                   :Central lechera
+STR_STATION_dairy               :Central lechera de {STRING}
+STR_IND_abattoir                :Matadero
+STR_STATION_abattoir            :Matadero de {STRING}
+STR_IND_oil_wells               :Pozos de petróleo
+STR_STATION_oil_wells           :Campo petrolífero de {STRING}
+STR_IND_oil_refinery            :Refinería
+STR_STATION_oil_refinery        :Refinería de {STRING}
+STR_IND_coal_mine               :Mina de carbón
+STR_STATION_coal_mine           :Hullera de {STRING}
+STR_IND_power_station           :Central eléctrica
+STR_STATION_power_station       :Central eléctrica de {STRING}
+STR_IND_forest                  :Bosque
+STR_STATION_forest              :Montes de {STRING}
+STR_IND_iron_ore_mine           :Mina de hierro
+STR_STATION_iron_ore_mine       :Minas de {STRING}
+STR_IND_steel_mill              :Acería
+STR_STATION_steel_mill          :Altos Hornos de {STRING}
+STR_IND_sand_pit                :Cantera de arena
+STR_STATION_sand_pit            :Canteras de {STRING}
+STR_IND_sand_bank               :Banco de arena
+STR_STATION_sand_bank           :Banco de arena de {STRING}
+STR_IND_offshore_platform       :Plataforma petrolífera
+STR_STATION_offshore_platform   :Plataforma de {STRING}
+STR_IND_glass_works             :Fábrica de vidrio
+STR_STATION_glass_works         :Vidrieras de {STRING}
+STR_IND_textile_mill            :Fábrica textil
+STR_STATION_textile_mill        :Hilaturas de {STRING}
+STR_IND_plastics_plant          :Planta de plásticos
+STR_STATION_plastics_plant      :Plásticos de {STRING}
+STR_IND_clothing_factory        :Fábrica de ropa
+STR_STATION_clothing_factory    :Confecciones de {STRING}
+STR_IND_furniture_factory       :Fábrica de muebles
+STR_STATION_furniture_factory   :Muebles de {STRING}
+STR_IND_household_goods_factory :Fábrica de menaje
+STR_STATION_household_goods_factory:Fábrica de {STRING}
+STR_IND_pharma_lab              :Laboratorio farmacéutico
+STR_STATION_pharma_lab          :Laboratorios de {STRING}

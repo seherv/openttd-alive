@@ -1,0 +1,2 @@
+Cut from Road Hog 1.4.1 by andythenorth and others, GPL v2 (LICENSE.txt), github.com/andythenorth/road-hog at f5d7999,
+by vehicleset/tools/road_hog_trams.py.

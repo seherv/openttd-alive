@@ -1,0 +1,39 @@
+// FIRS's own ground tiles, which its sprite layouts name by type. ANIM keeps FIRS's animated palette colours moving.
+spriteset(firs_ground_asphalt, "build/firs/ground.png") { [80, 10, 64, 31, -31, 0, ANIM] }
+spriteset(firs_ground_gravel, "build/firs/ground.png") { [150, 10, 64, 31, -31, 0, ANIM] }
+// The same grounds in the calmer colours of the yards that draw from calm_sheet.py's copies.
+spriteset(calm_asphalt, "build/calm/50/ground.png") { [80, 10, 64, 31, -31, 0, ANIM] }
+spriteset(calm_gravel, "build/calm/35/ground.png") { [150, 10, 64, 31, -31, 0, ANIM] }
+
+// Temp registers 0 to 3 say whether the NE, NW, SE and SW edges get a fence: not beside the same industry, a station or
+// an object, as FIRS draws them.
+switch (FEAT_INDUSTRYTILES, SELF, fences, [
+	STORE_TEMP(!nearby_tile_is_same_industry(-1, 0) && nearby_tile_class(-1, 0) != TILE_CLASS_STATION && nearby_tile_class(-1, 0) != TILE_CLASS_OBJECTS, 0),
+	STORE_TEMP(!nearby_tile_is_same_industry(0, -1) && nearby_tile_class(0, -1) != TILE_CLASS_STATION && nearby_tile_class(0, -1) != TILE_CLASS_OBJECTS, 1),
+	STORE_TEMP(!nearby_tile_is_same_industry(0, 1) && nearby_tile_class(0, 1) != TILE_CLASS_STATION && nearby_tile_class(0, 1) != TILE_CLASS_OBJECTS, 2),
+	STORE_TEMP(!nearby_tile_is_same_industry(1, 0) && nearby_tile_class(1, 0) != TILE_CLASS_STATION && nearby_tile_class(1, 0) != TILE_CLASS_OBJECTS, 3),
+]) {
+	return 0;
+}
+
+// An industry tile drawing sprite layout `name`, its accepted cargos one macro holding [[label, eighths], ...]. Saves
+// keep tiles by ID, so IDs never change: tools/firs_import.py hands out 0-199, the set's own art takes 200 up, and the
+// Makefile fails on a repeat. The substitute's land or water check stays, so a tile of an industry built on water
+// must stand on water.
+#define INDUSTRY_TILE(name, id, accepts) \
+	switch (FEAT_INDUSTRYTILES, SELF, name##_graphics, fences()) { name; } \
+	item(FEAT_INDUSTRYTILES, name##_tile, id) { \
+		property { \
+			substitute: 0; \
+			special_flags: 0; \
+			accepted_cargos: accepts; \
+		} \
+		graphics { name##_graphics; } \
+	}
+
+// A sprite layout for the set's own art: spriteset name##_set over a base set ground sprite.
+#define OWN_LAYOUT(name, ground_sprite) \
+	spritelayout name { \
+		ground { sprite: ground_sprite; } \
+		building { sprite: name##_set; zextent: 32; hide_sprite: construction_state < 3; recolour_mode: RECOLOUR_REMAP; palette: PALETTE_USE_DEFAULT; } \
+	}

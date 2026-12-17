@@ -1,0 +1,23 @@
+[package]
+name = "openttd-alive-launcher"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ab_glyph = "0.2"
+arboard = { version = "3", default-features = false, features = ["wayland-data-control"] }
+launcher-core.workspace = true
+png = "0.18"
+softbuffer = "0.4"
+ttf-parser = "0.25"
+winit = "0.30"
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_UI_WindowsAndMessaging"] }

@@ -1,0 +1,18 @@
+// Container homes: stacked freight containers a town puts up at its edge for residents a company cleared out of their
+// homes (DESIGN.md Displaced residents). Probability 0 and protected, so only the engine lays them and only it takes
+// them down. 16 people a tile, near the 19 an ITL home holds on average, so a cleared home needs about one tile. The
+// four variants are drawn at random so a block is not one stack repeated.
+QUARTER_SPRITE(container_0, CONTAINERS, 0)
+QUARTER_SPRITE(container_1, CONTAINERS, 1)
+QUARTER_SPRITE(container_2, CONTAINERS, 2)
+QUARTER_SPRITE(container_3, CONTAINERS, 3)
+
+#define CONTAINER_BADGES ["peeps_role/home", "peeps_role/container_home"]
+#define CONTAINER_CARGOS [[PASS, 4], [MAIL, 1]]
+#define CONTAINER_HOUSE(house, id) \
+	QUARTER_HOUSE(house, id, 6, HOUSE_SIZE_1X1, bitmask(HOUSE_FLAG_PROTECTED), 16, 4, 40, 60, 0, CONTAINER, \
+		CONTAINER_BADGES, CONTAINER_CARGOS, house)
+CONTAINER_HOUSE(container_0, 52)
+CONTAINER_HOUSE(container_1, 53)
+CONTAINER_HOUSE(container_2, 54)
+CONTAINER_HOUSE(container_3, 55)

@@ -1,0 +1,40 @@
+##grflangid 0x04
+STR_STORE_village_shop      :Colmado
+STR_STORE_grocery           :Ultramarinos
+STR_STORE_cafe              :Cafetería
+STR_STORE_petrol_station    :Gasolinera
+STR_STORE_general_store     :Bazar
+STR_STORE_school            :Colegio
+STR_STORE_service_station   :Estación de servicio
+STR_STORE_restaurant        :Restaurante
+STR_STORE_supermarket       :Supermercado
+STR_STORE_department_store  :Grandes almacenes
+STR_STORE_secondary_school  :Instituto
+STR_STORE_clinic            :Centro de salud
+STR_STORE_hospital          :Hospital
+STR_STORE_builders_yard     :Almacén de obra
+STR_STORE_builders_merchant :Materiales de construcción
+STR_STORE_university        :Universidad
+STR_STORE_church            :Iglesia
+STR_STORE_village_hall      :Casa consistorial
+STR_STORE_village_post_office :Estafeta de correos
+STR_STORE_village_library   :Biblioteca y hogar social
+STR_STORE_town_hall         :Ayuntamiento
+STR_STORE_post_office       :Oficina de correos
+STR_STORE_library           :Biblioteca
+STR_STORE_police_station    :Comisaría
+STR_STORE_fire_station      :Parque de bomberos
+STR_STORE_offices           :Oficinas
+STR_STORE_city_hall         :Palacio municipal
+STR_STORE_main_post_office  :Central de correos
+STR_STORE_central_library   :Biblioteca central
+STR_STORE_police_headquarters :Jefatura de policía
+STR_STORE_office_block      :Torre de oficinas
+STR_STORE_office_tower      :Torre acristalada
+STR_STORE_office_complex    :Complejo de oficinas
+STR_STORE_office_building   :Edificio de oficinas
+STR_STORE_business_centre   :Centro de negocios
+
+STR_HOTEL_GUESTHOUSE        :Pensión
+STR_HOTEL_TOWN              :Hotel
+STR_HOTEL_RESORT            :Gran Hotel

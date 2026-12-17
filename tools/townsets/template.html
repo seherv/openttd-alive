@@ -1,0 +1,171 @@
+<title>Town Set Trial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column, tables and pictures full column width, dense rows. */
+:root {
+	--bg: #e6e9e2;
+	--surface: #f0f2ec;
+	--fg: #252a22;
+	--muted: #5c6556;
+	--rule: #c6ccbf;
+	--accent: #3c6a55;
+	--home: #9c4f3a;
+	--home-bg: #ecd9d1;
+	--work: #36638a;
+	--work-bg: #d4e0ea;
+	--none-bg: #dde0d8;
+	--font-head: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+	--font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--bg: #1e221d; --surface: #262b25; --fg: #dbe1d4; --muted: #98a190; --rule: #3a4136; --accent: #86b89f;
+		--home: #dd917a; --home-bg: #3d2a24; --work: #8bb2d4; --work-bg: #233343; --none-bg: #30352d;
+		color-scheme: dark;
+	}
+}
+:root[data-theme="dark"] {
+	--bg: #1e221d; --surface: #262b25; --fg: #dbe1d4; --muted: #98a190; --rule: #3a4136; --accent: #86b89f;
+	--home: #dd917a; --home-bg: #3d2a24; --work: #8bb2d4; --work-bg: #233343; --none-bg: #30352d;
+	color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--font-body); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: 20px; padding-block: 28px 56px; display: grid; gap: 40px; }
+@media (max-width: 600px) { .wrap { padding-inline: 16px; } }
+h1, h2, h3 { font-family: var(--font-head); font-weight: 600; text-wrap: balance; margin: 0; letter-spacing: 0.01em; }
+h1 { font-size: 1.45rem; }
+h2 { font-size: 1.2rem; }
+h3 { font-size: 1rem; }
+p { margin: 0; max-width: 68ch; }
+header { display: grid; gap: 8px; }
+.lede { color: var(--muted); }
+section { display: grid; gap: 14px; min-width: 0; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 10px; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+thead th { font-family: var(--font-head); font-weight: 600; font-size: 0.95rem; border-bottom-color: var(--fg); }
+table.stats { min-width: 640px; }
+table.stats td { font-family: var(--font-data); font-size: 0.88rem; }
+table.stats tbody th { font-weight: 500; }
+.note { display: block; color: var(--muted); font-weight: 400; font-size: 0.82rem; }
+ul.findings { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; max-width: 76ch; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tabs button {
+	height: 30px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface);
+	color: var(--fg); font: 500 0.88rem var(--font-body); cursor: pointer;
+}
+.tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.tabs button:focus-visible, .shot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+figure { margin: 0; display: grid; gap: 8px; min-width: 0; }
+figcaption { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.9rem; color: var(--muted); }
+figcaption b { color: var(--fg); font-weight: 600; }
+.home-t { color: var(--home); }
+.work-t { color: var(--work); }
+.shot { border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; cursor: zoom-in; background: var(--surface); }
+.shot img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.shot.full { overflow: auto; cursor: zoom-out; max-height: 80vh; }
+.shot.full img { width: auto; max-width: none; }
+.hint { font-size: 0.82rem; color: var(--muted); }
+.minis { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.mini img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; image-rendering: pixelated; }
+.mini figcaption { justify-content: space-between; }
+.mini figcaption span { font-family: var(--font-data); font-size: 0.82rem; }
+.cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 24px; align-items: start; }
+.catcol { gap: 8px; }
+table.cat { font-size: 0.86rem; }
+table.cat td, table.cat th { padding: 3px 6px; }
+.num { text-align: right; font-family: var(--font-data); }
+.chip { display: inline-block; min-width: 3.4em; text-align: center; padding: 0 6px; border-radius: 3px; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.03em; }
+.chip.home { color: var(--home); background: var(--home-bg); }
+.chip.work { color: var(--work); background: var(--work-bg); }
+.chip.none { color: var(--muted); background: var(--none-bg); }
+ol.open { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; max-width: 76ch; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+
+<div class="wrap">
+	<header>
+		<h1>Town Set Trial</h1>
+		<p class="lede">Vanilla houses, ITL Houses 2.3 and Central European Towns 0.8.1 on our JGR build. Same 512 by 512 map and seed, start year 1950, 20 years with 4 AIs serving towns, peeps off. Homes and jobs follow the draft split in the building lists at the bottom.</p>
+	</header>
+
+	<section aria-labelledby="h-numbers">
+		<h2 id="h-numbers">Homes and jobs</h2>
+		<div class="scroll"><table class="stats">{{STATS}}</table></div>
+		<ul class="findings">
+			<li>Vanilla towns have more jobs than residents, because office blocks hold up to 250 people. With the split, a vanilla city could never staff its own offices.</li>
+			<li>ITL and CET land near half a job per resident, close to real countries. ITL gets there by rule: an office only appears once the town has enough homes for its workers.</li>
+			<li>Small homes hold 12 to 15 people in every set, two to four times a real house. Flats and apartment blocks hold 40 to 100, which is about right.</li>
+			<li>The house set barely changes how much of the map towns use. JGR's growth settings do: buildings go from under 2% of the land to about 8%, with twice the towns and cities of 11,000 (ITL) and 25,000 (CET). See Map use.</li>
+		</ul>
+	</section>
+
+	<section aria-labelledby="h-towns">
+		<h2 id="h-towns">Largest town in each run</h2>
+		<div class="tabs" role="tablist" aria-label="Town set">{{TABS}}</div>
+		{{PANELS}}
+		<p class="hint">Click the picture to see it at actual size, click again to fit.</p>
+	</section>
+
+	<section aria-labelledby="h-map">
+		<h2 id="h-map">Map use</h2>
+		<p>Whole map, one pixel per tile, towns in dark red. The faster growth runs use JGR's settings: more towns, one town in two a city, very fast growth and bigger starting cities.</p>
+		<div class="minis">{{MINIMAPS}}</div>
+		{{GROW}}
+	</section>
+
+	<section aria-labelledby="h-roles">
+		<h2 id="h-roles">Buildings by role</h2>
+		<p>Draft roles by look. ITL's own office rule counts the same buildings as homes: cottages, old houses, houses, town houses and both kinds of flats. Each is the number of people one building holds.</p>
+		<div class="cats">{{CATALOGUES}}</div>
+	</section>
+
+	<section aria-labelledby="h-open">
+		<h2 id="h-open">Open questions</h2>
+		<ol class="open">
+			<li>Tall apartment blocks (Flats, Small block of flats, CET's Apartment Building) stay homes. Flats alone hold 39% of ITL's residents. Their vanilla art looks close to office towers, which an own set can fix with balconies on one and glass on the other.</li>
+			<li>Mixed buildings. CET's city blocks (Shops and Offices, Shops, Apartments and Shops) show shopfronts with flats or offices above, and hold 39% of all people in the faster growth CET run. Counted as workplaces by the shopfront, that run has 1.73 jobs per resident. Counting a quarter of each as jobs and the rest as homes brings it to 0.52. ITL has few of these.</li>
+			<li>Switch passenger distribution on automatically when peeps exist. With manual distribution nobody rides.</li>
+		</ol>
+	</section>
+</div>
+
+<script>
+(() => {
+	const tabs = [...document.querySelectorAll('[role="tab"]')];
+	const select = (tab) => {
+		for (const t of tabs) {
+			const on = t === tab;
+			t.setAttribute('aria-selected', String(on));
+			t.tabIndex = on ? 0 : -1;
+			document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+		}
+	};
+	tabs.forEach((tab, i) => {
+		tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
+		tab.addEventListener('click', () => select(tab));
+		tab.addEventListener('keydown', (e) => {
+			if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+			const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+			select(next);
+			next.focus();
+		});
+	});
+	for (const shot of document.querySelectorAll('.shot')) {
+		shot.tabIndex = 0;
+		shot.setAttribute('role', 'button');
+		shot.title = 'Show at actual size';
+		const toggle = () => {
+			const full = shot.classList.toggle('full');
+			shot.title = full ? 'Fit to width' : 'Show at actual size';
+		};
+		shot.addEventListener('click', toggle);
+		shot.addEventListener('keydown', (e) => {
+			if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+		});
+	}
+})();
+</script>

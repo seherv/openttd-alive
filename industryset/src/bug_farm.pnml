@@ -1,0 +1,21 @@
+// The bug farm draws our Gemini sheet (art/bugfarm) on base set concrete, with the cells and offsets DESIGN.md "Bug farm sprites" records.
+#define BUGFARM_SHEET "../art/bugfarm/bugfarm_sprites.png"
+
+spriteset(bug_farm_shed_set, BUGFARM_SHEET) { [10, 60, 64, 51, -31, -20] }
+spriteset(bug_farm_cages_set, BUGFARM_SHEET) { [80, 60, 64, 40, -31, -9] }
+spriteset(bug_farm_crates_set, BUGFARM_SHEET) { [150, 60, 64, 31, -31, 0] }
+
+OWN_LAYOUT(bug_farm_shed, GROUNDSPRITE_CONCRETE)
+OWN_LAYOUT(bug_farm_cages, GROUNDSPRITE_CONCRETE)
+OWN_LAYOUT(bug_farm_crates, GROUNDSPRITE_CONCRETE)
+INDUSTRY_TILE(bug_farm_shed, 200, BUG_FARM_ACCEPTS)
+INDUSTRY_TILE(bug_farm_cages, 201, BUG_FARM_ACCEPTS)
+INDUSTRY_TILE(bug_farm_crates, 202, BUG_FARM_ACCEPTS)
+
+// DESIGN.md and the cut script's previews count x down to the right, where the game counts y, so their (1,0) shed is (0,1) here.
+tilelayout bug_farm_layout {
+	0, 0: bug_farm_shed_tile;
+	0, 1: bug_farm_shed_tile;
+	1, 0: bug_farm_cages_tile;
+	1, 1: bug_farm_crates_tile;
+}

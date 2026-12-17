@@ -1,0 +1,57 @@
+// The roles the engine reads off a house, the look that tells a store's village, town and city versions apart (DESIGN.md
+// Town needs, own house set), the kind of a quarter house (DESIGN.md Quarter tiles and backyards) and the side a row
+// or hall fronts. Each class badge gives its badges a heading in the house picker.
+#define BADGE(id, text, str) \
+	item(FEAT_BADGES, badge_##id) { \
+		property { \
+			label: text; \
+			name: string(str); \
+			flags: 0; \
+		} \
+	}
+
+BADGE(role, "peeps_role", STR_BADGE_ROLE)
+BADGE(home, "peeps_role/home", STR_BADGE_HOME)
+BADGE(workplace, "peeps_role/workplace", STR_BADGE_WORKPLACE)
+BADGE(home_above_shop, "peeps_role/home_above_shop", STR_BADGE_HOME_ABOVE_SHOP)
+BADGE(hotel, "peeps_role/hotel", STR_BADGE_HOTEL)
+BADGE(sight, "peeps_role/sight", STR_BADGE_SIGHT)
+BADGE(grocery, "peeps_role/grocery", STR_BADGE_GROCERY)
+BADGE(restaurant, "peeps_role/restaurant", STR_BADGE_RESTAURANT)
+BADGE(gas_station, "peeps_role/gas_station", STR_BADGE_GAS_STATION)
+BADGE(general_store, "peeps_role/general_store", STR_BADGE_GENERAL_STORE)
+BADGE(school, "peeps_role/school", STR_BADGE_SCHOOL)
+BADGE(hospital, "peeps_role/hospital", STR_BADGE_HOSPITAL)
+BADGE(builders_yard, "peeps_role/builders_yard", STR_BADGE_BUILDERS_YARD)
+BADGE(university, "peeps_role/university", STR_BADGE_UNIVERSITY)
+BADGE(church, "peeps_role/church", STR_BADGE_CHURCH)
+BADGE(town_hall, "peeps_role/town_hall", STR_BADGE_TOWN_HALL)
+BADGE(post_office, "peeps_role/post_office", STR_BADGE_POST_OFFICE)
+BADGE(library, "peeps_role/library", STR_BADGE_LIBRARY)
+BADGE(police, "peeps_role/police", STR_BADGE_POLICE)
+BADGE(fire_station, "peeps_role/fire_station", STR_BADGE_FIRE_STATION)
+BADGE(offices, "peeps_role/offices", STR_BADGE_OFFICES)
+BADGE(container_home, "peeps_role/container_home", STR_BADGE_CONTAINER_HOME)
+
+BADGE(look, "peeps_look", STR_BADGE_LOOK)
+BADGE(look_village, "peeps_look/village", STR_BADGE_LOOK_VILLAGE)
+BADGE(look_town, "peeps_look/town", STR_BADGE_LOOK_TOWN)
+BADGE(look_city, "peeps_look/city", STR_BADGE_LOOK_CITY)
+
+BADGE(quarter, "peeps_quarter", STR_BADGE_QUARTER)
+BADGE(quarter_warehouse, "peeps_quarter/warehouse", STR_BADGE_QUARTER_WAREHOUSE)
+BADGE(quarter_works, "peeps_quarter/works", STR_BADGE_QUARTER_WORKS)
+BADGE(quarter_row, "peeps_quarter/row", STR_BADGE_QUARTER_ROW)
+BADGE(quarter_backyard, "peeps_quarter/backyard", STR_BADGE_QUARTER_BACKYARD)
+BADGE(quarter_allotment, "peeps_quarter/allotment", STR_BADGE_QUARTER_ALLOTMENT)
+BADGE(quarter_pitch, "peeps_quarter/pitch", STR_BADGE_QUARTER_PITCH)
+
+BADGE(front, "peeps_front", STR_BADGE_FRONT)
+BADGE(front_ne, "peeps_front/ne", STR_BADGE_FRONT_NE)
+BADGE(front_se, "peeps_front/se", STR_BADGE_FRONT_SE)
+BADGE(front_sw, "peeps_front/sw", STR_BADGE_FRONT_SW)
+BADGE(front_nw, "peeps_front/nw", STR_BADGE_FRONT_NW)
+
+// The people of a building past the 255 a house tile holds, read off its north tile in place of its population.
+BADGE(people, "peeps_people", STR_BADGE_PEOPLE)
+BADGE(people_375, "peeps_people/375", STR_BADGE_PEOPLE_375)

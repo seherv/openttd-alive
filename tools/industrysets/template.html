@@ -1,0 +1,217 @@
+<title>Industry Set Scouting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* A field guide: a sticky need bar, a coverage ledger, then galleries of sprites on grass wells. */
+:root {
+	--bg: #e5e8df;
+	--surface: #f2f3ee;
+	--ink: #22281f;
+	--muted: #59624f;
+	--rule: #cbd1c2;
+	--well: #6f8b53;
+	--accent: #85550f;
+	--ok: #2d6a31;
+	--ok-bg: #d8e7d1;
+	--warn: #855400;
+	--warn-bg: #f0e1c0;
+	--no: #8b4134;
+	--no-bg: #ece0da;
+	--info: #3a587a;
+	--info-bg: #d9e2ec;
+	--display: "Archivo", "Arial Narrow", Arial, sans-serif;
+	--body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--mono: "IBM Plex Mono", ui-monospace, "DejaVu Sans Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--bg: #1c201a; --surface: #252a22; --ink: #dce1d4; --muted: #9ba493; --rule: #394034; --well: #5b7444;
+		--accent: #d9a54a; --ok: #8fc581; --ok-bg: #233420; --warn: #e2b45c; --warn-bg: #3a2f17; --no: #e2917f; --no-bg: #3b241e;
+		--info: #9dbbe0; --info-bg: #1f2b38; color-scheme: dark;
+	}
+}
+:root[data-theme="dark"] {
+	--bg: #1c201a; --surface: #252a22; --ink: #dce1d4; --muted: #9ba493; --rule: #394034; --well: #5b7444;
+	--accent: #d9a54a; --ok: #8fc581; --ok-bg: #233420; --warn: #e2b45c; --warn-bg: #3a2f17; --no: #e2917f; --no-bg: #3b241e;
+	--info: #9dbbe0; --info-bg: #1f2b38; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font: 14px/1.5 var(--body); }
+.page { max-width: 1480px; margin: 0 auto; padding-inline: 20px; padding-block: 0 48px; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--display); font-stretch: 85%; text-wrap: balance; margin: 0; }
+h1 { font-size: 1.55rem; font-weight: 650; letter-spacing: 0.01em; }
+h2 { font-size: 1.2rem; font-weight: 650; }
+h3 { font-size: 0.98rem; font-weight: 600; }
+p { margin: 0; }
+
+.intro { display: grid; gap: 8px; padding-block: 28px 18px; max-width: 78ch; }
+.intro p { color: var(--muted); }
+
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule);
+	display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: space-between; padding-block: 8px; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.bar nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
+.bar nav a:hover { color: var(--accent); }
+.filter { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.filter button { font: inherit; font-size: 13px; color: var(--muted); background: var(--surface); border: 0; padding: 4px 10px; height: 28px; cursor: pointer; }
+.filter button + button { border-left: 1px solid var(--rule); }
+.filter button[aria-pressed="true"] { color: var(--ink); background: var(--bg); font-weight: 600; }
+
+section { padding-block: 26px 4px; display: grid; gap: 14px; }
+section > header { display: grid; gap: 4px; max-width: 86ch; }
+section > header p { color: var(--muted); }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
+.matrix { border-collapse: collapse; width: 100%; min-width: 1060px; font-size: 13px; }
+.matrix th, .matrix td { padding: 6px 8px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.matrix thead th { font-family: var(--display); font-stretch: 85%; font-weight: 600; color: var(--muted); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+.matrix tbody th { font-weight: 600; white-space: nowrap; }
+.matrix tbody th a { color: var(--ink); text-decoration: none; }
+.matrix tbody th a:hover { color: var(--accent); }
+.matrix small { display: block; color: var(--muted); font-weight: 400; font-size: 11.5px; line-height: 1.35; margin-top: 2px; }
+.matrix tbody tr:last-child > * { border-bottom: 0; }
+.mark { display: inline-block; min-width: 34px; text-align: center; font: 500 11.5px/18px var(--mono); border-radius: 4px; padding-inline: 4px; }
+.mark.yes { color: var(--ok); background: var(--ok-bg); }
+.mark.part { color: var(--warn); background: var(--warn-bg); }
+.mark.no { color: var(--muted); opacity: 0.55; }
+.mark.unknown { color: var(--info); background: var(--info-bg); }
+
+.gaps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 10px 28px; }
+.gaps li { display: grid; gap: 2px; border-left: 3px solid var(--no); padding-left: 10px; }
+.gaps span { color: var(--muted); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.well { display: grid; place-items: center; background: var(--well); border: 0; padding: 14px; min-height: 180px; cursor: zoom-in; overflow: hidden; }
+.art { max-width: 100%; height: auto; }
+.pixel { image-rendering: pixelated; }
+.body { display: grid; gap: 6px; padding: 10px 12px 12px; align-content: start; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12.5px; }
+.source { color: var(--muted); }
+.ready { font-size: 11.5px; font-weight: 500; border-radius: 4px; padding: 0 6px; line-height: 19px; }
+.ready.ready { color: var(--ok); background: var(--ok-bg); }
+.ready.convert { color: var(--warn); background: var(--warn-bg); }
+.ready.dev, .ready.concept { color: var(--info); background: var(--info-bg); }
+.ready.mockup { color: var(--accent); box-shadow: inset 0 0 0 1px var(--rule); }
+.note { color: var(--muted); font-size: 13px; }
+.file { display: flex; gap: 12px; font-size: 12.5px; color: var(--muted); }
+.empty { color: var(--muted); font-style: italic; }
+
+.sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 12px; }
+.set { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; display: grid; gap: 8px; align-content: start; min-width: 0; scroll-margin-top: 60px; }
+.set dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 14px; margin: 0; font-size: 12.5px; }
+.set dt { color: var(--muted); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; }
+.set dd { margin: 0; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.thumbs { display: flex; flex-wrap: wrap; gap: 8px; }
+.thumb { border: 1px solid var(--rule); border-radius: 4px; padding: 4px; background: var(--bg); cursor: zoom-in; max-width: 100%; }
+.thumb img { display: block; max-height: 120px; max-width: 100%; width: auto; }
+
+.also { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.also li { display: grid; grid-template-columns: minmax(170px, max-content) 1fr; gap: 2px 16px; align-items: baseline; }
+.also .thumbs { grid-column: 2; }
+@media (max-width: 560px) { .also li { grid-template-columns: 1fr; } .also .thumbs { grid-column: 1; } }
+
+dialog { border: 1px solid var(--rule); border-radius: 8px; padding: 0; background: var(--surface); color: var(--ink); width: min(96vw, 1600px); max-height: 92vh; }
+dialog::backdrop { background: rgb(20 24 18 / 0.7); }
+.zoom-head { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--rule); position: sticky; top: 0; background: var(--surface); }
+.zoom-head p { color: var(--muted); font-size: 13px; }
+.zoom-head button { font: inherit; font-size: 13px; color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; height: 28px; padding: 0 12px; cursor: pointer; }
+.zoom-body { overflow: auto; max-height: calc(92vh - 60px); background: var(--well); padding: 16px; }
+.zoom-body img { display: block; margin: 0 auto; max-width: none; height: auto; }
+</style>
+
+<div class="page">
+<header class="intro">
+<h1>Industry Set Scouting</h1>
+<p>{{COUNT}} pictures of industries and shops that could stock the town needs: bread, dairy or soy milk, a protein, a vegetable, fuel and medical supplies. They come from OpenTTD sets and from Simutrans paks whose art could be converted. Researched 5 October 2026.</p>
+<p>OpenTTD sprite sheets are doubled and pak192.Comic is shrunk to two thirds, so one tile is about 128 px wide in those and in pak128. Docs renders and screenshots stay at their own size. Click any picture to see it full size.</p>
+</header>
+
+<div class="bar">
+<nav aria-label="Sections"><a href="#bugfarm">Bug farm looks</a><a href="#greenhouse">Greenhouse looks</a><a href="#coverage">Coverage</a><a href="#gaps">Gaps</a>{{NAV}}<a href="#sets">Sets</a></nav>
+<div class="filter" role="group" aria-label="Show pictures">
+<button type="button" data-filter="all" aria-pressed="true" title="Show every picture">All</button>
+<button type="button" data-filter="ready" aria-pressed="false" title="Only art already in an OpenTTD set">OpenTTD ready</button>
+<button type="button" data-filter="convert" aria-pressed="false" title="Only Simutrans art that needs converting">Needs converting</button>
+<button type="button" data-filter="unreleased" aria-pressed="false" title="Only unreleased and concept work">Unreleased</button>
+</div>
+</div>
+
+{{MOCKUPS}}
+
+<section id="coverage">
+<header><h2>Coverage</h2><p>How each set covers the needs. Yes means a working chain or ready art, part means a piece of it. Notes say which piece.</p></header>
+{{MATRIX}}
+</section>
+
+<section id="gaps">
+<header><h2>Gaps</h2><p>Needs that no set or pak covers. These are the pieces the own set has to draw or adapt.</p></header>
+<ul class="gaps">{{GAPS}}</ul>
+</section>
+
+{{SECTIONS}}
+
+<section id="sets">
+<header><h2>Sets</h2><p>What each source is, with links to download pages, docs and repositories.</p></header>
+<div class="sets">{{SETS}}</div>
+<h3>Also checked</h3>
+{{ALSO}}
+</section>
+</div>
+
+<dialog id="zoom" aria-labelledby="zoom-title">
+<div class="zoom-head"><div><h3 id="zoom-title"></h3><p id="zoom-source"></p></div><div class="filter-free"><a id="zoom-link" href="#" target="_blank" rel="noopener">Source file</a> <button type="button" id="zoom-close" title="Close (Esc)">Close</button></div></div>
+<div class="zoom-body"><img id="zoom-img" alt=""></div>
+</dialog>
+
+<script>
+(() => {
+	const dialog = document.getElementById("zoom");
+	const img = document.getElementById("zoom-img");
+	const open = (button) => {
+		img.src = button.dataset.src;
+		img.style.width = button.dataset.width + "px";
+		img.alt = button.dataset.title;
+		img.classList.toggle("pixel", !!button.querySelector(".pixel"));
+		document.getElementById("zoom-title").textContent = button.dataset.title;
+		document.getElementById("zoom-source").textContent = button.dataset.source;
+		document.getElementById("zoom-link").href = button.dataset.link;
+		dialog.showModal();
+	};
+	document.addEventListener("click", (event) => {
+		const button = event.target.closest(".well, .thumb");
+		if (button) open(button);
+	});
+	document.getElementById("zoom-close").addEventListener("click", () => dialog.close());
+	dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+
+	const buttons = document.querySelectorAll(".filter button");
+	const apply = (filter) => {
+		buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === filter)));
+		document.querySelectorAll(".card").forEach((card) => {
+			const ready = card.dataset.ready;
+			const shown = filter === "all" || ready === "mockup" || ready === filter || (filter === "unreleased" && (ready === "dev" || ready === "concept"));
+			card.hidden = !shown;
+		});
+		document.querySelectorAll("section.need").forEach((section) => {
+			const any = section.querySelector(".card:not([hidden])");
+			let empty = section.querySelector(".empty");
+			if (!any && !empty) {
+				empty = document.createElement("p");
+				empty.className = "empty";
+				empty.textContent = "Nothing for this need under this filter.";
+				section.appendChild(empty);
+			}
+			if (empty) empty.hidden = !!any;
+		});
+		try { localStorage.setItem("indsets-filter", filter); } catch {}
+	};
+	buttons.forEach((b) => b.addEventListener("click", () => apply(b.dataset.filter)));
+	let saved = "all";
+	try { saved = localStorage.getItem("indsets-filter") || "all"; } catch {}
+	apply(saved);
+})();
+</script>

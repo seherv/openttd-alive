@@ -1,0 +1,22 @@
+// Written by tools/depot_art/depot_art.py, rerun it instead of editing.
+// (Info version 32)
+// Escapes: 2+ 2- 2< 2> 2u< 2u> 2/ 2% 2u/ 2u% 2* 2& 2| 2^ 2sto = 2s 2rst = 2r 2psto 2ror = 2rot 2cmp 2ucmp 2<< 2u>> 2>>
+// Escapes: 71 70 7= 7! 7< 7> 7G 7g 7gG 7GG 7gg 7c 7C
+// Escapes: D= = DR D+ = DF D- = DC Du* = DM D* = DnF Du<< = DnC D<< = DO D& D| Du/ D/ Du% D%
+// Format: spritenum imagefile depth xpos ypos xsize ysize xrel yrel zoom flags
+    0 sprites/depot_art.png 8bpp    4    4   20   17  -13   -7 normal
+    1 sprites/depot_art.png 8bpp   28    4   19   16   -5   -6 normal
+    2 sprites/depot_art.png 8bpp   51    4   52   43  -51  -28 normal
+    3 sprites/depot_art.png 8bpp  107    4   52   43    1  -28 normal
+    4 sprites/depot_art.png 8bpp  163    4   52   43  -51  -28 normal
+    5 sprites/depot_art.png 8bpp  219    4   52   43    1  -28 normal
+    6 sprites/depot_art.png 8bpp  275    4   46   36  -43  -23 normal
+    7 sprites/depot_art.png 8bpp  325    4   46   36   -1  -23 normal
+    8 sprites/depot_art.png 8bpp  375    4   46   36  -43  -23 normal
+    9 sprites/depot_art.png 8bpp  425    4   46   36   -1  -23 normal
+   10 sprites/depot_art.png 8bpp  475    4   54   56  -53  -41 normal
+   11 sprites/depot_art.png 8bpp  533    4   55   61    0  -46 normal
+   12 sprites/depot_art.png 8bpp  592    4   54   61  -53  -46 normal
+   13 sprites/depot_art.png 8bpp  650    4   55   57    0  -41 normal
+   14 sprites/depot_art.png 8bpp  709    4   38   18   -5   13 normal
+   15 sprites/depot_art.png 8bpp  751    4   36   18  -31   13 normal

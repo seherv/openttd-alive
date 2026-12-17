@@ -1,0 +1,65 @@
+// Hotels (DESIGN.md Hotels): a guesthouse, a town hotel and a resort hotel, one sheet cut by
+// tools/industrysets/quarter_tiles.py. The engine makes a third of a hotel's people its staff and the rest its beds.
+// It counts the north tile only. It builds a hotel only in a town that turns trips away for full beds.
+QUARTER_SPRITE(guesthouse, HOTELS, 0)
+QUARTER_SPRITE(town_hotel_n, HOTELS, 1)
+QUARTER_SPRITE(town_hotel_e, HOTELS, 2)
+QUARTER_SPRITE(resort_n, HOTELS, 3)
+QUARTER_SPRITE(resort_e, HOTELS, 4)
+QUARTER_SPRITE(resort_w, HOTELS, 5)
+QUARTER_SPRITE(resort_s, HOTELS, 6)
+
+switch (FEAT_HOUSES, SELF, town_hotel_tile, house_tile) {
+	HOUSE_TILE_EAST: town_hotel_e;
+	town_hotel_n;
+}
+
+switch (FEAT_HOUSES, SELF, resort_tile, house_tile) {
+	HOUSE_TILE_EAST: resort_e;
+	HOUSE_TILE_WEST: resort_w;
+	HOUSE_TILE_SOUTH: resort_s;
+	resort_n;
+}
+
+// Every seen wall of a hotel is a front, since growth places it facing any street. The front badge names the entrance
+// side, read by no engine rule yet.
+#define HOTEL_BADGES ["peeps_role/hotel", "peeps_front/sw"]
+#define HOTEL_HOUSE(house, id, substitute_id, house_size, flags, people, mail, removal, impact, zones, chance, kind, cargo_list, art, badge_list) \
+	item(FEAT_HOUSES, hotel_##house, id, house_size) { \
+		property { \
+			substitute: substitute_id; \
+			building_flags: flags; \
+			years_available: [0, 65535]; \
+			population: people; \
+			mail_multiplier: mail; \
+			accepted_cargos: cargo_list; \
+			local_authority_impact: impact; \
+			removal_cost_multiplier: removal; \
+			name: string(STR_HOTEL_##kind); \
+			availability_mask: [zones, bitmask(CLIMATE_TEMPERATE)]; \
+			probability: chance; \
+			minimum_lifetime: 0; \
+			badges: badge_list; \
+		} \
+		graphics { art; } \
+	}
+
+// The guesthouse: 18 people, 12 beds and 6 staff, a family Gasthof that fits any town zone. It copies the original town
+// houses (06) but for its people.
+#define GUESTHOUSE_CARGOS [[PASS, 4], [MAIL, 1]]
+HOTEL_HOUSE(guesthouse, 56, 6, HOUSE_SIZE_1X1, 0, 18, 12, 80, 80, ALL_TOWNZONES, 1, GUESTHOUSE, GUESTHOUSE_CARGOS, guesthouse,
+	HOTEL_BADGES)
+// The town hotel copies the original hotel (07): 140 people, 93 beds and 47 staff. It stands in every zone but
+// TOWNZONE_EDGE, since the inner zones alone left a big town short of beds. The default zone setting has no outer
+// suburb.
+#define TOWN_HOTEL_ZONES bitmask(TOWNZONE_CENTRE, TOWNZONE_INNER_SUBURB, TOWNZONE_OUTER_SUBURB, TOWNZONE_OUTSKIRT)
+#define TOWN_HOTEL_CARGOS [[PASS, 6], [MAIL, 1]]
+HOTEL_HOUSE(town_hotel, 57, 7, HOUSE_SIZE_1X2, 0, 140, 22, 180, 150, TOWN_HOTEL_ZONES, 1, TOWN, TOWN_HOTEL_CARGOS,
+	town_hotel_tile, HOTEL_BADGES)
+// The resort hotel: probability 0 and protected, so growth and renewal never build or remove it. Only a resort's
+// promenade builds it. A tile holds at most 255 people and the engine refuses people on the other tiles, so the
+// peeps_people badge gives the engine its 375 people: 250 beds and 125 staff.
+#define RESORT_CARGOS [[PASS, 8], [MAIL, 2]]
+#define RESORT_BADGES ["peeps_role/hotel", "peeps_front/sw", "peeps_people/375"]
+HOTEL_HOUSE(resort, 59, 40, HOUSE_SIZE_2X2, bitmask(HOUSE_FLAG_PROTECTED), 255, 30, 250, 300, ALL_TOWNZONES, 0, RESORT,
+	RESORT_CARGOS, resort_tile, RESORT_BADGES)

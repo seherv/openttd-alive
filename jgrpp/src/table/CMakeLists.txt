@@ -1,0 +1,57 @@
+add_subdirectory(settings)
+
+add_files(
+    airport_defaults.h
+    airport_movement.h
+    airporttile_ids.h
+    airporttiles.h
+    animcursors.h
+    autorail.h
+    bridge_land.h
+    build_industry.h
+    cargo_const.h
+    clear_land.h
+    company_face.h
+    control_codes.h
+    darklight_colours.h
+    elrail_data.h
+    engines.h
+    genland.h
+    heightmap_colours.h
+    industry_land.h
+    landscape_sprite.h
+    motorway_piece_casts.h
+    motorway_sprite_count.h
+    newgrf_debug_data.h
+    object_land.h
+    palette_convert.h
+    palettes.h
+    pricebase.h
+    railtypes.h
+    road_bend_bands.h
+    road_half_piece_lanes.h
+    road_land.h
+    road_piece_bands.h
+    road_piece_strips.h
+    roadtypes.h
+    roadveh_movement.h
+    settings_compat.h
+    signal_data.h
+    sprites.h
+    station_land.h
+    strgen_tables.h
+    string_colours.h
+    town_land.h
+    townname.h
+    track_data.h
+    track_land.h
+    train_cmd.h
+    tree_land.h
+    unicode.h
+    water_land.h
+)
+
+add_files(
+    opengl_shader.h
+    CONDITION OPENGL_FOUND
+)

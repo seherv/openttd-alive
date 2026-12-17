@@ -1,0 +1,7 @@
+Cut by aircraftset/tools/cut_aircraft.py, GPL v3 (LICENSE.txt).
+
+Aircraft from World Airliners Set (WAS), github.com/RvP93/WorldAirlinersSet at 17836bf, the source of WAS 0.1 on BaNaNaS
+carried on. Most original graphics by PikkaBird. Graphics artists: Beardie, EXTSpotter, Faddypainter, Frank, RvP93, Dimme,
+Simozzz, Trainboy2004, Firzafp. Graphics contributions: Mega, seandasheep, DrMilzbrand, Vlad, quetuouk, Eoin, Buckethead,
+Giles, Giovanne, Toni_SI. Coders: Beardie, DJNekkid, Frank, Yorick, Faddypainter, RvP93, Aras, Audigex. The turboprop sounds
+av_turbogo.wav and av_landturbo.wav are WAS's.

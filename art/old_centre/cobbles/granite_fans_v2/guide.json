@@ -1,0 +1,142 @@
+{
+ "0": [
+  160,
+  36
+ ],
+ "1": [
+  736,
+  36
+ ],
+ "2": [
+  1312,
+  36
+ ],
+ "3": [
+  1888,
+  36
+ ],
+ "4": [
+  160,
+  316
+ ],
+ "5": [
+  736,
+  316
+ ],
+ "6": [
+  1312,
+  316
+ ],
+ "7": [
+  1888,
+  316
+ ],
+ "8": [
+  160,
+  596
+ ],
+ "9": [
+  736,
+  596
+ ],
+ "10": [
+  1312,
+  596
+ ],
+ "15": [
+  1888,
+  596
+ ],
+ "16": [
+  160,
+  876
+ ],
+ "17": [
+  736,
+  876
+ ],
+ "18": [
+  1312,
+  876
+ ],
+ "diagonal:piece upper diagonal diagonal": [
+  160,
+  36
+ ],
+ "diagonal:piece lower diagonal diagonal": [
+  736,
+  36
+ ],
+ "diagonal:piece left diagonal diagonal": [
+  1312,
+  36
+ ],
+ "diagonal:piece right diagonal diagonal": [
+  1888,
+  36
+ ],
+ "diagonal:bent half 0 lower": [
+  160,
+  316
+ ],
+ "diagonal:bent half 0 left": [
+  736,
+  316
+ ],
+ "diagonal:bent half 1 upper": [
+  1312,
+  316
+ ],
+ "diagonal:bent half 1 left": [
+  1888,
+  316
+ ],
+ "diagonal:bent half 2 upper": [
+  160,
+  596
+ ],
+ "diagonal:bent half 2 right": [
+  736,
+  596
+ ],
+ "diagonal:bent half 3 lower": [
+  1312,
+  596
+ ],
+ "diagonal:bent half 3 right": [
+  1888,
+  596
+ ],
+ "diagonal:v end upper 0": [
+  160,
+  876
+ ],
+ "diagonal:v end upper 1": [
+  736,
+  876
+ ],
+ "diagonal:v end lower 0": [
+  1312,
+  876
+ ],
+ "diagonal:v end lower 1": [
+  1888,
+  876
+ ],
+ "diagonal:v end left 0": [
+  160,
+  1156
+ ],
+ "diagonal:v end left 1": [
+  736,
+  1156
+ ],
+ "diagonal:v end right 0": [
+  1312,
+  1156
+ ],
+ "diagonal:v end right 1": [
+  1888,
+  1156
+ ]
+}

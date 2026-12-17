@@ -1,0 +1,8 @@
+Cut by trainset/tools/cut_trains.py, GPL v2 or later (LICENSE.txt).
+
+Engines, wagons and coaches from 2cc Trains In NML 3.1, github.com/Transportman/2ccts at e6e097f (tag 3.1). Copyright (C) 2014
+2cc Trains In NML team. Graphics: Voyager One; from the original 2cc Trainset: Emperor Jake, Purno, Voyager One, DanMacK,
+Colossal404, trainboy2004, uzurpator. Code: Transportman.
+
+The livestock wagon from OpenGFX+ Trains 0.3.0, github.com/openttdcoop/ogfx-trains at 7de023e (tag 0.3.0). Temperate rail
+wagons: DanMacK, Uzurpator, Zephyris, molace. Code: Ingo von Borstel (planetmaker), Terkhen.

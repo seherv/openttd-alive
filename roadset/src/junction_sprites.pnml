@@ -1,0 +1,15 @@
+// Written by tools/roadset/junction_sprites.py plain, rerun it instead of editing.
+replace paved_junctions(1315, "../art/road_junctions/plain/sprites.png") {
+	[4, 4, 64, 31, -31, 0]
+	[72, 4, 64, 31, -31, 0]
+	[140, 4, 64, 31, -31, 0]
+	[208, 4, 64, 31, -31, 0]
+	[276, 4, 64, 31, -31, 0]
+}
+replace grass_junctions(1334, "../art/road_junctions/plain/sprites.png") {
+	[344, 4, 64, 31, -31, 0]
+	[412, 4, 64, 31, -31, 0]
+	[480, 4, 64, 31, -31, 0]
+	[548, 4, 64, 31, -31, 0]
+	[616, 4, 64, 31, -31, 0]
+}

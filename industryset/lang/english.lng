@@ -1,0 +1,164 @@
+##grflangid 0x01
+##plural 0
+STR_GRF_NAME                :openttd-alive industries
+STR_GRF_DESC                :Industries for the openttd-alive people mod, temperate only. Replaces the default industries.{}Industry art and cargo icons from FIRS by andythenorth and contributors, the rest made for this set. GPL v2.
+STR_ERR_TEMPERATE_ONLY      :works in temperate only
+STR_BADGE_PEEPS             :Production
+STR_BADGE_ANY_INPUT         :Runs on any one input
+STR_BADGE_ROUND_THE_CLOCK   :Works round the clock
+STR_BADGE_TWO_SHIFTS        :Works two shifts
+STR_ERR_NEAR_COAST          :...must be built within 16 tiles of the coast
+STR_ERR_OFFSHORE            :...must be built in the sea, 12 to 64 tiles from the coast
+STR_ERR_NOT_IN_CANAL        :...cannot be built in a canal
+STR_ERR_FISH_FARM_BAY       :...must be built in a sheltered bay within 40 tiles of a town, with its shore base on the coast
+
+STR_CARGO_GOOD              :Household Goods
+STR_CARGO_GOOD_ONE          :Household Goods
+STR_CARGO_GOOD_QTY          :{COMMA} crate{P "" s} of household goods
+STR_CARGO_GOOD_ABBR         :{TINYFONT}HG
+STR_CARGO_LVST_QTY          :{WEIGHT} of livestock
+STR_CARGO_BEAN              :Soybeans
+STR_CARGO_BEAN_ONE          :Soybeans
+STR_CARGO_BEAN_QTY          :{WEIGHT} of soybeans
+STR_CARGO_BEAN_ABBR         :{TINYFONT}SB
+STR_CARGO_BUGS              :Bugos
+STR_CARGO_BUGS_ONE          :Bugo
+STR_CARGO_BUGS_QTY          :{WEIGHT} of bugos
+STR_CARGO_BUGS_ABBR         :{TINYFONT}BG
+STR_CARGO_MILK              :Milk
+STR_CARGO_MILK_ONE          :Milk
+STR_CARGO_MILK_QTY          :{VOLUME} of milk
+STR_CARGO_MILK_ABBR         :{TINYFONT}MK
+STR_CARGO_EGGS              :Eggs
+STR_CARGO_EGGS_ONE          :Eggs
+STR_CARGO_EGGS_QTY          :{WEIGHT} of eggs
+STR_CARGO_EGGS_ABBR         :{TINYFONT}EG
+STR_CARGO_WOOL              :Wool
+STR_CARGO_WOOL_ONE          :Wool
+STR_CARGO_WOOL_QTY          :{COMMA} bale{P "" s} of wool
+STR_CARGO_WOOL_ABBR         :{TINYFONT}WL
+STR_CARGO_FICR              :Cotton
+STR_CARGO_FICR_ONE          :Cotton
+STR_CARGO_FICR_QTY          :{WEIGHT} of cotton
+STR_CARGO_FICR_ABBR         :{TINYFONT}CT
+STR_CARGO_VEG_              :Vegetables
+STR_CARGO_VEG__ONE          :Vegetables
+STR_CARGO_VEG__QTY          :{WEIGHT} of vegetables
+STR_CARGO_VEG__ABBR         :{TINYFONT}VG
+STR_CARGO_FISH              :Fish
+STR_CARGO_FISH_ONE          :Fish
+STR_CARGO_FISH_QTY          :{WEIGHT} of fish
+STR_CARGO_FISH_ABBR         :{TINYFONT}FS
+STR_CARGO_BRED              :Bread
+STR_CARGO_BRED_ONE          :Bread
+STR_CARGO_BRED_QTY          :{WEIGHT} of bread
+STR_CARGO_BRED_ABBR         :{TINYFONT}BR
+STR_CARGO_DAIR              :Dairy
+STR_CARGO_DAIR_ONE          :Dairy
+STR_CARGO_DAIR_QTY          :{WEIGHT} of dairy
+STR_CARGO_DAIR_ABBR         :{TINYFONT}DA
+STR_CARGO_MEAT              :Meat
+STR_CARGO_MEAT_ONE          :Meat
+STR_CARGO_MEAT_QTY          :{WEIGHT} of meat
+STR_CARGO_MEAT_ABBR         :{TINYFONT}MT
+STR_CARGO_SLOP              :Slop
+STR_CARGO_SLOP_ONE          :Slop
+STR_CARGO_SLOP_QTY          :{WEIGHT} of slop
+STR_CARGO_SLOP_ABBR         :{TINYFONT}SP
+STR_CARGO_PETR              :Fuel
+STR_CARGO_PETR_ONE          :Fuel
+STR_CARGO_PETR_QTY          :{VOLUME} of fuel
+STR_CARGO_PETR_ABBR         :{TINYFONT}FU
+STR_CARGO_CHEM              :Chemicals
+STR_CARGO_CHEM_ONE          :Chemicals
+STR_CARGO_CHEM_QTY          :{VOLUME} of chemicals
+STR_CARGO_CHEM_ABBR         :{TINYFONT}CH
+STR_CARGO_SAND              :Sand
+STR_CARGO_SAND_ONE          :Sand
+STR_CARGO_SAND_QTY          :{WEIGHT} of sand
+STR_CARGO_SAND_ABBR         :{TINYFONT}SA
+STR_CARGO_GLAS              :Glass
+STR_CARGO_GLAS_ONE          :Glass
+STR_CARGO_GLAS_QTY          :{WEIGHT} of glass
+STR_CARGO_GLAS_ABBR         :{TINYFONT}GL
+STR_CARGO_TEXT              :Textiles
+STR_CARGO_TEXT_ONE          :Textiles
+STR_CARGO_TEXT_QTY          :{WEIGHT} of textiles
+STR_CARGO_TEXT_ABBR         :{TINYFONT}TX
+STR_CARGO_PLAS              :Plastics
+STR_CARGO_PLAS_ONE          :Plastics
+STR_CARGO_PLAS_QTY          :{WEIGHT} of plastics
+STR_CARGO_PLAS_ABBR         :{TINYFONT}PL
+STR_CARGO_RUBR              :Rubber
+STR_CARGO_RUBR_ONE          :Rubber
+STR_CARGO_RUBR_QTY          :{VOLUME} of rubber
+STR_CARGO_RUBR_ABBR         :{TINYFONT}RB
+STR_CARGO_CLTH              :Clothes
+STR_CARGO_CLTH_ONE          :Clothes
+STR_CARGO_CLTH_QTY          :{COMMA} crate{P "" s} of clothes
+STR_CARGO_CLTH_ABBR         :{TINYFONT}CL
+STR_CARGO_FURN              :Furniture
+STR_CARGO_FURN_ONE          :Furniture
+STR_CARGO_FURN_QTY          :{COMMA} crate{P "" s} of furniture
+STR_CARGO_FURN_ABBR         :{TINYFONT}FN
+STR_CARGO_MEDS              :Medical Supplies
+STR_CARGO_MEDS_ONE          :Medical Supplies
+STR_CARGO_MEDS_QTY          :{COMMA} crate{P "" s} of medical supplies
+STR_CARGO_MEDS_ABBR         :{TINYFONT}MD
+
+STR_IND_arable_farm             :Arable Farm
+STR_STATION_arable_farm         :{STRING} Fields
+STR_IND_mixed_farm              :Mixed Farm
+STR_STATION_mixed_farm          :{STRING} Farm
+STR_IND_dairy_farm              :Dairy Farm
+STR_STATION_dairy_farm          :{STRING} Pastures
+STR_IND_cotton_farm             :Cotton Farm
+STR_STATION_cotton_farm         :{STRING} Cotton Fields
+STR_IND_greenhouse              :Greenhouse
+STR_STATION_greenhouse          :{STRING} Greenhouses
+STR_IND_fishing_grounds         :Fishing Grounds
+STR_STATION_fishing_grounds     :{STRING} Fishing Grounds
+STR_IND_fish_farm               :Fish Farm
+STR_STATION_fish_farm           :{STRING} Fish Farm
+STR_IND_bug_farm                :Bugo Farm
+STR_STATION_bug_farm            :{STRING} Bugo Farm
+STR_IND_bakery                  :Bakery
+STR_STATION_bakery              :{STRING} Bakery
+STR_IND_dairy                   :Dairy
+STR_STATION_dairy               :{STRING} Dairy
+STR_IND_abattoir                :Abattoir
+STR_STATION_abattoir            :{STRING} Abattoir
+STR_IND_oil_wells               :Oil Wells
+STR_STATION_oil_wells           :{STRING} Oilfield
+STR_IND_oil_refinery            :Oil Refinery
+STR_STATION_oil_refinery        :{STRING} Refinery
+STR_IND_coal_mine               :Coal Mine
+STR_STATION_coal_mine           :{STRING} Colliery
+STR_IND_power_station           :Power Station
+STR_STATION_power_station       :{STRING} Power Station
+STR_IND_forest                  :Forest
+STR_STATION_forest              :{STRING} Woods
+STR_IND_iron_ore_mine           :Iron Ore Mine
+STR_STATION_iron_ore_mine       :{STRING} Mines
+STR_IND_steel_mill              :Steel Mill
+STR_STATION_steel_mill          :{STRING} Steelworks
+STR_IND_sand_pit                :Sand Pit
+STR_STATION_sand_pit            :{STRING} Sand Pit
+STR_IND_sand_bank               :Sand Bank
+STR_STATION_sand_bank           :{STRING} Sand Bank
+STR_IND_offshore_platform       :Offshore Platform
+STR_STATION_offshore_platform   :{STRING} Offshore
+STR_IND_glass_works             :Glass Works
+STR_STATION_glass_works         :{STRING} Glassworks
+STR_IND_textile_mill            :Textile Mill
+STR_STATION_textile_mill        :{STRING} Mills
+STR_IND_plastics_plant          :Plastics Plant
+STR_STATION_plastics_plant      :{STRING} Plastics Works
+STR_IND_clothing_factory        :Clothing Factory
+STR_STATION_clothing_factory    :{STRING} Clothing Works
+STR_IND_furniture_factory       :Furniture Factory
+STR_STATION_furniture_factory   :{STRING} Furniture Works
+STR_IND_household_goods_factory :Household Goods Factory
+STR_STATION_household_goods_factory:{STRING} Works
+STR_IND_pharma_lab              :Pharma Lab
+STR_STATION_pharma_lab          :{STRING} Labs

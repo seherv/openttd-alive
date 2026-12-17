@@ -1,0 +1,112 @@
+echo "== click"
+peeps_motorway try stub 40 30 40 36
+peeps_diagroad build 40 33 40 33 right
+peeps_diagroad info 40 33
+echo "== crossed"
+peeps_motorway try stub 60 30 60 36
+peeps_diagroad build 58 31 62 35 right
+peeps_diagroad info 60 33
+peeps_diagroad info 60 34
+echo "== crossed_far_side_removed"
+peeps_diagroad remove 61 34 62 35 right
+peeps_diagroad info 60 33
+peeps_diagroad info 60 34
+echo "== crossed_near_side_removed"
+peeps_diagroad remove 58 31 59 33 right
+peeps_diagroad info 60 33
+echo "== branch"
+peeps_diagroad build 80 30 82 32 right
+peeps_diagroad build 81 31 79 33 upper
+peeps_diagroad info 80 31
+echo "== branch_removed"
+peeps_diagroad remove 80 32 79 33 upper
+peeps_diagroad info 80 31
+echo "== straight_over_run_end"
+peeps_diagroad build 120 30 122 32 right
+peeps_motorway try stub 122 32 126 32
+peeps_diagroad nubs take
+peeps_diagroad info 122 32
+peeps_diagroad info 121 32
+echo "== depot_over_stub"
+peeps_motorway try stub 140 30 140 36
+peeps_motorway try stub 141 34 142 34
+peeps_motorway try roadremovesouth 141 34
+peeps_diagroad build 138 31 140 34 right
+peeps_diagroad info 140 34
+peeps_motorway try roaddepot 141 34 140 34
+peeps_diagroad nubs take
+peeps_diagroad info 140 34
+echo "== lone_click"
+peeps_motorway try clear 180 33
+companies
+peeps_diagroad build 180 33 180 33 right
+companies
+peeps_diagroad info 180 33
+echo "== drag_stops_short"
+peeps_motorway try clear 98 31
+peeps_motorway try clear 98 32
+peeps_motorway try clear 99 32
+peeps_motorway try clear 99 33
+peeps_motorway try stub 100 30 100 36
+peeps_motorway try roaddepot 101 34 101 35
+companies
+peeps_diagroad build 98 31 102 35 right
+companies
+peeps_diagroad info 99 33
+peeps_diagroad info 100 33
+peeps_diagroad info 100 34
+echo "== drag_to_the_road"
+peeps_motorway try stub 200 30 200 36
+peeps_diagroad build 198 31 200 33 right
+peeps_diagroad info 200 33
+echo "== bend_waits_on_next"
+peeps_motorway try stub 220 30 220 35
+peeps_motorway try roadremove 220 35 220 35
+peeps_motorway try oneway 221 32 221 37
+peeps_diagroad build 220 34 222 36 left
+peeps_diagroad info 220 34
+peeps_diagroad info 221 34
+echo "== bend_waits_oneway"
+peeps_motorway try stub 40 60 40 65
+peeps_motorway try roadremove 40 65 40 65
+peeps_motorway try stub 41 62 41 67
+peeps_diagroad oneway 40 64 42 66 left
+peeps_diagroad info 40 64
+peeps_diagroad info 41 64
+echo "== bend_into_road_end"
+peeps_motorway try townroad 81 64 82 64
+peeps_motorway try stub 80 60 80 65
+peeps_motorway try roadremove 80 65 80 65
+peeps_motorway try oneway 81 65 84 65
+peeps_diagroad build 80 64 82 66 left
+peeps_diagroad info 80 64
+peeps_diagroad info 81 64
+echo "== bend_half_end_back"
+peeps_motorway try stub 160 60 160 64
+peeps_motorway try oneway 161 62 161 67
+peeps_diagroad build 160 64 162 66 left
+peeps_diagroad info 160 64
+echo "== bend_beside_pair"
+peeps_motorway try oneway 120 60 120 65
+peeps_motorway try roadremove 120 65 120 65
+peeps_diagroad build 121 64 123 66 left
+peeps_diagroad build 120 64 122 66 left
+peeps_diagroad info 120 64
+peeps_diagroad info 121 64
+echo "== bend_tram_next"
+peeps_motorway try stub 200 60 200 64
+peeps_motorway try tram 201 64 203 64
+peeps_diagroad build 200 64 202 66 left
+peeps_diagroad info 200 64
+echo "== bend_after_pair"
+peeps_diagroad build 220 60 222 62 left
+peeps_diagroad build 219 60 220 60 left
+peeps_motorway try oneway 220 61 220 62
+peeps_motorway try roadremove 220 62 220 62
+peeps_diagroad build 220 61 218 63 upper
+peeps_diagroad info 220 61
+echo "== kept"
+peeps_motorway try stub 160 30 160 36
+peeps_diagroad nubs keep
+peeps_diagroad build 160 33 160 33 right
+peeps_diagroad info 160 33

@@ -1,0 +1,36 @@
+// The greenhouse draws the Gemini sheet (art/greenhouse): the FIRS shed on concrete and polytunnels on bare land, as
+// DESIGN.md "Greenhouse sprites" records.
+#define GREENHOUSE_SHEET "../art/greenhouse/greenhouse_sprites.png"
+
+spriteset(greenhouse_tunnels_set, GREENHOUSE_SHEET) { [10, 60, 64, 37, -31, -6] }
+spriteset(greenhouse_shed_set, GREENHOUSE_SHEET) { [80, 60, 64, 51, -31, -20] }
+
+OWN_LAYOUT(greenhouse_tunnels, GROUNDSPRITE_CLEARED)
+OWN_LAYOUT(greenhouse_shed, GROUNDSPRITE_CONCRETE)
+INDUSTRY_TILE(greenhouse_tunnels, 203, GREENHOUSE_ACCEPTS)
+INDUSTRY_TILE(greenhouse_shed, 204, GREENHOUSE_ACCEPTS)
+
+// Small, middle and large sites. The engine starts a site's output from its tile count, half the table rate on the
+// small one and 1.5 times on the large (DESIGN.md Industry size at a glance).
+tilelayout greenhouse_small_layout {
+	0, 0: greenhouse_shed_tile;
+	1, 0: greenhouse_tunnels_tile;
+}
+
+tilelayout greenhouse_layout {
+	0, 0: greenhouse_shed_tile;
+	0, 1: greenhouse_tunnels_tile;
+	1, 0: greenhouse_tunnels_tile;
+	1, 1: greenhouse_tunnels_tile;
+}
+
+tilelayout greenhouse_large_layout {
+	0, 0: greenhouse_shed_tile;
+	0, 1: greenhouse_tunnels_tile;
+	1, 0: greenhouse_tunnels_tile;
+	1, 1: greenhouse_tunnels_tile;
+	2, 0: greenhouse_tunnels_tile;
+	2, 1: greenhouse_tunnels_tile;
+}
+
+#define GREENHOUSE_LAYOUTS [greenhouse_small_layout, greenhouse_layout, greenhouse_large_layout]

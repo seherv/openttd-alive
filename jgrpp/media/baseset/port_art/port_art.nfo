@@ -1,0 +1,42 @@
+// Written by tools/ports/port_grf.py, rerun it instead of editing.
+// (Info version 32)
+// Escapes: 2+ 2- 2< 2> 2u< 2u> 2/ 2% 2u/ 2u% 2* 2& 2| 2^ 2sto = 2s 2rst = 2r 2psto 2ror = 2rot 2cmp 2ucmp 2<< 2u>> 2>>
+// Escapes: 71 70 7= 7! 7< 7> 7G 7g 7gG 7GG 7gg 7c 7C
+// Escapes: D= = DR D+ = DF D- = DC Du* = DM D* = DnF Du<< = DnC D<< = DO D& D| Du/ D/ Du% D%
+// Format: spritenum imagefile depth xpos ypos xsize ysize xrel yrel zoom flags
+    0 sprites/port_art.png 8bpp    4    4   64   31  -31    0 normal
+    1 sprites/port_art.png 8bpp   72    4   64   31  -31    0 normal
+    2 sprites/port_art.png 8bpp  140    4   64   31  -31    0 normal
+    3 sprites/port_art.png 8bpp  208    4   64   31  -31    0 normal
+    4 sprites/port_art.png 8bpp  276    4   64   31  -31    0 normal
+    5 sprites/port_art.png 8bpp  344    4   33   26    0   15 normal
+    6 sprites/port_art.png 8bpp  381    4   33   26  -32   15 normal
+    7 sprites/port_art.png 8bpp  418    4   64   31  -31    0 normal
+    8 sprites/port_art.png 8bpp  486    4   64   31  -31    0 normal
+    9 sprites/port_art.png 8bpp  554    4   60   36  -29   -7 normal
+   10 sprites/port_art.png 8bpp  618    4   61   36  -30   -7 normal
+   11 sprites/port_art.png 8bpp  683    4   29   18  -30    8 normal
+   12 sprites/port_art.png 8bpp  716    4   29   18    2    8 normal
+   13 sprites/port_art.png 8bpp  749    4   86   81  -28  -49 normal
+   14 sprites/port_art.png 8bpp  839    4   87   69  -28  -39 normal
+   15 sprites/port_art.png 8bpp  930    4   85   69  -57  -39 normal
+   16 sprites/port_art.png 8bpp 1019    4   86   81  -58  -50 normal
+   17 sprites/port_art.png 8bpp 1109    4   45   50  -23  -22 normal
+   18 sprites/port_art.png 8bpp 1158    4   44   56  -24  -29 normal
+   19 sprites/port_art.png 8bpp 1206    4   45   58  -22  -31 normal
+   20 sprites/port_art.png 8bpp 1255    4   44   51  -20  -22 normal
+   21 sprites/port_art.png 8bpp 1303    4   49   35  -28   -4 normal
+   22 sprites/port_art.png 8bpp 1356    4   48   36  -28   -9 normal
+   23 sprites/port_art.png 8bpp 1408    4   49   36  -20   -9 normal
+   24 sprites/port_art.png 8bpp 1461    4   47   35  -19   -4 normal
+   25 sprites/port_art.png 8bpp 1512    4   59   45  -29  -14 normal
+   26 sprites/port_art.png 8bpp 1575    4   58   44  -28  -14 normal
+   27 sprites/port_art.png 8bpp 1637    4   58   45  -29  -14 normal
+   28 sprites/port_art.png 8bpp 1699    4   58   45  -29  -14 normal
+   29 sprites/port_art.png 8bpp 1761    4   20   20    0    0 normal
+   30 sprites/port_art.png 8bpp 1785    4   20   20    0    0 normal
+   31 sprites/port_art.png 8bpp 1809    4   20   20    0    0 normal
+   32 sprites/port_art.png 8bpp 1833    4   20   20    0    0 normal
+   33 sprites/port_art.png 8bpp 1857    4   20   20    0    0 normal
+   34 sprites/port_art.png 8bpp 1881    4   20   20    0    0 normal
+   35 sprites/port_art.png 8bpp 1905    4   20   20    0    0 normal

@@ -1,0 +1,146 @@
+// Default temperate slots keep the cargos this set uses with their base set names, and PASS in particular, which peeps
+// find by its town effect. Valuables is the one default cargo no industry in this set makes.
+disable_item(FEAT_CARGOS, 10, 10);
+
+// A cargo's icon, cut from sheets with one cell per slot (tools/cargoicons/cargo_icons.py). A window picks the size that
+// fits its text.
+#define ICON(label, slot) \
+	spriteset(cargoicon_##label) { [slot * 18, 0, 18, 18, 0, 0, NOCROP, "gfx/cargo_icons.png"] } \
+	alternative_sprites(cargoicon_##label, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP) { [slot * 18, 0, 18, 18, 0, 0, NOCROP, "gfx/cargo_icons_18.png"] } \
+	alternative_sprites(cargoicon_##label, ZOOM_LEVEL_IN_2X, BIT_DEPTH_32BPP) { [slot * 36, 0, 36, 36, 0, 0, NOCROP, "gfx/cargo_icons_36.png"] } \
+	alternative_sprites(cargoicon_##label, ZOOM_LEVEL_OUT_2X, BIT_DEPTH_32BPP) { [slot * 9, 0, 9, 9, 0, 0, NOCROP, "gfx/cargo_icons_9.png"] }
+
+#define DEFAULT_CARGO_ICON(label, slot) \
+	ICON(label, slot) \
+	item(FEAT_CARGOS, cargo_##label, slot) { \
+		property { sprite: NEW_CARGO_SPRITE; } \
+		graphics { cargoicon_##label; } \
+	}
+
+DEFAULT_CARGO_ICON(PASS, 0)
+DEFAULT_CARGO_ICON(COAL, 1)
+DEFAULT_CARGO_ICON(MAIL, 2)
+DEFAULT_CARGO_ICON(OIL_, 3)
+DEFAULT_CARGO_ICON(LVST, 4)
+DEFAULT_CARGO_ICON(GOOD, 5)
+DEFAULT_CARGO_ICON(GRAI, 6)
+DEFAULT_CARGO_ICON(WOOD, 7)
+DEFAULT_CARGO_ICON(IORE, 8)
+DEFAULT_CARGO_ICON(STEL, 9)
+
+// Food, farm produce, raw milk, fuel and goods count in 100 kg or 100 L (DESIGN.md Demand model, Units), through a x10
+// capacity multiplier, so a vanilla 20 t truck holds 200 units. The engine reads such a cargo's weight per 10 units and
+// shows its tonnes and litres in tenths. An original vehicle carries its rated mass in it. A crate is now 100 kg, a
+// fifth of the base game's.
+// Prices follow the money table (DESIGN.md Money), per unit over 30 tiles at the fastest delivery: £4.17 a passenger
+// (£2 times 30/11 over 1.31, so a bus earns the same a tick on the longer peep day and with vehicles driving twice as
+// far a tick, DESIGN.md Longer peep day), £2 a 100 kg or 100 L unit of food, farm produce, raw milk and fuel, £3 a bag
+// of mail, £4 a crate of goods, £6 a crate of medicine, £10 a tonne or 1,000 L of the bulk and industrial cargos.
+// Cotton and wool are farm produce, £20 a tonne and £10 a 500 kg bale. A price_factor pays 10 units over 20 tiles, so
+// it is 20/3 of the table's figure, rounded up so a unit pays the whole figure. Each cargo keeps its time curve.
+
+// The default cargos the table prices.
+item(FEAT_CARGOS, cargo_PASS, 0) { property { price_factor: 27.82; } }
+item(FEAT_CARGOS, cargo_COAL, 1) { property { price_factor: 66.68; } }
+// A bag of mail is a real sack's 12.5 kg (DESIGN.md Vehicle set). Mail counts in tenths like the foods. A bag
+// counted whole weighs at least 62.5 kg, so its weight reads per 10 bags. A unit stays one bag, and windows show bags.
+item(FEAT_CARGOS, cargo_MAIL, 2) {
+	property {
+		weight: 0.125;
+		price_factor: 20.02;
+		capacity_multiplier: 10;
+	}
+}
+item(FEAT_CARGOS, cargo_OIL_, 3) { property { price_factor: 66.68; } }
+item(FEAT_CARGOS, cargo_WOOD, 7) { property { price_factor: 66.68; } }
+item(FEAT_CARGOS, cargo_IORE, 8) { property { price_factor: 66.68; } }
+item(FEAT_CARGOS, cargo_STEL, 9) { property { price_factor: 66.68; } }
+
+// Goods are one of three goods kinds here, so they take the name household goods.
+item(FEAT_CARGOS, cargo_GOOD, 5) {
+	property {
+		type_name: string(STR_CARGO_GOOD);
+		unit_name: string(STR_CARGO_GOOD_ONE);
+		type_abbreviation: string(STR_CARGO_GOOD_ABBR);
+		items_of_cargo: string(STR_CARGO_GOOD_QTY);
+		weight: 1.0;
+		price_factor: 26.68;
+		capacity_multiplier: 10;
+	}
+}
+
+// The base game counts livestock in head of 187.5 kg.
+item(FEAT_CARGOS, cargo_LVST, 4) {
+	property {
+		items_of_cargo: string(STR_CARGO_LVST_QTY);
+		units_of_cargo: TTD_STR_TONS;
+		weight: 1.0;
+		price_factor: 13.35;
+		capacity_multiplier: 10;
+	}
+}
+
+item(FEAT_CARGOS, cargo_GRAI, 6) {
+	property {
+		price_factor: 13.35;
+		capacity_multiplier: 10;
+	}
+}
+
+// A new cargo in a slot of its own, named by the strings STR_CARGO_<label> (plural), _ONE, _QTY and _ABBR. Classes
+// and penalties copy FIRS where it has the cargo. Default temperate trucks and wagons refit by class: coal ones
+// to bulk, oil ones to liquid, goods ones to piece goods or refrigerated without liquid (express counts only for ships
+// and aircraft). Every class set here meets one of those, so the set plays without a vehicle set. Colours are FIRS's
+// by slot. Weight follows the rule above for a x10 cargo, price the money table.
+#define CARGO(label, slot, units, multiplier, weight_t, classes, lower, length, price, colour) \
+	ICON(label, slot) \
+	item(FEAT_CARGOS, cargo_##label, slot) { \
+		property { \
+			number: slot; \
+			cargo_label: #label; \
+			type_name: string(STR_CARGO_##label); \
+			unit_name: string(STR_CARGO_##label##_ONE); \
+			type_abbreviation: string(STR_CARGO_##label##_ABBR); \
+			items_of_cargo: string(STR_CARGO_##label##_QTY); \
+			units_of_cargo: units; \
+			sprite: NEW_CARGO_SPRITE; \
+			weight: weight_t; \
+			is_freight: 1; \
+			cargo_classes: classes; \
+			town_growth_effect: TOWNGROWTH_NONE; \
+			penalty_lowerbound: lower; \
+			single_penalty_length: length; \
+			price_factor: price; \
+			capacity_multiplier: multiplier; \
+			station_list_colour: colour; \
+			cargo_payment_list_colour: colour; \
+		} \
+		graphics { cargoicon_##label; } \
+	}
+
+// Farm and food
+CARGO(BEAN, 11, TTD_STR_TONS, 10, 1.0, bitmask(CC_BULK, CC_COVERED, CC_PIECE_GOODS, CC_POTABLE), 4, 40, 13.35, 186)
+CARGO(BUGS, 12, TTD_STR_TONS, 10, 1.0, bitmask(CC_EXPRESS, CC_PIECE_GOODS, CC_REFRIGERATED, CC_POTABLE), 0, 20, 13.35, 43)
+CARGO(MILK, 13, TTD_STR_LITERS, 10, 1.0, bitmask(CC_EXPRESS, CC_LIQUID, CC_REFRIGERATED, CC_POTABLE), 0, 16, 13.35, 148)
+CARGO(EGGS, 14, TTD_STR_TONS, 10, 1.0, bitmask(CC_EXPRESS, CC_PIECE_GOODS, CC_REFRIGERATED, CC_POTABLE), 0, 20, 13.35, 5)
+CARGO(WOOL, 15, TTD_STR_ITEMS, 1, 0.5, bitmask(CC_PIECE_GOODS, CC_NON_POTABLE), 8, 48, 66.68, 160)
+CARGO(FICR, 16, TTD_STR_TONS, 1, 1.0, bitmask(CC_PIECE_GOODS, CC_COVERED, CC_NON_POTABLE), 8, 48, 133.34, 127)
+CARGO(VEG_, 17, TTD_STR_TONS, 10, 1.0, bitmask(CC_EXPRESS, CC_PIECE_GOODS, CC_COVERED, CC_REFRIGERATED, CC_POTABLE), 0, 26, 13.35, 143)
+CARGO(FISH, 18, TTD_STR_TONS, 10, 1.0, bitmask(CC_EXPRESS, CC_REFRIGERATED, CC_POTABLE), 0, 18, 13.35, 37)
+CARGO(BRED, 19, TTD_STR_TONS, 10, 1.0, bitmask(CC_EXPRESS, CC_PIECE_GOODS, CC_POTABLE), 0, 20, 13.35, 146)
+CARGO(DAIR, 20, TTD_STR_TONS, 10, 1.0, bitmask(CC_EXPRESS, CC_PIECE_GOODS, CC_REFRIGERATED, CC_POTABLE), 0, 16, 13.35, 214)
+CARGO(MEAT, 21, TTD_STR_TONS, 10, 1.0, bitmask(CC_EXPRESS, CC_PIECE_GOODS, CC_REFRIGERATED, CC_POTABLE), 0, 20, 13.35, 8)
+// What a bakery and a dairy have left over, at half of what grain pays.
+CARGO(SLOP, 32, TTD_STR_TONS, 10, 1.0, bitmask(CC_BULK, CC_COVERED, CC_NON_POTABLE), 4, 40, 6.68, 29)
+// Energy and materials. Fuel weighs 0.84 kg a litre, which NML's 1/16 t weight steps round to 0.8125.
+CARGO(PETR, 22, TTD_STR_LITERS, 10, 0.84, bitmask(CC_LIQUID, CC_NON_POTABLE), 18, 255, 13.35, 172)
+CARGO(CHEM, 23, TTD_STR_LITERS, 1, 1.0, bitmask(CC_LIQUID, CC_COVERED, CC_POWDERIZED, CC_PIECE_GOODS, CC_NON_POTABLE), 20, 255, 66.68, 177)
+CARGO(SAND, 24, TTD_STR_TONS, 1, 1.0, bitmask(CC_BULK, CC_COVERED, CC_POWDERIZED, CC_NON_POTABLE), 40, 255, 66.68, 181)
+CARGO(GLAS, 25, TTD_STR_TONS, 1, 1.0, bitmask(CC_PIECE_GOODS, CC_OVERSIZED, CC_NON_POTABLE), 12, 180, 66.68, 194)
+CARGO(TEXT, 26, TTD_STR_TONS, 1, 1.0, bitmask(CC_PIECE_GOODS, CC_NON_POTABLE), 7, 255, 66.68, 168)
+CARGO(PLAS, 27, TTD_STR_TONS, 1, 1.0, bitmask(CC_PIECE_GOODS, CC_LIQUID, CC_COVERED, CC_POWDERIZED, CC_NON_POTABLE), 12, 36, 66.68, 155)
+CARGO(RUBR, 28, TTD_STR_LITERS, 1, 1.0, bitmask(CC_LIQUID, CC_PIECE_GOODS, CC_COVERED, CC_POWDERIZED, CC_NON_POTABLE), 10, 36, 66.68, 210)
+// Goods kinds and medicine
+CARGO(CLTH, 29, TTD_STR_CRATES, 10, 1.0, bitmask(CC_EXPRESS, CC_PIECE_GOODS, CC_NON_POTABLE), 10, 56, 26.68, 169)
+CARGO(FURN, 30, TTD_STR_CRATES, 10, 1.0, bitmask(CC_EXPRESS, CC_PIECE_GOODS, CC_NON_POTABLE), 10, 56, 26.68, 119)
+CARGO(MEDS, 31, TTD_STR_CRATES, 10, 1.0, bitmask(CC_EXPRESS, CC_PIECE_GOODS, CC_REFRIGERATED), 0, 20, 40.01, 26)

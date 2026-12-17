@@ -1,0 +1,38 @@
+// The speed ladder's road types: towns lay Street and their main roads in Road, and only the motorway drag lays Motorway.
+// Each type powers the others, so road vehicles run on all three and a town or player adding road to a tile keeps its type.
+// Street and Motorway draw the base road look until their own sprites. Street draws as Road, so it stays out of the player's
+// Road menu and only towns lay it.
+item(FEAT_ROADTYPES, road_roadtype, 0) {
+	property {
+		label: "ROAD";
+		powered_roadtype_list: ["STRT", "MWAY"];
+		introduces_roadtype_list: ["STRT", "MWAY"];
+		speed_limit: 80 km/h;
+	}
+}
+
+item(FEAT_ROADTYPES, street_roadtype, 1) {
+	property {
+		label: "STRT";
+		name: string(STR_STREET_NAME);
+		autoreplace_text: string(STR_ROAD_AUTOREPLACE);
+		new_engine_text: string(STR_ROAD_NEW_ENGINE);
+		powered_roadtype_list: ["ROAD", "MWAY"];
+		roadtype_flags: bitmask(ROADTYPE_FLAG_TOWN_BUILD, ROADTYPE_FLAG_HIDDEN);
+		speed_limit: 50 km/h;
+	}
+}
+
+item(FEAT_ROADTYPES, motorway_roadtype, 2) {
+	property {
+		label: "MWAY";
+		name: string(STR_MOTORWAY_NAME);
+		menu_text: string(STR_MOTORWAY_MENU);
+		toolbar_caption: string(STR_MOTORWAY_TOOLBAR);
+		build_window_caption: string(STR_ROAD_BUILD_WINDOW);
+		autoreplace_text: string(STR_ROAD_AUTOREPLACE);
+		new_engine_text: string(STR_ROAD_NEW_ENGINE);
+		roadtype_flags: bitmask(ROADTYPE_FLAG_NO_LEVEL_CROSSING, ROADTYPE_FLAG_NO_HOUSES);
+		speed_limit: 130 km/h;
+	}
+}

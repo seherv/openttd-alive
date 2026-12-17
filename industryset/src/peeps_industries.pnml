@@ -1,0 +1,27 @@
+grf {
+	grfid: "OAI\01";
+	name: string(STR_GRF_NAME);
+	desc: string(STR_GRF_DESC);
+	version: 4;
+	min_compatible_version: 4;
+}
+
+if (climate != CLIMATE_TEMPERATE) {
+	error(FATAL, string(STR_ERR_TEMPERATE_ONLY));
+}
+
+cargotable {
+	PASS, MAIL, GRAI, COAL, OIL_, LVST, GOOD, WOOD, IORE, STEL,
+	BEAN, BUGS, MILK, EGGS, WOOL, FICR, VEG_, FISH, BRED, DAIR, MEAT,
+	PETR, CHEM, SAND, GLAS, TEXT, PLAS, RUBR, CLTH, FURN, MEDS, SLOP
+}
+
+badgetable {
+	"peeps", "peeps/any_input", "peeps/round_the_clock", "peeps/two_shifts", "peeps/site_sizes"
+}
+
+disable_item(FEAT_INDUSTRIES);
+
+#include "tile.pnml"
+#include "cargos.pnml"
+#include "industries.pnml"

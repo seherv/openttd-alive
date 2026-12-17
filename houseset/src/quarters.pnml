@@ -1,0 +1,226 @@
+// Quarter houses: row houses, backyards, allotments, a warehouse, an old works and a sports field (DESIGN.md Quarter
+// tiles and backyards). Probability 0, so a town builds them only where the engine lays a quarter. The art is Gemini's,
+// cut by tools/industrysets/quarter_tiles.py into one sheet per kind group, every cell at the sheet's height. The cut
+// counts x down to the right, the game's y, so a multi-tile house's east tile is the cut's (1, 0) and its west the (0, 1).
+#include "quarter_sheets.pnml"
+
+// Cell n of a sheet, on base set grass, with the base set's building site while it goes up.
+#define QUARTER_SPRITE(name, sheet, n) \
+	spriteset(name##_set, sheet) { [10 + 70 * n, 60, 64, sheet##_H, -31, 31 - sheet##_H] } \
+	spritelayout name { \
+		ground { sprite: 3981; } \
+		building { sprite: 1421; hide_sprite: construction_state >= 3; } \
+		building { \
+			sprite: name##_set; \
+			zextent: 64; \
+			hide_sprite: construction_state < 3; \
+			recolour_mode: RECOLOUR_REMAP; \
+			palette: PALETTE_USE_DEFAULT; \
+		} \
+	}
+
+QUARTER_SPRITE(row_0, ROWS, 0)
+QUARTER_SPRITE(row_1, ROWS, 1)
+QUARTER_SPRITE(row_2, ROWS, 2)
+QUARTER_SPRITE(row_3, ROWS, 3)
+QUARTER_SPRITE(yard_0, BACKYARDS, 0)
+QUARTER_SPRITE(yard_1, BACKYARDS, 1)
+QUARTER_SPRITE(yard_2, BACKYARDS, 2)
+QUARTER_SPRITE(yard_3, BACKYARDS, 3)
+QUARTER_SPRITE(plot_0, ALLOTMENTS, 0)
+QUARTER_SPRITE(plot_1, ALLOTMENTS, 1)
+QUARTER_SPRITE(plot_2, ALLOTMENTS, 2)
+QUARTER_SPRITE(plot_3, ALLOTMENTS, 3)
+QUARTER_SPRITE(works_n, WORKS, 0)
+QUARTER_SPRITE(works_e, WORKS, 1)
+QUARTER_SPRITE(works_w, WORKS, 2)
+QUARTER_SPRITE(works_s, WORKS, 3)
+QUARTER_SPRITE(warehouse_n, HALL_PITCH, 0)
+QUARTER_SPRITE(warehouse_w, HALL_PITCH, 1)
+QUARTER_SPRITE(pitch_n, HALL_PITCH, 2)
+QUARTER_SPRITE(pitch_e, HALL_PITCH, 3)
+QUARTER_SPRITE(pitch_w, HALL_PITCH, 4)
+QUARTER_SPRITE(pitch_s, HALL_PITCH, 5)
+QUARTER_SPRITE(row_sw_0, ROWS_SW, 0)
+QUARTER_SPRITE(row_sw_1, ROWS_SW, 1)
+QUARTER_SPRITE(row_sw_2, ROWS_SW, 2)
+QUARTER_SPRITE(row_sw_3, ROWS_SW, 3)
+QUARTER_SPRITE(row_nw_0, ROWS_NW, 0)
+QUARTER_SPRITE(row_nw_1, ROWS_NW, 1)
+QUARTER_SPRITE(row_nw_2, ROWS_NW, 2)
+QUARTER_SPRITE(row_nw_3, ROWS_NW, 3)
+QUARTER_SPRITE(row_ne_0, ROWS_NE, 0)
+QUARTER_SPRITE(row_ne_1, ROWS_NE, 1)
+QUARTER_SPRITE(row_ne_2, ROWS_NE, 2)
+QUARTER_SPRITE(row_ne_3, ROWS_NE, 3)
+QUARTER_SPRITE(hall_sw_n, HALLS, 0)
+QUARTER_SPRITE(hall_sw_e, HALLS, 1)
+QUARTER_SPRITE(hall_nw_n, HALLS, 2)
+QUARTER_SPRITE(hall_nw_w, HALLS, 3)
+QUARTER_SPRITE(hall_ne_n, HALLS, 4)
+QUARTER_SPRITE(hall_ne_e, HALLS, 5)
+QUARTER_SPRITE(works_se_n, WORKS_SE, 0)
+QUARTER_SPRITE(works_se_e, WORKS_SE, 1)
+QUARTER_SPRITE(works_se_w, WORKS_SE, 2)
+QUARTER_SPRITE(works_se_s, WORKS_SE, 3)
+QUARTER_SPRITE(works_nw_n, WORKS_NW, 0)
+QUARTER_SPRITE(works_nw_e, WORKS_NW, 1)
+QUARTER_SPRITE(works_nw_w, WORKS_NW, 2)
+QUARTER_SPRITE(works_nw_s, WORKS_NW, 3)
+QUARTER_SPRITE(works_ne_n, WORKS_NE, 0)
+QUARTER_SPRITE(works_ne_e, WORKS_NE, 1)
+QUARTER_SPRITE(works_ne_w, WORKS_NE, 2)
+QUARTER_SPRITE(works_ne_s, WORKS_NE, 3)
+
+switch (FEAT_HOUSES, SELF, works_tile, house_tile) {
+	HOUSE_TILE_EAST: works_e;
+	HOUSE_TILE_WEST: works_w;
+	HOUSE_TILE_SOUTH: works_s;
+	works_n;
+}
+
+switch (FEAT_HOUSES, SELF, works_se_tile, house_tile) {
+	HOUSE_TILE_EAST: works_se_e;
+	HOUSE_TILE_WEST: works_se_w;
+	HOUSE_TILE_SOUTH: works_se_s;
+	works_se_n;
+}
+
+switch (FEAT_HOUSES, SELF, works_nw_tile, house_tile) {
+	HOUSE_TILE_EAST: works_nw_e;
+	HOUSE_TILE_WEST: works_nw_w;
+	HOUSE_TILE_SOUTH: works_nw_s;
+	works_nw_n;
+}
+
+switch (FEAT_HOUSES, SELF, works_ne_tile, house_tile) {
+	HOUSE_TILE_EAST: works_ne_e;
+	HOUSE_TILE_WEST: works_ne_w;
+	HOUSE_TILE_SOUTH: works_ne_s;
+	works_ne_n;
+}
+
+switch (FEAT_HOUSES, SELF, warehouse_tile, house_tile) {
+	HOUSE_TILE_WEST: warehouse_w;
+	warehouse_n;
+}
+
+// A hall facing SW or NE runs along the game's y, so its second tile is the east one.
+switch (FEAT_HOUSES, SELF, hall_sw_tile, house_tile) {
+	HOUSE_TILE_EAST: hall_sw_e;
+	hall_sw_n;
+}
+
+switch (FEAT_HOUSES, SELF, hall_nw_tile, house_tile) {
+	HOUSE_TILE_WEST: hall_nw_w;
+	hall_nw_n;
+}
+
+switch (FEAT_HOUSES, SELF, hall_ne_tile, house_tile) {
+	HOUSE_TILE_EAST: hall_ne_e;
+	hall_ne_n;
+}
+
+switch (FEAT_HOUSES, SELF, pitch_tile, house_tile) {
+	HOUSE_TILE_EAST: pitch_e;
+	HOUSE_TILE_WEST: pitch_w;
+	HOUSE_TILE_SOUTH: pitch_s;
+	pitch_n;
+}
+
+// A quarter house with ID id, drawn by art, which a game without the set shows as the original house substitute_id.
+// Saves keep houses by ID, so IDs never change, and a multi-tile house takes the IDs after its own. Each kind copies the
+// figures of the original named above it except the population, and the company colour parts, such as a trampoline's
+// ring, take a random colour.
+#define QUARTER_HOUSE(house, id, substitute_id, house_size, flags, people, mail, removal, impact, lifetime, kind, badge_list, cargo_list, art) \
+	item(FEAT_HOUSES, quarter_##house, id, house_size) { \
+		property { \
+			substitute: substitute_id; \
+			building_flags: flags; \
+			years_available: [0, 65535]; \
+			population: people; \
+			mail_multiplier: mail; \
+			accepted_cargos: cargo_list; \
+			local_authority_impact: impact; \
+			removal_cost_multiplier: removal; \
+			name: string(STR_QUARTER_##kind); \
+			availability_mask: [ALL_TOWNZONES, bitmask(CLIMATE_TEMPERATE)]; \
+			random_colours: [COLOUR_BLUE, COLOUR_RED, COLOUR_GREEN, COLOUR_YELLOW]; \
+			probability: 0; \
+			minimum_lifetime: lifetime; \
+			badges: badge_list; \
+		} \
+		graphics { art; } \
+	}
+
+// Rows copy the original town houses (06), 30 people. The peeps_front badge names the side the front faces, where the
+// street is.
+#define ROW_BADGES(front) ["peeps_quarter", "peeps_quarter/row", "peeps_role/home", front]
+#define ROW_CARGOS [[PASS, 4], [MAIL, 1]]
+#define ROW_HOUSE(house, id, front) \
+	QUARTER_HOUSE(house, id, 6, HOUSE_SIZE_1X1, bitmask(HOUSE_FLAG_PROTECTED), 30, 12, 80, 80, 0, ROW, ROW_BADGES(front), ROW_CARGOS, house)
+ROW_HOUSE(row_0, 0, "peeps_front/se")
+ROW_HOUSE(row_1, 1, "peeps_front/se")
+ROW_HOUSE(row_2, 2, "peeps_front/se")
+ROW_HOUSE(row_3, 3, "peeps_front/se")
+
+// Backyards copy the original park's (11) figures but hold nobody and take nothing, and renewal can swap one for a back
+// house after 5 years. They substitute the town houses (06), since the engine reads a park substitute as a park.
+#define YARD_BADGES ["peeps_quarter", "peeps_quarter/backyard"]
+QUARTER_HOUSE(yard_0, 4, 6, HOUSE_SIZE_1X1, 0, 0, 0, 60, 75, 5, BACKYARD, YARD_BADGES, [], yard_0)
+QUARTER_HOUSE(yard_1, 5, 6, HOUSE_SIZE_1X1, 0, 0, 0, 60, 75, 5, BACKYARD, YARD_BADGES, [], yard_1)
+QUARTER_HOUSE(yard_2, 6, 6, HOUSE_SIZE_1X1, 0, 0, 0, 60, 75, 5, BACKYARD, YARD_BADGES, [], yard_2)
+QUARTER_HOUSE(yard_3, 7, 6, HOUSE_SIZE_1X1, 0, 0, 0, 60, 75, 5, BACKYARD, YARD_BADGES, [], yard_3)
+
+// Allotments copy the original park (11), a sight with nobody in it.
+#define PLOT_BADGES ["peeps_quarter", "peeps_quarter/allotment", "peeps_role/sight"]
+#define PLOT_CARGOS [[PASS, 2]]
+QUARTER_HOUSE(plot_0, 8, 11, HOUSE_SIZE_1X1, bitmask(HOUSE_FLAG_PROTECTED), 0, 0, 60, 75, 0, ALLOTMENT, PLOT_BADGES, PLOT_CARGOS, plot_0)
+QUARTER_HOUSE(plot_1, 9, 11, HOUSE_SIZE_1X1, bitmask(HOUSE_FLAG_PROTECTED), 0, 0, 60, 75, 0, ALLOTMENT, PLOT_BADGES, PLOT_CARGOS, plot_1)
+QUARTER_HOUSE(plot_2, 10, 11, HOUSE_SIZE_1X1, bitmask(HOUSE_FLAG_PROTECTED), 0, 0, 60, 75, 0, ALLOTMENT, PLOT_BADGES, PLOT_CARGOS, plot_2)
+QUARTER_HOUSE(plot_3, 11, 11, HOUSE_SIZE_1X1, bitmask(HOUSE_FLAG_PROTECTED), 0, 0, 60, 75, 0, ALLOTMENT, PLOT_BADGES, PLOT_CARGOS, plot_3)
+
+// The warehouse and the works copy the original warehouse (18), 6 people a tile, without its goods, which go to stores.
+// Neither size has an original warehouse, so they stand for an office block and a shopping mall.
+#define WORK_CARGOS [[PASS, 6], [MAIL, 3]]
+#define WAREHOUSE_BADGES(front) ["peeps_quarter", "peeps_quarter/warehouse", "peeps_role/workplace", front]
+// The works shows its arched gable and cobbled yard on the side it fronts.
+#define WORKS_BADGES(front) ["peeps_quarter", "peeps_quarter/works", "peeps_role/workplace", front]
+QUARTER_HOUSE(warehouse, 12, 74, HOUSE_SIZE_2X1, bitmask(HOUSE_FLAG_PROTECTED), 12, 10, 145, 110, 0, WAREHOUSE,
+	WAREHOUSE_BADGES("peeps_front/se"), WORK_CARGOS, warehouse_tile)
+QUARTER_HOUSE(works, 14, 40, HOUSE_SIZE_2X2, bitmask(HOUSE_FLAG_PROTECTED), 24, 10, 145, 110, 0, WORKS,
+	WORKS_BADGES("peeps_front/sw"), WORK_CARGOS, works_tile)
+
+// The sports field copies the original stadium (20), a sight with nobody in it.
+#define PITCH_BADGES ["peeps_quarter", "peeps_quarter/pitch", "peeps_role/sight"]
+#define PITCH_CARGOS [[PASS, 4]]
+QUARTER_HOUSE(pitch, 18, 20, HOUSE_SIZE_2X2, bitmask(HOUSE_FLAG_PROTECTED), 0, 5, 250, 300, 0, PITCH, PITCH_BADGES,
+	PITCH_CARGOS, pitch_tile)
+
+// The row houses and the hall turned to front the other three sides. A hall facing SW or NE is 1x2 and stands for the
+// original hotel (07), the one temperate house of that size.
+ROW_HOUSE(row_sw_0, 22, "peeps_front/sw")
+ROW_HOUSE(row_sw_1, 23, "peeps_front/sw")
+ROW_HOUSE(row_sw_2, 24, "peeps_front/sw")
+ROW_HOUSE(row_sw_3, 25, "peeps_front/sw")
+ROW_HOUSE(row_nw_0, 26, "peeps_front/nw")
+ROW_HOUSE(row_nw_1, 27, "peeps_front/nw")
+ROW_HOUSE(row_nw_2, 28, "peeps_front/nw")
+ROW_HOUSE(row_nw_3, 29, "peeps_front/nw")
+ROW_HOUSE(row_ne_0, 30, "peeps_front/ne")
+ROW_HOUSE(row_ne_1, 31, "peeps_front/ne")
+ROW_HOUSE(row_ne_2, 32, "peeps_front/ne")
+ROW_HOUSE(row_ne_3, 33, "peeps_front/ne")
+QUARTER_HOUSE(warehouse_sw, 34, 7, HOUSE_SIZE_1X2, bitmask(HOUSE_FLAG_PROTECTED), 12, 10, 145, 110, 0, WAREHOUSE,
+	WAREHOUSE_BADGES("peeps_front/sw"), WORK_CARGOS, hall_sw_tile)
+QUARTER_HOUSE(warehouse_nw, 36, 74, HOUSE_SIZE_2X1, bitmask(HOUSE_FLAG_PROTECTED), 12, 10, 145, 110, 0, WAREHOUSE,
+	WAREHOUSE_BADGES("peeps_front/nw"), WORK_CARGOS, hall_nw_tile)
+QUARTER_HOUSE(warehouse_ne, 38, 7, HOUSE_SIZE_1X2, bitmask(HOUSE_FLAG_PROTECTED), 12, 10, 145, 110, 0, WAREHOUSE,
+	WAREHOUSE_BADGES("peeps_front/ne"), WORK_CARGOS, hall_ne_tile)
+// The works turned to front the other three sides, the same 2x2 building and figures as the south-west one (14).
+QUARTER_HOUSE(works_se, 40, 40, HOUSE_SIZE_2X2, bitmask(HOUSE_FLAG_PROTECTED), 24, 10, 145, 110, 0, WORKS,
+	WORKS_BADGES("peeps_front/se"), WORK_CARGOS, works_se_tile)
+QUARTER_HOUSE(works_nw, 44, 40, HOUSE_SIZE_2X2, bitmask(HOUSE_FLAG_PROTECTED), 24, 10, 145, 110, 0, WORKS,
+	WORKS_BADGES("peeps_front/nw"), WORK_CARGOS, works_nw_tile)
+QUARTER_HOUSE(works_ne, 48, 40, HOUSE_SIZE_2X2, bitmask(HOUSE_FLAG_PROTECTED), 24, 10, 145, 110, 0, WORKS,
+	WORKS_BADGES("peeps_front/ne"), WORK_CARGOS, works_ne_tile)

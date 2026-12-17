@@ -1,0 +1,85 @@
+name: Windows build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    name: Windows (x64)
+
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+
+    # Without .git the version comes from .ottdrev, so this build matches the Linux build's revision and they can play together.
+    - name: Drop git metadata
+      shell: bash
+      run: rm -rf .git
+
+    - name: Setup vcpkg
+      id: vcpkg
+      uses: OpenTTD/actions/setup-vcpkg@v6
+
+    - name: Configure developer command prompt for x64
+      uses: ilammy/msvc-dev-cmd@v1
+      with:
+        arch: x64
+
+    - name: Build
+      shell: bash
+      env:
+        NINJA_STATUS: "[%f/%t -- %e] "
+      run: |
+        mkdir build
+        cd build
+
+        echo "::group::CMake"
+        cmake .. \
+          -GNinja \
+          -DVCPKG_TARGET_TRIPLET=x64-windows-static \
+          -DCMAKE_TOOLCHAIN_FILE="${{ steps.vcpkg.outputs.vcpkg-cmake }}" \
+          -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+          # EOF
+        echo "::endgroup::"
+
+        # The libraries linked into openttd.exe ask for their notices beside it. A missing one stops the build here.
+        mkdir -p ../out/licences/libraries
+        for library in liblzma libogg libpng lzo opus opusfile zlib zstd; do
+          cp "vcpkg_installed/x64-windows-static/share/$library/copyright" "../out/licences/libraries/$library.txt"
+        done
+
+        echo "::group::Build"
+        # -k 0 keeps going past a failed file, so one run lists every MSVC error.
+        cmake --build . --target openttd -- -k 0
+        echo "::endgroup::"
+
+    - name: Check version
+      shell: bash
+      run: |
+        grep -E "_openttd_revision\[\]|_openttd_newgrf_version" build/generated/rev.cpp
+        grep -qF "_openttd_revision[] = \"$(cut -f1 .ottdrev)\";" build/generated/rev.cpp
+
+    - name: Package
+      shell: bash
+      run: |
+        mkdir -p out
+        cp build/openttd.exe out/
+        cp -r build/lang build/baseset build/ai build/game out/
+        ls -la out out/baseset
+
+    - name: Store game
+      uses: actions/upload-artifact@v7
+      with:
+        name: openttd-alive-windows-x64
+        path: out
+        retention-days: 14
+
+    - name: Store debug symbols
+      uses: actions/upload-artifact@v7
+      with:
+        name: openttd-alive-windows-x64-pdb
+        path: build/openttd.pdb
+        retention-days: 14

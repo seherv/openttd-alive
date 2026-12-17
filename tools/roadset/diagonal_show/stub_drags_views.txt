@@ -1,0 +1,8 @@
+drag_start 40 144
+drag_end 60 144
+drag_branch 81 145
+drag_oneway 100 144
+layby_bend 124 150
+drag_oneway_into 140 144
+drag_oneway_out_of 160 144
+drag_oneway_end 180 144

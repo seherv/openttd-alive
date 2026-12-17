@@ -1,0 +1,222 @@
+// The economy: what each industry takes and makes, and how often it appears. DESIGN.md "Economy" has the reasoning.
+// Every primary cargo starts at production rate 16, which the engine reads as its table amount a peep day (DESIGN.md
+// Demand model). Smooth economy has room to grow it 16 times, and standard economy's 8 times fits the byte.
+// Ratios count each cargo's units, 100 kg or 100 L for the x10 cargos in cargos.pnml, and keep the masses they had in
+// tonnes, so a refinery makes 7.5 units of fuel from 1,000 L of oil and a clothing factory 5 crates from a tonne of
+// textiles. An abattoir, a bug farm and a steel mill turn a tonne of their main input into 600 kg.
+// A factory lists its main input first. The engine's stock will make output wait for it, and until then every input
+// makes output alone, at the ratios below.
+
+// Accepted cargos per tile, in eighths. Each tile takes the industry's whole list.
+#define NOTHING []
+#define ARABLE_FARM_ACCEPTS NOTHING
+#define MIXED_FARM_ACCEPTS NOTHING
+#define DAIRY_FARM_ACCEPTS NOTHING
+#define COTTON_FARM_ACCEPTS NOTHING
+#define GREENHOUSE_ACCEPTS NOTHING
+#define FISHING_GROUNDS_ACCEPTS NOTHING
+#define OIL_WELLS_ACCEPTS NOTHING
+#define COAL_MINE_ACCEPTS NOTHING
+#define FOREST_ACCEPTS NOTHING
+#define IRON_ORE_MINE_ACCEPTS NOTHING
+#define SAND_PIT_ACCEPTS NOTHING
+#define SAND_BANK_ACCEPTS NOTHING
+#define BUG_FARM_ACCEPTS [[GRAI, 8], [SLOP, 8]]
+#define BAKERY_ACCEPTS [[GRAI, 8]]
+#define DAIRY_ACCEPTS [[MILK, 8], [BEAN, 8]]
+#define ABATTOIR_ACCEPTS [[LVST, 8]]
+#define OIL_REFINERY_ACCEPTS [[OIL_, 8]]
+#define POWER_STATION_ACCEPTS [[COAL, 8]]
+#define STEEL_MILL_ACCEPTS [[IORE, 8], [COAL, 8]]
+#define GLASS_WORKS_ACCEPTS [[SAND, 8]]
+#define TEXTILE_MILL_ACCEPTS [[FICR, 8], [WOOL, 8]]
+#define PLASTICS_PLANT_ACCEPTS [[CHEM, 8]]
+#define CLOTHING_FACTORY_ACCEPTS [[TEXT, 8], [RUBR, 8]]
+#define FURNITURE_FACTORY_ACCEPTS [[WOOD, 8], [STEL, 8], [TEXT, 8], [GLAS, 8]]
+#define HOUSEHOLD_GOODS_FACTORY_ACCEPTS [[STEL, 8], [PLAS, 8], [GLAS, 8], [RUBR, 8]]
+#define PHARMA_LAB_ACCEPTS [[CHEM, 8], [GLAS, 8], [PLAS, 8], [TEXT, 8]]
+
+#define BUG_FARM_COLOURS colours_elton
+#define GREENHOUSE_COLOURS colours_elton
+#define COTTON_FARM_COLOURS colours_elton
+#define CLOTHING_FACTORY_COLOURS colours_elton
+
+#include "firs/colours.pnml"
+#include "bug_farm.pnml"
+#include "greenhouse.pnml"
+#include "firs/arable_farm.pnml"
+#include "firs/mixed_farm.pnml"
+#include "firs/dairy_farm.pnml"
+#include "firs/fishing_grounds.pnml"
+#include "firs/bakery.pnml"
+#include "firs/dairy.pnml"
+#include "firs/abattoir.pnml"
+#include "firs/oil_wells.pnml"
+#include "firs/oil_refinery.pnml"
+#include "firs/coal_mine.pnml"
+#include "firs/power_station.pnml"
+#include "firs/forest.pnml"
+#include "firs/iron_ore_mine.pnml"
+#include "firs/steel_mill.pnml"
+#include "firs/sand_pit.pnml"
+#include "firs/glass_works.pnml"
+#include "firs/textile_mill.pnml"
+#include "firs/plastics_plant.pnml"
+#include "firs/furniture_factory.pnml"
+#include "firs/household_goods_factory.pnml"
+#include "firs/pharma_lab.pnml"
+// After the FIRS files, since the cotton farm takes the arable farmhouse tile.
+#include "cotton_farm.pnml"
+#include "clothing_factory.pnml"
+#include "sand_bank.pnml"
+#include "offshore_platform.pnml"
+#include "fish_farm.pnml"
+
+// One industry type, its cargo list last. callbacks adds graphics callbacks beside the colour one. Weights are relative,
+// and the user's rule is that bug farms come as often as arable farms and half as often as mixed farms.
+// min_cargo_distr 0 hands stations every whole unit, where the substitute's 5 held a mixed farm's wool for months.
+#define INDUSTRY(type, id, colours, callbacks, life, layout_list, flags, map_weight, game_weight, cost, map_dot, news, ...) \
+	item(FEAT_INDUSTRIES, type, id) { \
+		property { \
+			substitute: 0; \
+			name: string(STR_IND_##type); \
+			nearby_station_name: string(STR_STATION_##type); \
+			life_type: life; \
+			layouts: layout_list; \
+			cargo_types: [__VA_ARGS__]; \
+			min_cargo_distr: 0; \
+			spec_flags: flags; \
+			conflicting_ind_types: []; \
+			prob_map_gen: map_weight; \
+			prob_in_game: game_weight; \
+			fund_cost_multiplier: cost; \
+			map_colour: map_dot; \
+			prod_increase_msg: news; \
+		} \
+		graphics { colour: colours(id); callbacks } \
+	}
+
+#define FIELDS bitmask(IND_FLAG_PLANT_FIELDS_PERIODICALLY, IND_FLAG_PLANT_FIELDS_WHEN_BUILT)
+#define FARM_NEWS TTD_STR_NEWS_INDUSTRY_PRODUCTION_INCREASE_FARM
+#define NEWS TTD_STR_NEWS_INDUSTRY_PRODUCTION_INCREASE_GENERAL
+#define COLOUR_ONLY
+
+// Fishing grounds work the sea, rivers and lakes, never a canal basin a company dug, so no tile of the layout is canal.
+// The layouts in firs/fishing_grounds.pnml are 7 tiles deep and 7, 8, 8 and 6 wide. The location check reads
+// layout_num from 0.
+#define NOT_CANAL(x, y) nearby_tile_water_class(x, y) != WATER_CLASS_CANAL
+#define NOT_CANAL_ROW(x) NOT_CANAL(x, 0) && NOT_CANAL(x, 1) && NOT_CANAL(x, 2) && NOT_CANAL(x, 3) && NOT_CANAL(x, 4) && \
+	NOT_CANAL(x, 5) && NOT_CANAL(x, 6)
+#define NOT_CANAL_6_ROWS NOT_CANAL_ROW(0) && NOT_CANAL_ROW(1) && NOT_CANAL_ROW(2) && NOT_CANAL_ROW(3) && NOT_CANAL_ROW(4) && \
+	NOT_CANAL_ROW(5)
+switch (FEAT_INDUSTRIES, SELF, fishing_grounds_canal_free, layout_num) {
+	0: return NOT_CANAL_6_ROWS && NOT_CANAL_ROW(6);
+	1..2: return NOT_CANAL_6_ROWS && NOT_CANAL_ROW(6) && NOT_CANAL_ROW(7);
+	return NOT_CANAL_6_ROWS;
+}
+switch (FEAT_INDUSTRIES, SELF, fishing_grounds_not_in_canal, fishing_grounds_canal_free()) {
+	1: return CB_RESULT_LOCATION_ALLOW;
+	return string(STR_ERR_NOT_IN_CANAL);
+}
+
+// Farms and food
+INDUSTRY(arable_farm, 0, ARABLE_FARM_COLOURS, COLOUR_ONLY, IND_LIFE_TYPE_ORGANIC, ARABLE_FARM_LAYOUTS, FIELDS, 8, 4, 55, 209, FARM_NEWS, produce_cargo("GRAI", 16), produce_cargo("BEAN", 16))
+INDUSTRY(mixed_farm, 2, MIXED_FARM_COLOURS, COLOUR_ONLY, IND_LIFE_TYPE_ORGANIC, MIXED_FARM_LAYOUTS, FIELDS, 16, 8, 49, 85, FARM_NEWS, produce_cargo("LVST", 16), produce_cargo("EGGS", 16), produce_cargo("WOOL", 16))
+INDUSTRY(dairy_farm, 3, DAIRY_FARM_COLOURS, COLOUR_ONLY, IND_LIFE_TYPE_ORGANIC, DAIRY_FARM_LAYOUTS, FIELDS, 8, 3, 60, 164, FARM_NEWS, produce_cargo("MILK", 16))
+INDUSTRY(cotton_farm, 4, COTTON_FARM_COLOURS, COLOUR_ONLY, IND_LIFE_TYPE_ORGANIC, [cotton_farm_layout], FIELDS, 6, 3, 55, 15, FARM_NEWS, produce_cargo("FICR", 16))
+INDUSTRY(greenhouse, 5, GREENHOUSE_COLOURS, COLOUR_ONLY, IND_LIFE_TYPE_ORGANIC, GREENHOUSE_LAYOUTS, 0, 8, 4, 50, 87, FARM_NEWS, produce_cargo("VEG_", 16))
+INDUSTRY(fishing_grounds, 6, FISHING_GROUNDS_COLOURS, location_check: fishing_grounds_not_in_canal;, IND_LIFE_TYPE_ORGANIC, FISHING_GROUNDS_LAYOUTS, bitmask(IND_FLAG_BUILT_ON_WATER, IND_FLAG_AI_CREATES_AIR_AND_SHIP_ROUTES), 8, 4, 88, 160, NEWS, produce_cargo("FISH", 16))
+// Fish farms stand at map start and can be funded, as any farm (default). Grain or slop is their feed, and grain comes
+// first, since the engine's crew table finds the type by it.
+INDUSTRY(fish_farm, 27, FISH_FARM_COLOURS, location_check: fish_farm_location;, IND_LIFE_TYPE_ORGANIC, FISH_FARM_LAYOUTS, bitmask(IND_FLAG_BUILT_ON_WATER, IND_FLAG_AI_CREATES_AIR_AND_SHIP_ROUTES), 6, 3, 70, 160, NEWS, produce_cargo("FISH", 16), accept_cargo("GRAI"), accept_cargo("SLOP"))
+INDUSTRY(bug_farm, 1, BUG_FARM_COLOURS, COLOUR_ONLY, IND_LIFE_TYPE_PROCESSING, [bug_farm_layout], 0, 8, 4, 120, 69, NEWS, accept_cargo("GRAI", produce_cargo("BUGS", 0.6)), accept_cargo("SLOP", produce_cargo("BUGS", 0.6)))
+INDUSTRY(bakery, 7, BAKERY_COLOURS, COLOUR_ONLY, IND_LIFE_TYPE_PROCESSING, BAKERY_LAYOUTS, 0, 6, 3, 50, 49, NEWS, accept_cargo("GRAI", produce_cargo("BRED", 1), produce_cargo("SLOP", 0.25)))
+INDUSTRY(dairy, 8, DAIRY_COLOURS, COLOUR_ONLY, IND_LIFE_TYPE_PROCESSING, DAIRY_LAYOUTS, 0, 5, 3, 45, 169, NEWS, accept_cargo("MILK", produce_cargo("DAIR", 1), produce_cargo("SLOP", 0.25)), accept_cargo("BEAN", produce_cargo("DAIR", 1), produce_cargo("SLOP", 0.25)))
+INDUSTRY(abattoir, 9, ABATTOIR_COLOURS, COLOUR_ONLY, IND_LIFE_TYPE_PROCESSING, ABATTOIR_LAYOUTS, 0, 5, 3, 115, 177, NEWS, accept_cargo("LVST", produce_cargo("MEAT", 0.6)))
+
+// Energy
+INDUSTRY(oil_wells, 10, OIL_WELLS_COLOURS, COLOUR_ONLY, IND_LIFE_TYPE_EXTRACTIVE, OIL_WELLS_LAYOUTS, 0, 6, 3, 230, 151, TTD_STR_NEWS_INDUSTRY_PRODUCTION_INCREASE_OIL, produce_cargo("OIL_", 16))
+INDUSTRY(oil_refinery, 11, OIL_REFINERY_COLOURS, COLOUR_ONLY, IND_LIFE_TYPE_PROCESSING, OIL_REFINERY_LAYOUTS, 0, 4, 2, 200, 191, NEWS, accept_cargo("OIL_", produce_cargo("PETR", 7.5), produce_cargo("CHEM", 0.25)))
+// Offshore platforms come only with the map, as fields are found once (default). They take food for their crew and steel.
+INDUSTRY(offshore_platform, 26, OFFSHORE_PLATFORM_COLOURS, location_check: offshore_platform_offshore;, IND_LIFE_TYPE_EXTRACTIVE, [offshore_platform_layout], bitmask(IND_FLAG_BUILT_ON_WATER, IND_FLAG_AI_CREATES_AIR_AND_SHIP_ROUTES), 4, 0, 230, 151, TTD_STR_NEWS_INDUSTRY_PRODUCTION_INCREASE_OIL, produce_cargo("OIL_", 16), accept_cargo("BRED"), accept_cargo("DAIR"), accept_cargo("MEAT"), accept_cargo("VEG_"), accept_cargo("PETR"))
+INDUSTRY(coal_mine, 12, COAL_MINE_COLOURS, COLOUR_ONLY, IND_LIFE_TYPE_EXTRACTIVE, COAL_MINE_LAYOUTS, 0, 7, 4, 252, 1, TTD_STR_NEWS_INDUSTRY_PRODUCTION_INCREASE_COAL, produce_cargo("COAL", 16))
+// Powers the company's electric trains, so its coal ends with the fleet.
+INDUSTRY(power_station, 13, POWER_STATION_COLOURS, COLOUR_ONLY, IND_LIFE_TYPE_BLACK_HOLE, POWER_STATION_LAYOUTS, 0, 5, 2, 15, 168, NEWS, accept_cargo("COAL"))
+
+// Materials
+INDUSTRY(forest, 14, FOREST_COLOURS, COLOUR_ONLY, IND_LIFE_TYPE_ORGANIC, FOREST_LAYOUTS, 0, 8, 3, 95, 83, NEWS, produce_cargo("WOOD", 16))
+INDUSTRY(iron_ore_mine, 15, IRON_ORE_MINE_COLOURS, COLOUR_ONLY, IND_LIFE_TYPE_EXTRACTIVE, IRON_ORE_MINE_LAYOUTS, 0, 6, 3, 232, 55, NEWS, produce_cargo("IORE", 16))
+INDUSTRY(steel_mill, 16, STEEL_MILL_COLOURS, COLOUR_ONLY, IND_LIFE_TYPE_PROCESSING, STEEL_MILL_LAYOUTS, 0, 4, 1, 190, 10, NEWS, accept_cargo("IORE", produce_cargo("STEL", 0.6)), accept_cargo("COAL", produce_cargo("STEL", 0.5)))
+INDUSTRY(sand_pit, 17, SAND_PIT_COLOURS, COLOUR_ONLY, IND_LIFE_TYPE_EXTRACTIVE, SAND_PIT_LAYOUTS, 0, 5, 3, 210, 194, NEWS, produce_cargo("SAND", 16))
+INDUSTRY(sand_bank, 25, SAND_BANK_COLOURS, location_check: sand_bank_near_coast;, IND_LIFE_TYPE_EXTRACTIVE, [sand_bank_layout], bitmask(IND_FLAG_BUILT_ON_WATER, IND_FLAG_AI_CREATES_AIR_AND_SHIP_ROUTES), 8, 4, 88, 196, NEWS, produce_cargo("SAND", 16))
+INDUSTRY(glass_works, 18, GLASS_WORKS_COLOURS, COLOUR_ONLY, IND_LIFE_TYPE_PROCESSING, GLASS_WORKS_LAYOUTS, 0, 4, 2, 95, 141, NEWS, accept_cargo("SAND", produce_cargo("GLAS", 1)))
+INDUSTRY(textile_mill, 19, TEXTILE_MILL_COLOURS, COLOUR_ONLY, IND_LIFE_TYPE_PROCESSING, TEXTILE_MILL_LAYOUTS, 0, 4, 2, 120, 37, NEWS, accept_cargo("FICR", produce_cargo("TEXT", 1)), accept_cargo("WOOL", produce_cargo("TEXT", 1)))
+INDUSTRY(plastics_plant, 20, PLASTICS_PLANT_COLOURS, COLOUR_ONLY, IND_LIFE_TYPE_PROCESSING, PLASTICS_PLANT_LAYOUTS, 0, 3, 1, 125, 155, NEWS, accept_cargo("CHEM", produce_cargo("PLAS", 0.6), produce_cargo("RUBR", 0.4)))
+
+// Goods kinds and medicine, main input first
+INDUSTRY(clothing_factory, 21, CLOTHING_FACTORY_COLOURS, COLOUR_ONLY, IND_LIFE_TYPE_PROCESSING, [clothing_factory_layout], 0, 4, 2, 120, 166, NEWS, accept_cargo("TEXT", produce_cargo("CLTH", 5)), accept_cargo("RUBR", produce_cargo("CLTH", 2.5)))
+INDUSTRY(furniture_factory, 22, FURNITURE_FACTORY_COLOURS, COLOUR_ONLY, IND_LIFE_TYPE_PROCESSING, FURNITURE_FACTORY_LAYOUTS, 0, 4, 2, 95, 186, NEWS, accept_cargo("WOOD", produce_cargo("FURN", 5)), accept_cargo("STEL", produce_cargo("FURN", 2.5)), accept_cargo("TEXT", produce_cargo("FURN", 2.5)), accept_cargo("GLAS", produce_cargo("FURN", 2.5)))
+INDUSTRY(household_goods_factory, 23, HOUSEHOLD_GOODS_FACTORY_COLOURS, COLOUR_ONLY, IND_LIFE_TYPE_PROCESSING, HOUSEHOLD_GOODS_FACTORY_LAYOUTS, 0, 4, 2, 120, 126, NEWS, accept_cargo("STEL", produce_cargo("GOOD", 5)), accept_cargo("PLAS", produce_cargo("GOOD", 2.5)), accept_cargo("GLAS", produce_cargo("GOOD", 2.5)), accept_cargo("RUBR", produce_cargo("GOOD", 2.5)))
+INDUSTRY(pharma_lab, 24, PHARMA_LAB_COLOURS, COLOUR_ONLY, IND_LIFE_TYPE_PROCESSING, PHARMA_LAB_LAYOUTS, 0, 3, 1, 170, 178, NEWS, accept_cargo("CHEM", produce_cargo("MEDS", 5)), accept_cargo("GLAS", produce_cargo("MEDS", 2.5)), accept_cargo("PLAS", produce_cargo("MEDS", 2.5)), accept_cargo("TEXT", produce_cargo("MEDS", 2.5)))
+
+// The engine's stock makes a factory wait for its main input, the first in its cargo list. This badge marks the types
+// where any one input runs the factory alone instead.
+item(FEAT_BADGES, badge_peeps) {
+	property {
+		label: "peeps";
+		name: string(STR_BADGE_PEEPS);
+		flags: 0;
+	}
+}
+item(FEAT_BADGES, badge_any_input) {
+	property {
+		label: "peeps/any_input";
+		name: string(STR_BADGE_ANY_INPUT);
+		flags: 0;
+	}
+}
+// Shift plants staff round the clock (06/14/22) or two shifts (06-14, 14-22), and the rest work days
+// (DESIGN.md Industry shifts). The engine rosters the whole crew over the badge's shifts.
+item(FEAT_BADGES, badge_round_the_clock) {
+	property {
+		label: "peeps/round_the_clock";
+		name: string(STR_BADGE_ROUND_THE_CLOCK);
+		flags: 0;
+	}
+}
+item(FEAT_BADGES, badge_two_shifts) {
+	property {
+		label: "peeps/two_shifts";
+		name: string(STR_BADGE_TWO_SHIFTS);
+		flags: 0;
+	}
+}
+// The engine reads a type's three layouts as its small, middle and giant site (docs/design/industry-giants-blueprint.md).
+// The badge has no name, since the fund window lists the sizes (docs/ui/fund-window.md).
+item(FEAT_BADGES, badge_site_sizes) {
+	property {
+		label: "peeps/site_sizes";
+		flags: 0;
+	}
+}
+item(FEAT_INDUSTRIES, bug_farm) { property { badges: ["peeps/any_input"]; } }
+item(FEAT_INDUSTRIES, fish_farm) { property { badges: ["peeps/any_input"]; } }
+item(FEAT_INDUSTRIES, offshore_platform) { property { badges: ["peeps/any_input"]; } }
+item(FEAT_INDUSTRIES, dairy) { property { badges: ["peeps/any_input", "peeps/two_shifts", "peeps/site_sizes"]; } }
+item(FEAT_INDUSTRIES, textile_mill) { property { badges: ["peeps/any_input", "peeps/round_the_clock"]; } }
+item(FEAT_INDUSTRIES, abattoir) { property { badges: ["peeps/two_shifts", "peeps/site_sizes"]; } }
+item(FEAT_INDUSTRIES, household_goods_factory) { property { badges: ["peeps/two_shifts", "peeps/site_sizes"]; } }
+item(FEAT_INDUSTRIES, pharma_lab) { property { badges: ["peeps/two_shifts"]; } }
+item(FEAT_INDUSTRIES, steel_mill) { property { badges: ["peeps/round_the_clock", "peeps/site_sizes"]; } }
+item(FEAT_INDUSTRIES, oil_refinery) { property { badges: ["peeps/round_the_clock", "peeps/site_sizes"]; } }
+item(FEAT_INDUSTRIES, power_station) { property { badges: ["peeps/round_the_clock"]; } }
+item(FEAT_INDUSTRIES, glass_works) { property { badges: ["peeps/round_the_clock"]; } }
+item(FEAT_INDUSTRIES, plastics_plant) { property { badges: ["peeps/round_the_clock", "peeps/site_sizes"]; } }
+item(FEAT_INDUSTRIES, bakery) { property { badges: ["peeps/round_the_clock"]; } }
+item(FEAT_INDUSTRIES, coal_mine) { property { badges: ["peeps/round_the_clock", "peeps/site_sizes"]; } }
+item(FEAT_INDUSTRIES, iron_ore_mine) { property { badges: ["peeps/round_the_clock", "peeps/site_sizes"]; } }
+item(FEAT_INDUSTRIES, oil_wells) { property { badges: ["peeps/round_the_clock", "peeps/site_sizes"]; } }
+item(FEAT_INDUSTRIES, arable_farm) { property { badges: ["peeps/site_sizes"]; } }
+item(FEAT_INDUSTRIES, mixed_farm) { property { badges: ["peeps/site_sizes"]; } }
+item(FEAT_INDUSTRIES, dairy_farm) { property { badges: ["peeps/site_sizes"]; } }
+item(FEAT_INDUSTRIES, furniture_factory) { property { badges: ["peeps/site_sizes"]; } }

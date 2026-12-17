@@ -1,0 +1,116 @@
+<!doctype html><meta charset="utf-8"><style>
+/* Mockup sheet of every state of the launcher's window (docs/ui/launcher-window.md). Render it with:
+   google-chrome-stable --headless=new --allow-file-access-from-files --hide-scrollbars --window-size=2760,4860
+   --screenshot=OUT.png file://$PWD/tools/mockups/launcher_window.html */
+@font-face { font-family: "Game"; src: url("../../jgrpp/media/baseset/OpenTTD-Sans.ttf"); }
+:root { --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --row:32px; --big:44px; }
+* { box-sizing: border-box; margin: 0; }
+body { background:#5b5f5c; padding:24px; display:flex; gap:24px; width:1856px; }
+.win { width:880px; height:540px; position:relative; overflow:hidden; display:flex; flex-direction:column; }
+button, input { font:inherit; color:inherit; }
+ul { padding:0; list-style:none; }
+
+.win { font:18px/24px "Game"; color:#e9e4d2; background:url(../launcher/window/assets/title.png) -170px -90px; -webkit-font-smoothing:none; text-shadow:1px 1px 0 #1d1a14; }
+.panel { position:absolute; background:#6b6149; border:1px solid; border-color:#948868 #3c3527 #3c3527 #948868; }
+.bar { height:26px; background:#574e3a; border:1px solid; border-color:#948868 #3c3527 #3c3527 #948868; text-align:center; line-height:26px; }
+.b { display:flex; align-items:center; justify-content:center; width:100%; height:var(--big); background:#6b6149; border:2px solid; border-color:#a69a78 #3c3527 #3c3527 #a69a78; text-shadow:inherit; }
+.b.main { background:#3f6a35; border-color:#78a36a #213a1b #213a1b #78a36a; }
+.b.in { border-color:#213a1b #78a36a #78a36a #213a1b; background:#355a2d; }
+.b.off { color:#a39a80; text-shadow:none; }
+.body { padding:var(--s2); display:flex; flex-direction:column; gap:var(--s2); }
+.code { display:flex; gap:var(--s1); height:var(--row); }
+.code input { flex:1; min-width:0; background:#38321f; border:1px solid; border-color:#3c3527 #948868 #948868 #3c3527; padding:0 var(--s2); }
+.code input::placeholder { color:#b5ac91; opacity:1; }
+.code .b { width:64px; height:100%; border-width:1px; }
+.notes { background:#4d4534; border:1px solid; border-color:#3c3527 #948868 #948868 #3c3527; height:352px; padding:var(--s2) var(--s3); overflow:hidden; }
+.notes h3 { font-size:18px; font-weight:400; color:#f0c94e; display:flex; justify-content:space-between; }
+.notes h3 span { color:#c8bfa4; } .notes li { padding:2px 0; } .notes ul { margin-bottom:var(--s3); }
+.status { position:absolute; left:0; right:0; bottom:0; height:30px; background:#574e3a; border:1px solid; border-color:#948868 #3c3527 #3c3527 #948868; display:flex; }
+.status div { padding:0 var(--s3); line-height:28px; border-right:1px solid #3c3527; box-shadow:1px 0 0 #948868; }
+.status .fill { flex:1; position:relative; padding:0; } .status .fill i { position:absolute; inset:4px auto 4px 4px; background:#3f6a35; }
+.status .fill span { position:absolute; left:12px; } .link { font:inherit; line-height:28px; height:28px; padding:0; display:block; background:none; border:0; text-shadow:inherit; }
+.scroll { width:20px; background:#4d4534; border:1px solid #3c3527; border-left:0; display:flex; flex-direction:column; }
+.scroll b, .scroll i { background:#6b6149; border:1px solid; border-color:#948868 #3c3527 #3c3527 #948868; font:9px/18px "DejaVu Sans"; text-align:center; }
+.scroll b { height:20px; } .scroll i { height:190px; } .scroll b:last-child { margin-top:auto; }
+
+body { flex-wrap:wrap; width:2760px; gap:20px 24px; }
+figure { margin:0; } figcaption { font:500 19px/30px "Noto Sans","DejaVu Sans",sans-serif; color:#eceae2; }
+.b.in { background:#355a2d; }
+.b.off { background:#5f563f; }
+.b.main.off { background:#46553a; border-color:#6d8062 #2c3a26 #2c3a26 #6d8062; color:#a9b09a; }
+.line { height:24px; text-align:center; color:#ddd5bb; margin-top:-4px; }
+.line.bad { color:#f0c94e; }
+.code .b.off { background:#5f563f; }
+.status .say { flex:1; } .status .warn { color:#f0c94e; }
+.status .act { padding:0; border-right:1px solid #3c3527; }
+.act button { height:28px; padding:0 14px; background:#3f6a35; border:1px solid; border-color:#78a36a #213a1b #213a1b #78a36a; line-height:26px; text-shadow:inherit; display:block; }
+.body { height:236px; } .panel .body:has(.notes) { height:auto; }
+.ask { display:flex; flex-direction:column; gap:var(--s2); flex:1; }
+.swap { width:136px; text-align:center; white-space:nowrap; }
+.turn { width:90px; text-align:center; }
+.link.none { color:#a39a80; text-shadow:none; }
+.ask label { line-height:24px; margin-top:2px; }
+.ask input { height:32px; background:#38321f; border:1px solid; border-color:#3c3527 #948868 #948868 #3c3527; padding:0 var(--s2); width:100%; }
+.ask input::placeholder { color:#b5ac91; opacity:1; }
+.notes p { padding:2px 0 10px; } .notes h3.c { margin-top:2px; }
+</style>
+<body><template id="t"><figure><figcaption></figcaption>
+<div class="win">
+ <div class="panel" style="left:24px;top:56px;width:296px"><div class="bar">OpenTTD Alive</div><div class="body" data-join></div></div>
+ <div class="panel" style="right:24px;top:56px;width:512px"><div class="bar" data-title>What is new</div><div class="body"><div style="display:flex"><div class="notes" style="flex:1"></div><div class="scroll"><b>&#9650;</b><i></i><b>&#9660;</b></div></div></div></div>
+ <div class="status"></div>
+</div></figure></template>
+<script>
+const NOTES = [
+ ["Release 42","15 December",["The bridge window is back, with every look and no limits.","A station says why people missed their ride.","A diagonal road can leave the end of any road."]],
+ ["Release 41","9 December",["Lines have a Stops tab, and buses show their orders read-only.","Dragging a motorway or a tramway shows where it will go."]],
+ ["Release 40","2 December",["Fuel costs follow the running costs difficulty.","Van drivers walk between the door and their van."]],
+ ["Release 39","27 November",["Factories stand up to 32 tiles from towns."]],
+];
+function make(f){ const n=document.getElementById('t').content.cloneNode(true).firstElementChild; document.body.append(n);
+ const box=n.querySelector('.notes'); if(box) box.innerHTML=NOTES.map(([r,d,l])=>`<h3>${r}<span>${d}</span></h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`).join(''); f(n); return n; }
+
+// join: go | wait | off, line: text, bad: line is a problem, rest: whether Open game and Host a game can be pressed
+const panel = ({join='go', line, bad, rest=true, code='', open=false, friend=false}) => {
+ const off = rest ? '' : 'off';
+ return `<button class="b main ${join==='wait'?'in':join==='off'?'off':''}">${join==='wait'?'Joins when ready':join==='add'?'Add server':'Join server'}</button>
+ <div class="line ${bad?'bad':''}">${line}</div>
+ <button class="b ${open?'in':off}">${open?'Opens when ready':'Open game'}</button><button class="b ${off}">Host a game</button>
+ <div class="code"><input placeholder="Friend's invite code" value="${code}"><button class="b ${friend?'in':code&&rest?'':'off'}">Join</button></div>`; };
+const field = (label, value, hint='') => `<label>${label}</label><input value="${value}" placeholder="${hint}">`;
+const ask = (fields, note, bad, button) => `<div class="ask">${fields}<div class="line ${bad?'bad':''}">${note}</div></div><button class="b main">${button}</button>`;
+const NAME = ask(field('Your name in the game','Ana')+field('Server address','','You can add it later'), '', 0, 'Continue');
+const address = (value, note, bad) => ask(field('Server address',value), note, bad, 'Save');
+const links = `<div style="padding:0"><button class="link turn">Server</button></div><div><button class="link">Saves folder</button></div><div style="border:0;padding:0"><button class="link swap">Credits</button></div>`;
+const say = (text, warn, act) => `<div class="say ${warn?'warn':''}">${text}</div>` + (act?`<div class="act"><button>${act}</button></div>`:'') + links;
+const bar = (text, part) => `<div class="fill"><i style="width:${part}%"></i><span>${text}</span></div>` + links;
+const CREDITS = `<h3 class="c">OpenTTD and JGR's Patch Pack<span>GPL v2</span></h3><p>The game this is built on.</p><h3 class="c">OpenGFX<span>GPL v2</span></h3><p>The base pictures.</p><h3 class="c">OpenSFX<span>CC BY-SA 3.0</span></h3><p>The sounds.</p><h3 class="c">OpenMSX<span>GPL v2</span></h3><p>The music.</p><h3 class="c">ITL Houses<span>GPL v3</span></h3><p>Town houses.</p><h3 class="c">World Airliners Set<span>GPL v3</span></h3><p>The aircraft and their sounds.</p><h3 class="c">FIRS, 2cc Trains and OpenGFX+ Trains<span>GPL v2</span></h3><p>Industries and trains.</p><h3 class="c">Road Hog, Squid Ate FISH, SHARK and Unsinkable Sam<span>GPL v2</span></h3><p>Trams and ships.</p><h3 class="c">Everybody by name<span></span></h3><p>In CREDITS.md at github.com/seherv/openttd-alive.</p>`;
+function state(title, left, foot, credits, head='Credits'){ const n = make(()=>{}); n.querySelector('figcaption').textContent = title;
+ n.querySelector('[data-join]').innerHTML = left; n.querySelector('.status').innerHTML = foot;
+ if (credits) { n.querySelector('[data-title]').textContent=head; n.querySelector('.notes').innerHTML=credits; } }
+state('1. First start, downloads while the friend types a name', NAME, bar('Downloading release 42, 14 of 34 MB',41).replace('link turn','link turn none'));
+state('2. Ready', panel({line:'2 playing'}), say('Release 42, up to date'));
+state('3. Join pressed during a download, press again to cancel', panel({join:'wait', line:'2 playing'}), bar('Downloading release 43, 14 of 31 MB',45));
+state('4. Join pressed while the server is off', panel({join:'wait', line:'Server is off', bad:1}), say('Release 42, up to date'));
+state('5. Server starting (or "Server is full, 8 of 8")', panel({join:'wait', line:'Server is starting', bad:1}), say('Release 42, up to date'));
+state('6. Server runs another release', panel({join:'wait', line:'2 playing on release 41'}), bar('Downloading release 41, 2 of 9 MB',22));
+state('7. Game open', panel({join:'off', rest:false, line:'2 playing'}), say('The game is open'));
+state('8. Server moved to a new release while they played', panel({join:'off', rest:false, line:'Server moved to release 43', bad:1}), say('Close the game to join again', 1, 'Close it and join'));
+state('9. GitHub out of reach', panel({line:'2 playing'}), say('No connection, plays release 42', 1, 'Try again'));
+state('10. Nothing installed and no connection', panel({join:'off', rest:false, line:'No connection', bad:1}), say('The game is not downloaded yet', 1, 'Try again'), '<p>Shows once there is a connection.</p>', 'What is new');
+state('12. Disk full', panel({line:'2 playing'}), say('Disk full, free 22 MB for release 43', 1, 'Try again'));
+state('13. Game does not start, after a repair', panel({line:'2 playing'}), say('The game does not start', 1, 'Open its log'));
+state("14. Friend's invite code typed", panel({line:'Nobody playing', code:'+Kq3xV8t'}), say('Release 42, up to date'));
+state('15. Credits, the same button goes back', panel({line:'2 playing'}), say('Release 42, up to date').replace('Credits','What is new'), CREDITS);
+state('16. Open game (or Host a game) pressed during a download', panel({line:'2 playing', open:true}), bar('Downloading release 43, 14 of 31 MB',45));
+state('17. Server has a set no release has', panel({join:'wait', line:'2 playing'}), say('The server has another version of peeps_trains.grf', 1));
+state('18. The launcher updates itself, then reopens', panel({join:'off', rest:false, line:'2 playing'}), bar('Updating the launcher, 2 of 4 MB',50));
+const UP = say('Release 42, up to date'), EDIT = UP.replace('>Server<','>Back<');
+state('19. No server address yet', panel({join:'add', line:''}), UP);
+state('20. Server in the bar, to change the address', address('play.example.net',''), EDIT);
+state('21. An invite code typed as the address', address('+Kq3xV8t',"That is a friend's invite code",1), EDIT);
+state('22. Server on a release that needs a connection', panel({line:'2 playing'}), say("No connection for the server's release", 1, 'Try again'));
+state("23. Friend's address joined, and their game is off", panel({line:'Nobody playing', code:'203.0.113.31', friend:true}), say("The friend's game is off, joins once it is on", 1));
+state('24. Game open while a release downloads', panel({join:'off', rest:false, line:'2 playing'}), bar('The game is open, downloading 14 of 31 MB',45));
+state('25. Nothing at the address, as with a typing mistake', panel({join:'wait', line:'Server not found', bad:1}), UP);
+</script>

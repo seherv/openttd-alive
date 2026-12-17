@@ -1,0 +1,93 @@
+// The fish farm (DESIGN.md Sea industries): net pens and a moored feed barge in a sheltered bay, and a shore base on the
+// coast. Its crew walks or rides to the shore base and the farm's own workboat takes them out to the pens. Grain or slop
+// comes as feed and fish leaves from its dock, two default oil rig tiles 24 as at the sand bank. Art: the Seedream sheet
+// in art/fishfarm, cut by tools/industrysets/art_sprites.py, which prints the cells and offsets: two net pens on the
+// north water tile, the feed barge on the south one, and the shore base.
+#define FISH_FARM_COLOURS colours_elton
+#define FISH_FARM_ACCEPTS [[GRAI, 8], [SLOP, 8]]
+#define FISH_FARM_SHEET "../art/fishfarm/fishfarm_sprites.png"
+#define GROUND_MUD_TRACKS 2022
+
+spriteset(fish_farm_pens_set, FISH_FARM_SHEET) { [10, 60, 64, 41, -31, -10] }
+spriteset(fish_farm_barge_set, FISH_FARM_SHEET) { [80, 60, 64, 33, -31, -2] }
+spriteset(fish_farm_base_set, FISH_FARM_SHEET) { [150, 60, 64, 33, -31, -2] }
+
+#define FISH_FARM_AFLOAT(name, id, art) \
+	spritelayout fish_farm_##name { \
+		ground { sprite: GROUNDSPRITE_WATER; } \
+		building { sprite: art(0); xextent: 16; yextent: 16; zextent: 32; hide_sprite: construction_state < 3; } \
+	} \
+	INDUSTRY_TILE(fish_farm_##name, id, FISH_FARM_ACCEPTS)
+
+FISH_FARM_AFLOAT(pen_north, 220, fish_farm_pens_set)
+FISH_FARM_AFLOAT(pen_south, 221, fish_farm_barge_set)
+
+// The shore base stands on the coast, which is water to the engine's tile check, so the check is off for this tile
+// and the location check below wants land or a coast slope there.
+spritelayout fish_farm_base {
+	ground { sprite: GROUND_MUD_TRACKS; }
+	building { sprite: fish_farm_base_set(0); xextent: 16; yextent: 16; zextent: 32; hide_sprite: construction_state < 3; }
+}
+switch (FEAT_INDUSTRYTILES, SELF, fish_farm_base_graphics, fences()) { fish_farm_base; }
+item(FEAT_INDUSTRYTILES, fish_farm_base_tile, 222) {
+	property {
+		substitute: 0;
+		special_flags: 0;
+		land_shape_flags: bitmask(LSF_ALLOW_ON_WATER);
+		accepted_cargos: [];
+	}
+	graphics { fish_farm_base_graphics; }
+}
+
+// Four layouts, one for each side the shore base stands on. A line of open water runs from the base to the farm, the
+// workboat's way, and the dock (the upper tile 24) and the pens stand in open water.
+tilelayout fish_farm_layout_nw {
+	0, 1: fish_farm_base_tile;
+	1, 1: clear; 2, 1: clear; 3, 1: clear;
+	4, 0: clear; 4, 1: clear; 4, 2: clear; 4, 3: clear;
+	5, 0: clear; 5, 1: 24; 5, 2: 24; 5, 3: clear;
+	6, 0: clear; 6, 1: fish_farm_pen_north_tile; 6, 2: fish_farm_pen_south_tile; 6, 3: clear;
+	7, 0: clear; 7, 1: clear; 7, 2: clear; 7, 3: clear;
+}
+tilelayout fish_farm_layout_ne {
+	1, 0: fish_farm_base_tile;
+	1, 1: clear; 1, 2: clear; 1, 3: clear;
+	0, 4: clear; 1, 4: clear; 2, 4: clear; 3, 4: clear;
+	0, 5: clear; 1, 5: 24; 2, 5: fish_farm_pen_north_tile; 3, 5: clear;
+	0, 6: clear; 1, 6: 24; 2, 6: fish_farm_pen_south_tile; 3, 6: clear;
+	0, 7: clear; 1, 7: clear; 2, 7: clear; 3, 7: clear;
+}
+tilelayout fish_farm_layout_se {
+	0, 0: clear; 0, 1: clear; 0, 2: clear; 0, 3: clear;
+	1, 0: clear; 1, 1: 24; 1, 2: 24; 1, 3: clear;
+	2, 0: clear; 2, 1: fish_farm_pen_north_tile; 2, 2: fish_farm_pen_south_tile; 2, 3: clear;
+	3, 0: clear; 3, 1: clear; 3, 2: clear; 3, 3: clear;
+	4, 1: clear; 5, 1: clear;
+	6, 1: fish_farm_base_tile;
+}
+tilelayout fish_farm_layout_sw {
+	0, 0: clear; 1, 0: clear; 2, 0: clear; 3, 0: clear;
+	0, 1: clear; 1, 1: 24; 2, 1: fish_farm_pen_north_tile; 3, 1: clear;
+	0, 2: clear; 1, 2: 24; 2, 2: fish_farm_pen_south_tile; 3, 2: clear;
+	0, 3: clear; 1, 3: clear; 2, 3: clear; 3, 3: clear;
+	1, 4: clear; 1, 5: clear;
+	1, 6: fish_farm_base_tile;
+}
+
+// The base on land or a coast slope, never open water.
+#define FISH_FARM_ASHORE(x, y) (nearby_tile_is_water(x, y) == 0 || nearby_tile_slope(x, y) != SLOPE_FLAT)
+// Land within 4 tiles of (x, y) along x or along y, one more side of shelter beside the base's own.
+#define FISH_FARM_LAND_X(x, y) (FISH_FARM_ASHORE(x, y) || FISH_FARM_ASHORE(x + 1, y) || FISH_FARM_ASHORE(x + 2, y) || FISH_FARM_ASHORE(x + 3, y))
+#define FISH_FARM_LAND_Y(x, y) (FISH_FARM_ASHORE(x, y) || FISH_FARM_ASHORE(x, y + 1) || FISH_FARM_ASHORE(x, y + 2) || FISH_FARM_ASHORE(x, y + 3))
+switch (FEAT_INDUSTRIES, SELF, fish_farm_sheltered, layout_num) {
+	0: return FISH_FARM_ASHORE(0, 1) && (FISH_FARM_LAND_X(8, 1) || FISH_FARM_LAND_Y(6, 4));
+	1: return FISH_FARM_ASHORE(1, 0) && (FISH_FARM_LAND_X(4, 5) || FISH_FARM_LAND_Y(1, 8));
+	2: return FISH_FARM_ASHORE(6, 1) && FISH_FARM_LAND_Y(2, 4);
+	return FISH_FARM_ASHORE(1, 6) && FISH_FARM_LAND_X(4, 1);
+}
+// In a sheltered bay of the sea or a lake, within 40 tiles of a town (default), never a canal a company dug.
+switch (FEAT_INDUSTRIES, SELF, fish_farm_location, town_manhattan_dist(0, 0) <= 40 && fish_farm_sheltered() && nearby_tile_water_class(0, 0) != WATER_CLASS_CANAL) {
+	1: return CB_RESULT_LOCATION_ALLOW;
+	return string(STR_ERR_FISH_FARM_BAY);
+}
+#define FISH_FARM_LAYOUTS [fish_farm_layout_nw, fish_farm_layout_ne, fish_farm_layout_se, fish_farm_layout_sw]

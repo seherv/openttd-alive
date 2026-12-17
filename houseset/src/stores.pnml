@@ -1,0 +1,295 @@
+// Store industries: a town and a city look per kind, and the village shop (DESIGN.md Town needs, Stores become
+// industries). The art is Gemini's, cut by tools/industrysets/art_sprites.py into one sheet per mockup scene, whose cells
+// run in the mockup's tile order. The cut scripts count x down to the right, the game's y, so a 2x2 store takes cells 0,
+// 2, 1, 3 for its tiles (0,0), (1,0), (0,1), (1,1).
+#define SHOPS "../art/store_shops/store_shops_sprites.png"
+#define CAFE "../art/store_cafe/store_cafe_sprites.png"
+#define SCHOOL_FORECOURT "../art/store_school_forecourt/store_school_forecourt_sprites.png"
+#define RESTAURANT_VILLAGE "../art/store_restaurant_village/store_restaurant_village_sprites.png"
+#define RESTAURANT_TERRACE "../art/store_restaurant_village/store_restaurant_terrace_sprites.png"
+#define SUPERMARKET "../art/store_supermarket/store_supermarket_sprites.png"
+#define DEPARTMENT "../art/store_department/store_department_sprites.png"
+#define SCHOOL_CITY "../art/store_school_city/store_school_city_sprites.png"
+#define CLINIC "../art/store_clinic/store_clinic_sprites.png"
+#define HOSPITAL "../art/store_hospital/store_hospital_sprites.png"
+#define BUILDERS_TOWN "../art/store_builders_town/store_builders_town_sprites.png"
+#define BUILDERS_CITY "../art/store_builders_city/store_builders_city_sprites.png"
+#define UNIVERSITY "../art/store_university/store_university_sprites.png"
+#define CIVIC_VILLAGE "../art/store_civic_village/store_civic_village_sprites.png"
+#define CIVIC_VILLAGE_SERVICES "../art/store_civic_village_services/store_civic_village_services_sprites.png"
+#define CIVIC_TOWN "../art/store_civic_town/store_civic_town_sprites.png"
+#define TOWN_HALL "../art/store_civic_town_hall/store_civic_town_hall_sprites.png"
+#define FIRE_STATION "../art/store_civic_fire_station/store_civic_fire_station_sprites.png"
+#define CITY_HALL "../art/store_civic_city_hall/store_civic_city_hall_sprites.png"
+#define OFFICE_BLOCK "../art/store_civic_office_block/store_civic_office_block_sprites.png"
+#define MAIN_POST "../art/store_civic_main_post/store_civic_main_post_sprites.png"
+#define CENTRAL_LIBRARY "../art/store_civic_central_library/store_civic_central_library_sprites.png"
+#define POLICE_HQ "../art/store_civic_police_hq/store_civic_police_hq_sprites.png"
+#define OFFICE_TOWER "../art/store_civic_office_tower/store_civic_office_tower_sprites.png"
+#define OFFICE_COMPLEX "../art/store_civic_office_complex/store_civic_office_complex_sprites.png"
+#define CIVIC_TOWN_OFFICES "../art/store_civic_town_offices/store_civic_town_offices_sprites.png"
+
+// Each tile takes its store's cargos at 8/8 and mail. Passengers need no entry, since the engine lets them off at every
+// industry tile. Eatery tiles list only mail and take the foods the engine picks for their store through
+// INDTILE_FLAG_ACCEPT_ALL.
+#define FOOD [BRED, 8], [DAIR, 8], [MEAT, 8], [EGGS, 8], [BUGS, 8], [FISH, 8], [VEG_, 8]
+#define FOOD_ACCEPTS [FOOD, [MAIL, 2]]
+#define VILLAGE_ACCEPTS [FOOD, [PETR, 8], [MAIL, 2]]
+#define RESTAURANT_ACCEPTS [[MAIL, 2]]
+#define FUEL_ACCEPTS [[PETR, 8], [MAIL, 1]]
+#define GOODS_ACCEPTS [[CLTH, 8], [FURN, 8], [GOOD, 8], [MAIL, 2]]
+#define SCHOOL_ACCEPTS [[MAIL, 2]]
+#define CIVIC_ACCEPTS [[MAIL, 2]]
+#define MEDICAL_ACCEPTS [[MEDS, 8], [MAIL, 2]]
+#define MATERIALS_ACCEPTS [[WOOD, 8], [STEL, 8], [GLAS, 8], [MAIL, 2]]
+
+// Cell n of a sheet, h pixels tall.
+#define STORE_CELL(n, h) [10 + 70 * n, 60, 64, h, -31, 31 - h]
+
+// A tile drawing art on base set concrete, with the base set's building site while it goes up, as an industry tile with
+// ID id and special_flags set to flags, taking the cargo list that comes last, since cpp splits a bracketed list at its
+// commas. Saves keep tiles by ID, so IDs never change. A store stands on a slope with a foundation, as a house does.
+#define STORE_TILE_DRAWING(name, id, art, flags, ...) \
+	spritelayout name { \
+		ground { sprite: 1420; } \
+		building { sprite: 1421; hide_sprite: construction_state >= 3; } \
+		building { \
+			sprite: art; \
+			zextent: 64; \
+			hide_sprite: construction_state < 3; \
+			recolour_mode: RECOLOUR_REMAP; \
+			palette: PALETTE_USE_DEFAULT; \
+		} \
+	} \
+	item(FEAT_INDUSTRYTILES, name##_tile, id) { \
+		property { \
+			substitute: 0; \
+			special_flags: flags; \
+			land_shape_flags: 0; \
+			accepted_cargos: __VA_ARGS__; \
+		} \
+		graphics { name; } \
+	}
+
+// A tile drawing cell n of a sheet, h pixels tall.
+#define STORE_TILE(name, id, sheet, n, h, flags, ...) \
+	spriteset(name##_set, sheet) { STORE_CELL(n, h) } \
+	STORE_TILE_DRAWING(name, id, name##_set, flags, __VA_ARGS__)
+
+// Each store draws its company colour parts in dark blue or blue, picked from its random bits.
+switch (FEAT_INDUSTRIES, SELF, store_colour, random_bits & 1) {
+	0: return COLOUR_DARK_BLUE;
+	return COLOUR_BLUE;
+}
+
+// One store type. Towns and players found stores, never the map generator or random founding, and one never closes.
+// roles names a macro of bare labels and look the badge the engine reads to count a kind's town and city looks apart.
+// The engine takes the jobs from the kind and look, and picks an eatery's foods itself. A nearby station name of 0
+// leaves station names to the town.
+#define STORE(type, id, layout, cost, map_dot, roles, look, ...) \
+	item(FEAT_INDUSTRIES, type, id) { \
+		property { \
+			substitute: 0; \
+			name: string(STR_STORE_##type); \
+			nearby_station_name: 0; \
+			life_type: IND_LIFE_TYPE_BLACK_HOLE; \
+			layouts: [layout]; \
+			cargo_types: [__VA_ARGS__]; \
+			spec_flags: 0; \
+			conflicting_ind_types: []; \
+			prob_map_gen: 0; \
+			prob_in_game: 0; \
+			fund_cost_multiplier: cost; \
+			remove_cost_multiplier: 150; \
+			map_colour: map_dot; \
+			badges: [roles, look]; \
+		} \
+		graphics { colour: store_colour; } \
+	}
+
+// Founding costs scale with the footprint until the money scale sets them.
+#define COST_1X1 4
+#define COST_2X1 8
+#define COST_2X2 16
+
+#define GROCERY_DOT 152
+#define RESTAURANT_DOT 189
+#define FUEL_DOT 184
+#define GOODS_DOT 213
+#define SCHOOL_DOT 208
+#define MEDICAL_DOT 211
+#define BUILDERS_DOT 64
+#define CIVIC_DOT 174
+#define OFFICE_DOT 15
+
+#define TAKES_CAFE_FOOD accept_cargo("BRED"), accept_cargo("DAIR"), accept_cargo("MEAT"), accept_cargo("EGGS"), accept_cargo("BUGS"), accept_cargo("FISH")
+#define TAKES_FOOD TAKES_CAFE_FOOD, accept_cargo("VEG_")
+#define TAKES_GOODS accept_cargo("CLTH"), accept_cargo("FURN"), accept_cargo("GOOD")
+#define TAKES_MATERIALS accept_cargo("WOOD"), accept_cargo("STEL"), accept_cargo("GLAS")
+
+#define VILLAGE_ROLES "peeps_role/grocery", "peeps_role/restaurant", "peeps_role/gas_station"
+#define GROCERY_ROLES "peeps_role/grocery"
+#define RESTAURANT_ROLES "peeps_role/restaurant"
+#define GAS_ROLES "peeps_role/gas_station"
+#define GOODS_ROLES "peeps_role/general_store"
+#define SCHOOL_ROLES "peeps_role/school"
+#define HOSPITAL_ROLES "peeps_role/hospital"
+#define BUILDERS_ROLES "peeps_role/builders_yard"
+#define UNIVERSITY_ROLES "peeps_role/university"
+#define CHURCH_ROLES "peeps_role/church"
+#define TOWN_HALL_ROLES "peeps_role/town_hall"
+#define POST_ROLES "peeps_role/post_office"
+#define LIBRARY_ROLES "peeps_role/library"
+#define POLICE_ROLES "peeps_role/police"
+#define FIRE_ROLES "peeps_role/fire_station"
+#define OFFICE_ROLES "peeps_role/offices"
+#define VILLAGE_LOOK "peeps_look/village"
+#define TOWN_LOOK "peeps_look/town"
+#define CITY_LOOK "peeps_look/city"
+
+// 1x1 town looks and the village shop.
+STORE_TILE(grocery_0, 0, SHOPS, 0, 55, 0, FOOD_ACCEPTS)
+STORE_TILE(cafe_0, 1, CAFE, 0, 37, bitmask(INDTILE_FLAG_ACCEPT_ALL), RESTAURANT_ACCEPTS)
+STORE_TILE(general_store_0, 2, SHOPS, 2, 45, 0, GOODS_ACCEPTS)
+STORE_TILE(petrol_station_0, 3, SHOPS, 3, 37, 0, FUEL_ACCEPTS)
+STORE_TILE(village_shop_0, 4, RESTAURANT_VILLAGE, 2, 40, 0, VILLAGE_ACCEPTS)
+
+tilelayout village_shop_layout { 0, 0: village_shop_0_tile; }
+tilelayout grocery_layout { 0, 0: grocery_0_tile; }
+tilelayout cafe_layout { 0, 0: cafe_0_tile; }
+tilelayout petrol_station_layout { 0, 0: petrol_station_0_tile; }
+tilelayout general_store_layout { 0, 0: general_store_0_tile; }
+
+STORE(village_shop, 0, village_shop_layout, COST_1X1, GROCERY_DOT, VILLAGE_ROLES, VILLAGE_LOOK, TAKES_FOOD, accept_cargo("PETR"))
+STORE(grocery, 1, grocery_layout, COST_1X1, GROCERY_DOT, GROCERY_ROLES, TOWN_LOOK, TAKES_FOOD)
+STORE(cafe, 2, cafe_layout, COST_1X1, RESTAURANT_DOT, RESTAURANT_ROLES, TOWN_LOOK, TAKES_CAFE_FOOD)
+STORE(petrol_station, 3, petrol_station_layout, COST_1X1, FUEL_DOT, GAS_ROLES, TOWN_LOOK, accept_cargo("PETR"))
+STORE(general_store, 4, general_store_layout, COST_1X1, GOODS_DOT, GOODS_ROLES, TOWN_LOOK, TAKES_GOODS)
+
+// Two tile looks. A 2x1 store runs along the game's x, a scene column, and a 1x2 along y, a scene row.
+STORE_TILE(school_0, 5, SCHOOL_FORECOURT, 0, 52, 0, SCHOOL_ACCEPTS)
+STORE_TILE(school_1, 6, SCHOOL_FORECOURT, 1, 45, 0, SCHOOL_ACCEPTS)
+STORE_TILE(service_station_0, 7, SCHOOL_FORECOURT, 2, 37, 0, FUEL_ACCEPTS)
+STORE_TILE(service_station_1, 8, SCHOOL_FORECOURT, 3, 40, 0, FUEL_ACCEPTS)
+STORE_TILE(restaurant_0, 9, RESTAURANT_VILLAGE, 0, 37, bitmask(INDTILE_FLAG_ACCEPT_ALL), RESTAURANT_ACCEPTS)
+// The terrace, cut by tools/industrysets/terrace_sprites.py in sprite 1's box: parasols folded, or open with planters and
+// string lights on frame 1, which the engine sets while the restaurant draws visitors (DESIGN.md Restaurants as attractions).
+spriteset(restaurant_1_set, RESTAURANT_TERRACE) { STORE_CELL(0, 39) STORE_CELL(1, 39) }
+STORE_TILE_DRAWING(restaurant_1, 10, restaurant_1_set(min(animation_frame, 1)), bitmask(INDTILE_FLAG_ACCEPT_ALL), RESTAURANT_ACCEPTS)
+
+tilelayout school_layout { 0, 0: school_0_tile; 1, 0: school_1_tile; }
+tilelayout service_station_layout { 0, 0: service_station_0_tile; 1, 0: service_station_1_tile; }
+tilelayout restaurant_layout { 0, 0: restaurant_0_tile; 0, 1: restaurant_1_tile; }
+
+STORE(school, 5, school_layout, COST_2X1, SCHOOL_DOT, SCHOOL_ROLES, TOWN_LOOK)
+STORE(service_station, 6, service_station_layout, COST_2X1, FUEL_DOT, GAS_ROLES, CITY_LOOK, accept_cargo("PETR"))
+STORE(restaurant, 7, restaurant_layout, COST_2X1, RESTAURANT_DOT, RESTAURANT_ROLES, CITY_LOOK, TAKES_FOOD)
+
+// 2x2 looks: cells by tile as the head comment says.
+#define BIG_STORE_TILES(name, id, sheet, h0, h1, h2, h3, ...) \
+	STORE_TILE(name##_0, id, sheet, 0, h0, 0, __VA_ARGS__) \
+	STORE_TILE(name##_1, id + 1, sheet, 1, h1, 0, __VA_ARGS__) \
+	STORE_TILE(name##_2, id + 2, sheet, 2, h2, 0, __VA_ARGS__) \
+	STORE_TILE(name##_3, id + 3, sheet, 3, h3, 0, __VA_ARGS__) \
+	tilelayout name##_layout { \
+		0, 0: name##_0_tile; \
+		1, 0: name##_2_tile; \
+		0, 1: name##_1_tile; \
+		1, 1: name##_3_tile; \
+	}
+
+BIG_STORE_TILES(supermarket, 11, SUPERMARKET, 54, 49, 53, 44, FOOD_ACCEPTS)
+BIG_STORE_TILES(department_store, 15, DEPARTMENT, 57, 59, 59, 69, GOODS_ACCEPTS)
+BIG_STORE_TILES(secondary_school, 19, SCHOOL_CITY, 50, 51, 51, 32, SCHOOL_ACCEPTS)
+BIG_STORE_TILES(clinic, 23, CLINIC, 43, 46, 45, 47, MEDICAL_ACCEPTS)
+BIG_STORE_TILES(hospital, 27, HOSPITAL, 63, 64, 64, 43, MEDICAL_ACCEPTS)
+
+STORE(supermarket, 8, supermarket_layout, COST_2X2, GROCERY_DOT, GROCERY_ROLES, CITY_LOOK, TAKES_FOOD)
+STORE(department_store, 9, department_store_layout, COST_2X2, GOODS_DOT, GOODS_ROLES, CITY_LOOK, TAKES_GOODS)
+STORE(secondary_school, 10, secondary_school_layout, COST_2X2, SCHOOL_DOT, SCHOOL_ROLES, CITY_LOOK)
+STORE(clinic, 11, clinic_layout, COST_2X2, MEDICAL_DOT, HOSPITAL_ROLES, TOWN_LOOK, accept_cargo("MEDS"))
+STORE(hospital, 12, hospital_layout, COST_2X2, MEDICAL_DOT, HOSPITAL_ROLES, CITY_LOOK, accept_cargo("MEDS"))
+
+// Builders' yards, added after the others so old saves keep their tile and type IDs.
+STORE_TILE(builders_yard_0, 31, BUILDERS_TOWN, 0, 36, 0, MATERIALS_ACCEPTS)
+STORE_TILE(builders_yard_1, 32, BUILDERS_TOWN, 1, 35, 0, MATERIALS_ACCEPTS)
+
+tilelayout builders_yard_layout { 0, 0: builders_yard_0_tile; 1, 0: builders_yard_1_tile; }
+
+BIG_STORE_TILES(builders_merchant, 33, BUILDERS_CITY, 58, 60, 52, 37, MATERIALS_ACCEPTS)
+
+STORE(builders_yard, 13, builders_yard_layout, COST_2X1, BUILDERS_DOT, BUILDERS_ROLES, TOWN_LOOK, TAKES_MATERIALS)
+STORE(builders_merchant, 14, builders_merchant_layout, COST_2X2, BUILDERS_DOT, BUILDERS_ROLES, CITY_LOOK, TAKES_MATERIALS)
+
+// The university, after the builders' yards for the same reason.
+BIG_STORE_TILES(university, 37, UNIVERSITY, 53, 51, 38, 48, SCHOOL_ACCEPTS)
+
+STORE(university, 15, university_layout, COST_2X2, SCHOOL_DOT, UNIVERSITY_ROLES, CITY_LOOK)
+
+// Civic buildings and offices (DESIGN.md Civic buildings), after the university for the same reason. The village looks
+// are two to a sheet, the four 1x1 town looks share one, and each 2x1 look is cells 0 and 1 of its own sheet.
+STORE_TILE(church_0, 41, CIVIC_VILLAGE, 0, 49, 0, CIVIC_ACCEPTS)
+STORE_TILE(village_hall_0, 42, CIVIC_VILLAGE, 1, 54, 0, CIVIC_ACCEPTS)
+STORE_TILE(village_post_office_0, 43, CIVIC_VILLAGE_SERVICES, 0, 44, 0, CIVIC_ACCEPTS)
+STORE_TILE(village_library_0, 44, CIVIC_VILLAGE_SERVICES, 1, 44, 0, CIVIC_ACCEPTS)
+STORE_TILE(offices_0, 45, CIVIC_TOWN, 0, 58, 0, CIVIC_ACCEPTS)
+STORE_TILE(police_station_0, 46, CIVIC_TOWN, 1, 41, 0, CIVIC_ACCEPTS)
+STORE_TILE(library_0, 47, CIVIC_TOWN, 2, 40, 0, CIVIC_ACCEPTS)
+STORE_TILE(post_office_0, 48, CIVIC_TOWN, 3, 37, 0, CIVIC_ACCEPTS)
+STORE_TILE(town_hall_0, 49, TOWN_HALL, 0, 77, 0, CIVIC_ACCEPTS)
+STORE_TILE(town_hall_1, 50, TOWN_HALL, 1, 68, 0, CIVIC_ACCEPTS)
+STORE_TILE(fire_station_0, 51, FIRE_STATION, 0, 41, 0, CIVIC_ACCEPTS)
+STORE_TILE(fire_station_1, 52, FIRE_STATION, 1, 52, 0, CIVIC_ACCEPTS)
+STORE_TILE(main_post_office_0, 53, MAIN_POST, 0, 79, 0, CIVIC_ACCEPTS)
+STORE_TILE(main_post_office_1, 54, MAIN_POST, 1, 49, 0, CIVIC_ACCEPTS)
+STORE_TILE(central_library_0, 55, CENTRAL_LIBRARY, 0, 57, 0, CIVIC_ACCEPTS)
+STORE_TILE(central_library_1, 56, CENTRAL_LIBRARY, 1, 47, 0, CIVIC_ACCEPTS)
+STORE_TILE(police_headquarters_0, 57, POLICE_HQ, 0, 79, 0, CIVIC_ACCEPTS)
+STORE_TILE(police_headquarters_1, 58, POLICE_HQ, 1, 73, 0, CIVIC_ACCEPTS)
+BIG_STORE_TILES(city_hall, 59, CITY_HALL, 64, 69, 60, 62, CIVIC_ACCEPTS)
+BIG_STORE_TILES(office_block, 63, OFFICE_BLOCK, 67, 74, 73, 78, CIVIC_ACCEPTS)
+
+tilelayout church_layout { 0, 0: church_0_tile; }
+tilelayout village_hall_layout { 0, 0: village_hall_0_tile; }
+tilelayout village_post_office_layout { 0, 0: village_post_office_0_tile; }
+tilelayout village_library_layout { 0, 0: village_library_0_tile; }
+tilelayout offices_layout { 0, 0: offices_0_tile; }
+tilelayout police_station_layout { 0, 0: police_station_0_tile; }
+tilelayout library_layout { 0, 0: library_0_tile; }
+tilelayout post_office_layout { 0, 0: post_office_0_tile; }
+tilelayout town_hall_layout { 0, 0: town_hall_0_tile; 1, 0: town_hall_1_tile; }
+tilelayout fire_station_layout { 0, 0: fire_station_0_tile; 1, 0: fire_station_1_tile; }
+tilelayout main_post_office_layout { 0, 0: main_post_office_0_tile; 1, 0: main_post_office_1_tile; }
+tilelayout central_library_layout { 0, 0: central_library_0_tile; 1, 0: central_library_1_tile; }
+tilelayout police_headquarters_layout { 0, 0: police_headquarters_0_tile; 1, 0: police_headquarters_1_tile; }
+
+STORE(church, 16, church_layout, COST_1X1, CIVIC_DOT, CHURCH_ROLES, VILLAGE_LOOK)
+STORE(village_hall, 17, village_hall_layout, COST_1X1, CIVIC_DOT, TOWN_HALL_ROLES, VILLAGE_LOOK)
+STORE(village_post_office, 18, village_post_office_layout, COST_1X1, CIVIC_DOT, POST_ROLES, VILLAGE_LOOK)
+STORE(village_library, 19, village_library_layout, COST_1X1, CIVIC_DOT, LIBRARY_ROLES, VILLAGE_LOOK)
+STORE(town_hall, 20, town_hall_layout, COST_2X1, CIVIC_DOT, TOWN_HALL_ROLES, TOWN_LOOK)
+STORE(post_office, 21, post_office_layout, COST_1X1, CIVIC_DOT, POST_ROLES, TOWN_LOOK)
+STORE(library, 22, library_layout, COST_1X1, CIVIC_DOT, LIBRARY_ROLES, TOWN_LOOK)
+STORE(police_station, 23, police_station_layout, COST_1X1, CIVIC_DOT, POLICE_ROLES, TOWN_LOOK)
+STORE(fire_station, 24, fire_station_layout, COST_2X1, CIVIC_DOT, FIRE_ROLES, TOWN_LOOK)
+STORE(offices, 25, offices_layout, COST_1X1, OFFICE_DOT, OFFICE_ROLES, TOWN_LOOK)
+STORE(city_hall, 26, city_hall_layout, COST_2X2, CIVIC_DOT, TOWN_HALL_ROLES, CITY_LOOK)
+STORE(main_post_office, 27, main_post_office_layout, COST_2X1, CIVIC_DOT, POST_ROLES, CITY_LOOK)
+STORE(central_library, 28, central_library_layout, COST_2X1, CIVIC_DOT, LIBRARY_ROLES, CITY_LOOK)
+STORE(police_headquarters, 29, police_headquarters_layout, COST_2X1, CIVIC_DOT, POLICE_ROLES, CITY_LOOK)
+STORE(office_block, 30, office_block_layout, COST_2X2, OFFICE_DOT, OFFICE_ROLES, CITY_LOOK)
+
+// More office looks, at the end so earlier tile and type IDs stay put. The town picks one office type at random, so a
+// city's blocks vary. The two 1x1 town looks share a sheet.
+BIG_STORE_TILES(office_tower, 67, OFFICE_TOWER, 64, 74, 73, 84, CIVIC_ACCEPTS)
+BIG_STORE_TILES(office_complex, 71, OFFICE_COMPLEX, 64, 63, 65, 66, CIVIC_ACCEPTS)
+STORE_TILE(office_building_0, 75, CIVIC_TOWN_OFFICES, 0, 77, 0, CIVIC_ACCEPTS)
+STORE_TILE(business_centre_0, 76, CIVIC_TOWN_OFFICES, 1, 70, 0, CIVIC_ACCEPTS)
+
+tilelayout office_building_layout { 0, 0: office_building_0_tile; }
+tilelayout business_centre_layout { 0, 0: business_centre_0_tile; }
+
+STORE(office_tower, 31, office_tower_layout, COST_2X2, OFFICE_DOT, OFFICE_ROLES, CITY_LOOK)
+STORE(office_complex, 32, office_complex_layout, COST_2X2, OFFICE_DOT, OFFICE_ROLES, CITY_LOOK)
+STORE(office_building, 33, office_building_layout, COST_1X1, OFFICE_DOT, OFFICE_ROLES, TOWN_LOOK)
+STORE(business_centre, 34, business_centre_layout, COST_1X1, OFFICE_DOT, OFFICE_ROLES, TOWN_LOOK)

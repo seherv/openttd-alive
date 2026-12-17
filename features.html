@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>openttd-alive Checklist</title>
+<style>
+:root {
+	--s1: 4px;
+	--s2: 8px;
+	--s3: 12px;
+	--s4: 16px;
+	--s5: 24px;
+	--radius: 4px;
+	--fs-small: 12px;
+	--fs-base: 13px;
+	--fs-head: 14px;
+	--row-gap: 6px;
+	--tick: 16px;
+	--meta: 11ch;
+	--control-h: 28px;
+
+	--c-bg: #e9e7e1;
+	--c-panel: #f5f3ee;
+	--c-text: #2a2b2e;
+	--c-muted: #66686d;
+	--c-border: #d2cfc7;
+	--c-track: #dedbd3;
+	--c-built: #8a8c91;
+	--c-played: #3d7a4c;
+	--c-next: #a85f14;
+	--c-open: #3b5fa3;
+	--c-focus: #3b5fa3;
+	--c-chip-on: #2a2b2e;
+	--c-chip-on-text: #f5f3ee;
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--c-bg: #1c1e21;
+		--c-panel: #24272b;
+		--c-text: #d8d5ce;
+		--c-muted: #8f9298;
+		--c-border: #373b41;
+		--c-track: #30343a;
+		--c-built: #6c7077;
+		--c-played: #6aab7a;
+		--c-next: #d5964b;
+		--c-open: #7f9bd4;
+		--c-focus: #7f9bd4;
+		--c-chip-on: #d8d5ce;
+		--c-chip-on-text: #1c1e21;
+	}
+}
+:root[data-theme="dark"] {
+	--c-bg: #1c1e21;
+	--c-panel: #24272b;
+	--c-text: #d8d5ce;
+	--c-muted: #8f9298;
+	--c-border: #373b41;
+	--c-track: #30343a;
+	--c-built: #6c7077;
+	--c-played: #6aab7a;
+	--c-next: #d5964b;
+	--c-open: #7f9bd4;
+	--c-focus: #7f9bd4;
+	--c-chip-on: #d8d5ce;
+	--c-chip-on-text: #1c1e21;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+	margin: 0;
+	background: var(--c-bg);
+	color: var(--c-text);
+	font: var(--fs-base)/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+
+.top {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	background: var(--c-bg);
+	border-bottom: 1px solid var(--c-border);
+	padding: var(--s3) var(--s4);
+}
+.title-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--s2) var(--s4);
+	margin-bottom: var(--s2);
+}
+h1 { font-size: var(--fs-head); font-weight: 600; margin: 0; }
+.sub { color: var(--c-muted); }
+.counts { margin-left: auto; display: flex; gap: var(--s4); font-variant-numeric: tabular-nums; }
+.counts b { font-weight: 600; }
+.counts .played b { color: var(--c-played); }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.search {
+	height: var(--control-h);
+	width: 220px;
+	max-width: 100%;
+	padding: 0 var(--s2);
+	border: 1px solid var(--c-border);
+	border-radius: var(--radius);
+	background: var(--c-panel);
+	color: var(--c-text);
+	font: inherit;
+}
+.search::placeholder { color: var(--c-muted); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--s1); }
+.chip, .toggle {
+	height: var(--control-h);
+	padding: 0 var(--s3);
+	border: 1px solid var(--c-border);
+	border-radius: var(--radius);
+	background: var(--c-panel);
+	color: var(--c-text);
+	font: inherit;
+	cursor: pointer;
+}
+.chip:hover, .toggle:hover { border-color: var(--c-muted); }
+.chip[aria-pressed="true"], .toggle[aria-pressed="true"] {
+	background: var(--c-chip-on);
+	border-color: var(--c-chip-on);
+	color: var(--c-chip-on-text);
+}
+.toggle { margin-left: auto; }
+
+.areas {
+	padding: var(--s4);
+	columns: 340px;
+	column-gap: var(--s3);
+}
+.area {
+	break-inside: avoid;
+	margin: 0 0 var(--s3);
+	background: var(--c-panel);
+	border: 1px solid var(--c-border);
+	border-radius: var(--radius);
+	padding: var(--s3);
+}
+.area-head { display: flex; align-items: baseline; gap: var(--s2); }
+h2 { font-size: var(--fs-head); font-weight: 600; margin: 0; }
+.owner { color: var(--c-muted); font-size: var(--fs-small); }
+.area-count { margin-left: auto; color: var(--c-muted); font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
+.bar {
+	position: relative;
+	height: 3px;
+	margin: var(--s2) 0 var(--s2);
+	background: var(--c-track);
+	border-radius: 2px;
+	overflow: hidden;
+}
+.bar span { position: absolute; top: 0; bottom: 0; left: 0; }
+.bar .built { background: var(--c-built); }
+.bar .played { background: var(--c-played); }
+
+.rows { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--row-gap); }
+.row {
+	display: grid;
+	grid-template-columns: var(--tick) minmax(0, 1fr) var(--meta);
+	column-gap: var(--s2);
+	align-items: start;
+}
+.row label { display: contents; cursor: pointer; }
+.row input {
+	width: var(--tick);
+	height: var(--tick);
+	margin: 2px 0 0;
+	accent-color: var(--c-played);
+	cursor: pointer;
+}
+.text { min-width: 0; }
+.name { display: block; }
+.desc { display: block; color: var(--c-muted); font-size: var(--fs-small); }
+body.compact .desc { display: none; }
+.meta {
+	justify-self: end;
+	color: var(--c-muted);
+	font: var(--fs-small)/20px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+	white-space: nowrap;
+}
+.tag {
+	justify-self: end;
+	display: inline-flex;
+	align-items: center;
+	height: 18px;
+	margin-top: 1px;
+	padding: 0 var(--s2);
+	border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+	border-radius: 3px;
+	font-size: 11px;
+	font-weight: 600;
+}
+.tag.next { color: var(--c-next); }
+.tag.open { color: var(--c-open); }
+.tag.later { color: var(--c-muted); }
+.row.later .name { color: var(--c-muted); }
+.row.is-played .name { color: var(--c-muted); }
+
+.empty {
+	margin: var(--s5) var(--s4);
+	color: var(--c-muted);
+}
+.foot {
+	padding: 0 var(--s4) var(--s5);
+	color: var(--c-muted);
+	font-size: var(--fs-small);
+}
+
+@media (max-width: 560px) {
+	.top { position: static; }
+	.counts { margin-left: 0; width: 100%; }
+	.search { width: 100%; }
+	.toggle { margin-left: 0; }
+	.areas { columns: 1; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+	<div class="title-row">
+		<h1>openttd-alive</h1>
+		<span class="sub">Feature checklist, updated 2026-11-19</span>
+		<span class="counts" id="counts"></span>
+	</div>
+	<div class="controls">
+		<input class="search" id="search" type="search" placeholder="Search features" title="Search features (/)" aria-label="Search features">
+		<div class="chips" id="chips" role="group" aria-label="Filter by status"></div>
+		<button class="toggle" id="details" type="button" aria-pressed="true" title="Show or hide the line under each feature (d)">Details</button>
+	</div>
+</header>
+<main class="areas" id="areas"></main>
+<p class="empty" id="empty" hidden></p>
+<p class="foot">Tick a built feature once it has felt right in a real game. Ticks stay in this browser only. Sources: DESIGN.md, REDESIGN.md, TODO.md and the commit history of jgrpp and this repo. Commits without a prefix are in jgrpp, the sets' commits are in this repo.</p>
+
+<script>
+"use strict";
+
+const AREAS = [
+	{ key: "trips", name: "Trips" },
+	{ key: "towns", name: "Towns" },
+	{ key: "world", name: "World generation" },
+	{ key: "needs", name: "Needs and stores" },
+	{ key: "mood", name: "Town mood" },
+	{ key: "industry", name: "Industry" },
+	{ key: "routing", name: "Routing" },
+	{ key: "roads", name: "Roads and streets" },
+	{ key: "screens", name: "Screens" },
+	{ key: "company", name: "Company side" },
+	{ key: "sets", name: "Industry and house sets", owner: "session -50" },
+	{ key: "looks", name: "Looks" },
+	{ key: "engine", name: "Engine" },
+];
+
+/* status: built, next (agreed and queued), later (decided or liked, not queued), open (needs a decision) */
+const FEATURES = [
+	["trips", "commutes", "Commutes", "built", "3ee7f8e 1707ee5d86 21592db734", "Peep trips", "Most workers leave between 7:00 and 8:15 and head home between 15:45 and 17:30, for an 8 hour shift. A job within 8 tiles is walked. A worker who finds no ride looks again every hour until 13:00, else skips the day."],
+	["trips", "walk-trips", "Everyday walks", "built", "1707ee5d86 39d03d634f dc77e2bc77 999e108347 e14c28156e", "DESIGN.md Walkers on the map", "A real rush hour, lunch walks from work to a café, restaurant or village shop, strolls and dog walks to parks in the evening, and retirees at the bar most mornings for breakfast and every other day for tapas. A village shop is the bar where there is no café."],
+	["trips", "ages", "Kids and retirees", "built", "3fcc5454c2 1fd26a2cfb", "DESIGN.md Peep ages", "About 1 in 6 residents is a kid who walks to school before 8 and home at 15, often with a parent. A village kid with no school rides to the nearest town's school, and grows unhappy, up to a cap, with no ride there. About 1 in 5 is retired and spends the day out. Neither counts as jobless."],
+	["trips", "outings", "Leisure outings", "built", "5c98a74 998b7a0 9443b4f", "Leisure trips", "Evening outings by habit, daytime outings for peeps without a job, night owls after midnight."],
+	["trips", "family", "Family visits", "built", "99dabd0", "Family visits", "5% of outings visit the family town. A new line unlocks visits that were already wanted."],
+	["trips", "night-shifts", "Night shifts", "built", "8dddef9", "Night shifts", "A few workers work nights at hotels and big offices, and the employer drives them when a line fails."],
+	["trips", "tourism", "Tourism and overnight stays", "built", "6cc3ad7 8d3effc 8ba94fc 23c33c8 a6597df", "Tourism and long trips", "Trips to cities, parks, stadiums, coast and mountains. Long trips stay over, and adventurers spread word."],
+	["trips", "family-stays", "Family trips with stays", "built", "e18788d", "Tourism and long trips", "Family too far for a day out gets a trip with a stay, sleeping at the family's most nights."],
+	["trips", "stranding", "Stranded peeps", "built", "3ee7f8e", "Peep trips", "A peep with no way on waits for a ride home and walks home after 3 peep days."],
+	["trips", "grocery-shopping", "Grocery shopping", "built", "37f00f6", "Needs loop", "Residents above the founding size shop for food every 3 days at the nearest grocery with food within 32 tiles, on foot within 16 tiles, else by a planned ride."],
+	["trips", "shopping", "Goods and clinic trips", "built", "515e224 f90dcaf 7cf4fd6", "Needs loop, goods and clinic trips", "Residents past the founding size go for goods every 7 days, a wish, and to a clinic every 50, a need that weighs as much as food, riding as far as it takes when their town has no clinic. A kid goes there with an adult of its home."],
+	["trips", "universities", "Universities", "built", "36495f94eb 0c4df391d2 47a91abf0e 919c54fece ff27e09342", "DESIGN.md Universities and students", "About 1 in 25 residents is a student. Each city of 10,000 grows a university, a University town has one from its founding, and students from towns within a day's ride go there each morning and home in the afternoon."],
+	["trips", "retirees", "Retirees", "built", "3fcc5454c2 e14c28156e", "DESIGN.md Peep ages", "Retirees spend the day on strolls, outings, shopping and family visits, and walk to the café or village shop for breakfast most days and for tapas about every other day."],
+	["trips", "festivals", "Festivals", "built", "45ed53f617", "DESIGN.md Town festivals", "Every town holds a 3 day festival a year, most in summer. It draws visitors from far away, crowds gather round the centre in the evening, and the news names it 2 days ahead."],
+	["trips", "seasons", "Weekends and summer holidays", "built", "841dd0f57a", "DESIGN.md Weekends and summer holidays", "A 7 day week on the peep clock. Offices and schools close on Saturday and Sunday, so there is no rush hour and more people go out. In July and August kids are off, school staff rest with them, and many workers take a holiday trip."],
+
+	["towns", "houses", "Homes and jobs from houses", "built", "45ba6d1", "Peeps from houses", "One peep per resident. Houses split into homes and workplaces by look, and population counts residents."],
+	["towns", "job-search", "Job search", "built", "45ba6d1", "Peeps from houses", "Half the residents look for work, walking or along linked stations, and quit after 5 skipped days."],
+	["towns", "sprawl", "Sprawl", "built", "7f72ad2", "Town sprawl", "Houses thin out toward the edge, so one stop catches fewer people."],
+	["towns", "satellites", "Satellite suburbs", "built", "31af35e", "Town sprawl", "Big towns grow suburbs along their roads, at a station on a line out of town when there is one."],
+	["towns", "satellite-liking", "Suburbs by liked companies", "built", "0379d9f", "Company ratings", "A town that rates a company Excellent looks for a suburb site twice as often by that company's stops out past its edge, and as before when they offer none."],
+	["towns", "hamlets", "Hamlets", "built", "9713d70 ac37116", "Town sprawl", "Big towns found small new towns out along the network. A setting turns them off."],
+	["towns", "beds", "Guest beds and hotels", "built", "8ba94fc e18788d 2948088dee", "Tourism and long trips", "2 guests per 50 residents. Towns from 300 that turn trips away build guesthouses, and towns past 2,000 also bigger hotels."],
+	["towns", "resort-zone", "Resort promenades", "built", "29e178c692 8cb5d760f6 c0eda7edff", "Resort hotel zone", "A resort from 300 residents gets a promenade along its shore, else up its steepest street, where it builds its big hotels of 250 beds. The town builds nothing between a shore promenade and the sea."],
+	["towns", "move-out", "Homes empty and come down", "built", "31ac96a", "Needs loop", "Under 50% needs met, the unhappiest homes empty, turn grey, and come down after 4 peep days."],
+	["towns", "displaced-residents", "Displaced residents", "built", "ab2ac9d48a 95e3ada", "Local authority", "A house a company clears sends its people to container homes at the town edge. The town builds for them first, 4 times as fast, and the company loses rating there until they move in. After 30 days they leave."],
+	["towns", "founding-floor", "Founding-size floor", "built", "31ac96a", "Needs loop", "Towns never shrink below their founding size, whose residents eat from local gardens when no store has food."],
+	["towns", "town-names", "Bugos town names", "built", "2d70886 6a126d2", "Town names", "Every town is named after a bird, fish, bugo or other critter on a Spanish shape, in Spanish or English, picked with the world. Bugos (Spanish) is the default. A town's site picks its place word and its critter, so sardines live by the sea."],
+	["towns", "world-language", "Names in the world's language", "built", "939df6debb", "Town names", "Station, district, depot, industry, store and company names and the map signs read in the language of the world's town names, whatever language the menus use."],
+	["towns", "station-names", "Station names by place", "built", "20b531dacb", "Station names", "A new station takes a word from what stands near it, by kind: Plaza Mayor, Mercado, Hospital, Polígono, La Ribera, Apeadero for a halt out of town, Calle Mayor and other street words for stops. A stop's map sign shows only its word."],
+	["towns", "districts", "Named districts", "built", "76d4e1afd7", "Station names", "Suburbs, and each size step of a big town, name a district drawn on the map smaller than a town name, and stops there take its name. Stops on the road out to a neighbour take Carretera de and the neighbour's name."],
+	["towns", "rename-suggestions", "Station rename suggestions", "built", "9d98bafda7", "Station names", "The station rename box offers the words that fit the station in a dropdown."],
+	["towns", "civic-buildings", "Civic buildings and offices", "built", "f22042d30e", "Civic buildings and offices", "Every town gets the civic buildings of its size, from a village church, hall, post office and library to a city hall, police headquarters and office blocks. Towns and cities fill their jobs gap with offices round the centre, in three looks per size. ITL's shopping centre holds 40 jobs."],
+	["towns", "moving-house", "Moving house", "built", "f10f8f0d14 9d28cd4482", "Moving house", "Peeps change homes, and housing pressure grows sleeper towns. People whose home their town clears, or who leave a failing town for a served neighbour, wait in container homes until new homes take them. A city with no free plot, and from 5,000 people 1 growth step in 8, builds in a sleeper town within 45 minutes on your lines, and city workers move there and ride in. The town window names a sleeper town's city and how many ride there to work, and the Needs window counts who moved in and out."],
+	["towns", "hotel-badge", "Hotels further out", "built", "7b5565c", "Hotels, Further out", "Town hotels of 93 beds stand in every zone but the town edge, so a big town short of beds no longer fills them only with guesthouses."],
+
+	["needs", "store-buildings", "Store buildings", "built", "cec5b64 629a897", "Town needs, Stores stage", "13 store types. Each town gets the stores its residents call for, where homes are farthest from one."],
+	["needs", "store-industries", "Stores as industries", "built", "070740b", "Town needs, Stores become industries, First slice", "Every store is an industry. Towns build theirs, players found one by a town road, and its window shows what it holds. Houses take only passengers and mail."],
+	["needs", "spread-groceries", "Groceries for spread towns", "built", "08e5daa", "Needs loop, Shopping walk", "A town with 500 residents past a 16-tile walk from every grocery builds another grocery where the walk reaches most of them."],
+	["needs", "grocery-stock", "Grocery stock", "built", "37f00f6 e03bf01", "Needs loop", "Groceries keep a week of the bread, milk, protein and vegetables delivered to them, refuse food when full, and fresh food spoils in 7 days."],
+	["needs", "store-stock", "Store stock", "built", "7ed26de", "Town needs, Stores become industries, Demand model", "Petrol stations, general stores and clinics keep a week of the fuel, goods and medicine delivered to them, refuse more when full, and all residents use them up. No effect on the town yet."],
+	["needs", "food-growth", "Food limits growth", "built", "37f00f6", "Needs loop", "A town grows past its founding size only while its groceries hold food. One average farm's food feeds about 5,000."],
+	["needs", "shortage-news", "Shortage news and grey stores", "built", "7d1f1ef 345b4ab 316509e 1966b98 0c1a12e 6c0ac2e 06112bd", "Needs loop, REDESIGN.md News", "A grocery with empty shelves turns grey. News names every food a town ran out of, and whether some or even more of its shoppers can't reach its shops, then says when that is fixed, once the food has held at two daily checks in a row. A food that runs out after a town heard only that its shoppers can't reach its shops gets its own item and its own answer, once per shortage."],
+	["needs", "shops-row", "Shops row and growth cause", "built", "1966b98 0ecf6d1", "REDESIGN.md Town window", "The Needs window's Shops row and the town window's growth cause line."],
+	["needs", "meals-out", "Meals out", "built", "6350af2 3620062 62f3bb8", "Town needs: meals out", "Cafés take bread, dairy and a protein, restaurants a protein and two more foods, each building its own menu. Residents past the founding size eat out about one day in ten, and day workers lunch at an eatery within 10 tiles of the job 1 shift in 3, or bring lunch when none is near. A missed meal counts against wishes, shown on the Needs window's Meals row. A city eats about 5% of its food out. Eatery shelves have room for lunch too, so a café holds about 2.7 times what it did. All of it is in the play build of 29 October."],
+	["needs", "menus", "Restaurant menus", "built", "66a62ac948 60f8b19511 7dd832bcff 953ee561af", "Restaurants as attractions", "A restaurant takes all seven foods and its menu leans to foods made near its town. With bread, dairy, vegetables and three proteins in stock it draws tourists, who eat a tasting meal there, and opens its terrace parasols under string lights. The Needs window lists each restaurant and what its kitchen lacks."],
+	["needs", "demand-model", "Real amounts", "built", "9947e99 e03bf01 7ed26de 0f4ece6 f6fa6a4", "Town needs, Stores become industries, Demand model, REDESIGN.md Daily figures", "Every rate is real: 250 g of bread a head a day, a 200 cow dairy farm. Food counts in 100 kg units shown in tenths, as 2.6 t of bread, every window reads per day, and old vehicles carry their full mass. All 4 slices built: the units, read in tenths, old vehicles' masses, every producer making its real amount a day with jobs to match, shelves at petrol stations, general stores and clinics that all residents use up, and slice 4, every window a day, from \"219 tonnes of coal a day\" in the industry window to the town window's \"Passengers: 46 of 122 a day\", the station window's \"Coal: 214 tonnes a day\" and \"Grain: 50.0 of 200.0 tonnes in stock\"."],
+	["needs", "power-coal", "Towns burn coal", "built", "0d33ef8 0599aef c0b389e4b4", "Town needs, Building materials and power, Coverage in play, Where a need goes", "Towns burn 4 kg of coal a head a day from the power stations within 128 tiles, or from the nearest power station at any distance when none is in reach. A town's want splits over its power stations by the coal their mines can send, so every coal line to it is used, and what no line covers is asked of the nearest, so a power station's stock falls with its towns' use and it takes coal again once it has room. A new map gets a power station near every town."],
+	["needs", "power-need", "Power as a need", "built", "e14639b 2a7dfb7 0599aef 158060a ba14337597", "Town needs, Building materials and power, Coverage in play", "Past its founding size a town grows only from 75% powered and loses a home every 4 peep days under 50%, with the growth row, news when homes start going and when power is back, and the power station's town rows. A power station hands out coal by its crew: a quarter of what its towns want with nobody at work, all of it with every shift worked, and the town window then reads short of workers. A power station takes 8 days of what its towns want, and at least 52 t, two 26 t truck loads. The town window's Power row names the station that gave the town the most coal, the town's share, the distance and direction, and the coal got of the need while short. A click scrolls there."],
+	["needs", "power-founding", "Power at the founding size", "built", "869cf3b", "Town needs, Building materials and power", "A town at its founding size asks the power stations it draws from, nearest first up to the first holding coal, for 8 days of its next house's coal, so each opens with room for 52 t, the town grows once one holds coal, and the power station's window lists it as waiting to grow. Since everyone buys, its residents burn coal themselves, so it no longer asks."],
+	["needs", "builders-yard", "Builders' yard", "built", "71170f5 f07afa2", "Town needs, Stores become industries, Building materials and power", "Past its founding size a town keeps one building site plus one per 100 houses and starts no home while it has that many. Wood, steel and glass at its builders' yards finish a site at once, so a served town grows at its usual pace and an unserved one about a third as fast. Villages get none, but a player can found one."],
+	["needs", "everyone-buys", "Everyone buys", "built", "d9cea65", "Town needs: everyone buys", "Every resident buys from the stores and burns coal at the power stations a company supplies, not only those past the founding size, so stores take about 100 times more freight. Residents past the founding size still shop on trips and drive growth. The rest take their day straight off the shelves, leaving a few days of stock for other buyers, and go without, with no effect, when a store runs short, so a town nobody supplies keeps its size."],
+
+	["mood", "shares", "Ride shares and causes", "built", "fc3f064", "Town mood", "Each town counts needed and wished rides met, and names the biggest cause of misses."],
+	["mood", "rating", "Rating from mood", "built", "b081c7e", "Town mood", "Ratings move 40 points a month toward a target set by needs and wishes met."],
+	["mood", "stranding-cost", "Stranding costs and rescues", "built", "b081c7e", "Town mood", "Stranding peeps costs the last carrier money and rating, and a rescuer earns a bonus."],
+	["mood", "grudge", "Grudge", "built", "0f6389e", "Town mood", "Peeps pass over stops of companies their town dislikes, where they have a choice."],
+	["mood", "liking", "Liked companies", "built", "4d67eb3 5cfb062 627369a", "Company ratings", "Peeps favour stops of companies their town likes, a tile closer per 100 points above 500 and at most 5, where they have a choice. Outings, family visits and trips leave from the first such stop whose lines reach where they go, and from the old one until the plan reaches it."],
+	["mood", "company-ratings", "Ratings per company", "built", "065af63 f06267d", "Company ratings", "Each company's rating follows its own share of the town's rides and food, shown as two percents beside its rating in the Local authority window."],
+	["mood", "town-character", "Town character and patience", "built", "4e8f1eed9b 2f7abc31f4 d5a8b0a9b4", "Town character", "Each town is a country town, trade town, port, works town, resort or university town, picked from its place at generation. Its character sets how long its people accept waiting at a stop, 20 to 45 minutes, doubled in a village and halved in a city. Rides after a longer wait count less in the rating, down to half. The town window shows the character, the Local authority window each company's typical wait."],
+	["mood", "rides-share", "Shared towns score fairly", "built", "0cd5366 a22091a", "Company ratings", "Each company's Rides half follows its share of the town's rides in proportion, so two companies splitting a town each earn about half, and a company that carried no passengers earns none."],
+	["mood", "outstanding-statue", "Outstanding counts as a statue", "built", "504e50d", "Company ratings", "An Outstanding rating gives your stations in that town the statue's cargo rating bonus, and the rating tooltip says why."],
+	["mood", "mergers", "Debts move in mergers", "built", "00e0e28", "Town mood", "A merger moves stranding debts with the ratings it hands over."],
+	["mood", "councils", "Town councils", "built", "bd905ad99b 7487e04d55 f1b8a9398f 292fa07bd3", "Council, the first wishes", "Each town from 300 residents asks for up to 4 things: a train to a named town, shorter waits, a stop in a quarter, workers for an industry, trucks kept off its old centre. A monthly review pays the companies that deliver, in a Council Payments finance row, and fines trucks over the limit."],
+	["mood", "council-rivalry", "Council rivalry", "built", "a4adf8ada9 b0f2e77dfd a5c0e3dcfd", "Council rivalry", "Two companies fight over a council. A company bids to do a wish for less and the lowest bid holds it alone for 3 years, a holder that falls short for 3 months loses it, and a company can pay a council to raise a rule, one past the town's count at a time. A company can also pay for a sports field or allotments, which lifts its rating there for 5 years. Each wish has a tender window with its bids, and the council window has Lobby and Sponsor buttons."],
+	["mood", "council-sponsor-sites", "Council sponsor sites", "built", "5bef2144c5 5e073e8029 7d61c245f8 c76dc581a1", "Council sponsor sites", "A company can pay the council of a town from 1,000 residents for a district by one of its stations. The town builds 12 homes there within a year and their people ride from that station, and any homes not built are paid back. In a town from 2,000 residents a company can co-fund a new industry with the council, which pays up to half and then pays any company that carries workers to it. If the industry closes early, the company gets back its share for the months left. Both lift the company's rating for 5 years. The council window's Sponsor list offers every site, and hovering one outlines it on the map."],
+	["mood", "council-rules", "Council rules", "built", "04073464ff", "Council rules", "A town can ask for quiet nights, level crossings open among its houses, or passenger trains that stop in a village they pass. Quiet nights allow 2 landings or freight trains a night from 23:00 to 6:00, a crossing may be closed 15 minutes an hour, and a village wants 4 stops a day plus 1 per 250 residents. A kept rule pays the companies that serve the town, a broken one fines the companies that break it, and hovering the rule rings the airports, crossings or stations it counts. A rival can lobby for each. The crossings rule pays nothing in a month the town has no crossing."],
+	["mood", "clean-centre", "Clean old centre", "built", "424930bc87", "Clean old centre", "A city from 10,000 residents can ask that few diesel buses run in its old centre, once a battery bus is on sale. It allows 2 diesel buses a day plus 1 per 5,000 residents. A kept rule pays companies by their battery bus and tram days there, a broken one fines each company by its diesel bus days."],
+	["mood", "council-window", "Council window and list", "built", "24c9350328 f8a51388ca 76d0b5e6a1 0565100631 b87d0ba474", "Council, the first wishes", "The council window shows the council's wants with pays, now and earned, the Councils list in place of subsidies groups them by town or kind, and hovering a want outlines its stop, industry, old centre or train line on the map. The 8 town actions are gone."],
+	["mood", "old-centre-clear", "Old centre clearing cost", "built", "3aef429e0d f8a63f1b55 1c8b78aef0", "Built beyond the first wishes", "A company pays 4 times to clear a house in a town's old centre. Old centres are outlined while a clearing tool is picked, and while road tools are open in towns that keep trucks out."],
+	["mood", "old-centre-cobbles", "Old centre cobbles", "built", "e19dfbca58", "Old centre cobbles", "Streets in a town's old centre are paved with granite fan cobbles, so the old centre shows at a glance. The setts are mid grey with rust brown stones mixed in. Junctions, crosswalks, zebras, slopes and bus stops are cobbled too, and where a street leaves the old centre its asphalt breaks up into the cobbles over half a tile."],
+	["mood", "truck-signs", "No-trucks signs", "built", "6d97fa79dd", "Council, the first wishes", "While a town keeps trucks off its old centre, each road into it carries the European no goods vehicles sign, a red ring with a black lorry, on the right-hand kerb of a vehicle driving in. The signs come and go with the rule. At a junction with traffic lights the sign hangs on the light post, under the vehicle head."],
+
+	["industry", "crews", "Industry crews", "built", "662b1f2", "Industry workers", "Industries hire peeps. Output follows turnout, with contractors covering a quarter of empty shifts."],
+	["industry", "fishing-crews", "Fishing boat crews", "built", "a3681e7423", "Sea industries", "A fishing ground hires nobody. The crews of the trawlers loading its catch are its workers, so one trawler staffs it fully, and with none contractors work it at a quarter."],
+	["industry", "sand-dredging", "Sand dredging", "built", "a61f810cc8 a26f2efa44", "Sea industries", "Sand banks lie in the sea near coasts. The crew of a hopper dredger loading there are its workers, and its sand goes to glass works. With no dredger, contractors work it at a quarter."],
+	["industry", "platforms", "Offshore platforms", "built", "d06bcbe766 a9059055a3 49232c9717 601a18dc63 d8186e0383 36b2a5426e 042e7d9898 86a3f576d9 13dfdb2372", "Sea industries", "Oil platforms out at sea. Two crews share each job and live aboard 14 days at a time, changing by a free crew boat from a company ship depot and dock in reach. Supply ships bring food, without which the crew goes home and contractors work a quarter, and fuel, without which the oil field falls to half. Oil leaves by tanker."],
+	["industry", "fish-farms", "Fish farms", "built", "7efb927aa7 05bf5132c2 b8583c8983 41d7c50720 578224c45d", "Sea industries", "Net pens and a feed barge in a sheltered bay near a town, staffed from a shore base by the farm's own workboat."],
+	["industry", "stock", "Stock and intakes", "built", "41ed868 b7d962555a", "Industry workers, Stock and intake slice", "Factories keep input in a warehouse and refuse cargo when full. Milk and livestock spoil after 3 days. A factory has room for two truck loads of each input, but only 3 days of what its buyers ask of an input that spoils, so a big load waits aboard instead of spoiling."],
+	["industry", "share", "Freight share by stock", "built", "530b651", "Industry workers, Cargodist share slice", "Cargodist sends more freight to emptier factories, and refused loads find another taker."],
+	["industry", "room-cap", "Deliveries only up to the room", "built", "352e49b", "Building materials and power, deliveries only up to the room", "An industry, grocery or store takes a delivery only up to its room. The rest stays aboard for the route to send elsewhere, and pay counts only what was taken."],
+	["industry", "shelf-room", "Shelf room follows the town", "built", "5f51e46", "Building materials and power, shelf room and full stocks", "A grocery or store sizes what deliveries fill first by what its town uses there. A stock nothing uses up stops taking cargo until it is half full."],
+	["industry", "shelf-room-size", "Shelf room by store size", "built", "8074de6fee", "Building materials and power, shelf room by store size", "A store holds 2 days of what the residents it is built for use, however busy it gets: a village shop 1.1 t of vegetables, a grocery 3.3 t, a supermarket 22 t. A store at its size takes about a lorry a day. Each delivery fills every store's own 2 days first, then tops big stores up."],
+	["industry", "unload", "Unload orders keep refused freight", "built", "db29324", "Cargodist share slice, Unload orders", "Freight a closed intake refuses stays aboard unless the plan routes it on from that station, so it is delivered once the intake opens."],
+	["industry", "shared-stop", "Shared stops split by need", "built", "0c32e21219 5284a183c4", "Industry orders", "A stop several industries share splits each delivery by what each needs a day, set by what its products sell, and the station window switches each taker off or on. The industry window shows what arrives a day against the need."],
+	["industry", "linked-production", "Producers make what buyers need", "built", "faebbe9c49 fac5ee17d6", "Linked production", "A producer makes what the buyers its lines reach need, shared with the other suppliers on those lines, and holds two days ready when no stop takes its product. The industry window shows the rate against what it could make, or that no buyer is in reach. An industry its buyers hold back neither shrinks nor closes."],
+	["industry", "freight-on-call", "Freight departures on call", "built", "4418feb651 5f7bc460a3 f849d988ce", "Freight departures on call", "A freight line keeps its timetable, and each departure runs only with something to carry, a buyer with room and a load worth the run: a full vehicle, a buyer running low, or a day since the line last ran. The others stay in, shown in the line window beside each run's load in tonnes. A vehicle a full buyer turned away waits in the depot with its freight and goes out when room opens. A full load order holds a vehicle on such a line only where its cargo goes on to a transfer, and is greyed out elsewhere."],
+	["industry", "freight-off-a-line", "Trucks that wait without a line", "built", "2fca4359a7", "Freight waits in a depot without a line", "A truck, train, ship or plane with freight and no line waits in the depot after each round, and goes out when a buyer has room and there is a load worth the trip. Each shop and plant counts what is already on its way to it, from every company, so two vehicles never fetch the same freight and none loads more than its buyers have room for. The vehicle window says why it waits, and the orders window has a note beside Make line."],
+	["industry", "receiving-hours", "Receiving hours", "built", "89535d3e68 aa49b0c25c 51b9920cbc", "Receiving hours", "An industry takes deliveries only in its work hours: at any hour for a round the clock plant and for a hospital, police or fire station, 06:00 to 22:00 for two shifts, 06:00 to 18:00 for day plants and stores. A road vehicle that arrives at a shut door waits in the stop and unloads at opening, and a departure that would arrive after closing stays in. A train, ship or plane sets its freight out in the yard, on the quay or on the apron at any hour. The industry window shows the hours."],
+	["industry", "orders-announce", "Orders announce stops", "built", "7226d8f64b", "Service start without a wake-up visit", "A started vehicle's orders mark its stops served, so the industry sends cargo and the links exist before the vehicle first arrives."],
+	["industry", "jobs-online", "Jobs found online", "built", "cee71238bb", "Jobs found online", "A new passenger line or a new industry hires peeps at once from the homes it brings in reach, nearest first. One at home before 13:00 rides in that day, each arrival raises the Workers row and output at once, and the window counts the rest: 3 open, 6 hired, not here yet."],
+	["industry", "hourly-flow", "Hourly freight flow", "built", "c4953d5027", "Freight flow pace", "Industries send their output every peep hour, all of it to their stops, so a train sized to its mine fills in about a peep day."],
+	["industry", "producer-store", "Producer store and ready figure", "built", "798b54e754 997716c25c", "Producer store and pickup waits", "An industry with no stop keeps up to 2 peep days of its output, which goes to the first stop that starts collecting it. The industry window ends each production line with what is ready to load: 4,700 ready. A vehicle on a full load keeps its fill time in the status bar, and hovering the bar names who makes the cargo and how much a day. A truck at a factory out of input reads Waiting for dairy, no milk delivered."],
+	["industry", "supply-rows", "Supply and piling rows", "built", "704b657147 a1f1d320ab", "Producer store and pickup waits", "A freight line whose vehicles sit long on a full load shows a row in its window: Prados de Cudinghattan keeps aircraft waiting 28 h, 1 departure a day fits its milk. Its Set times button types those departures and turns full load off, keeping the measured legs. An end where cargo piles up because too few departures leave reads Prados has 15,400 litres of milk waiting, 29 departures a day fit it, with Set times, or Buy aircraft on a Fleet line. On a loop run both ways the rows name the way, and the other way leaves half a gap later. A freight line with nothing wrong reads All departures covered, with no riders count."],
+	["industry", "main-input-warning", "Main input warning", "built", "45df7a3 c04c197", "Stock and intake slice", "When an intake closes while the factory waits for its main input, the acceptance news says so: no longer accepts coal (the steel mill waits for iron ore)."],
+	["industry", "freight-reach", "Freight reach of a stop", "built", "63a5faf9b5 681c7edefc 88fc5f6cdb ff65800261 21b2eb5ff5 10ed15c537", "Freight reach of a stop", "A freight stop reaches industries only within 1 tile, while houses and mail keep the wider square. Each stop is built for the industry the build tool points at and is named for it. For a cargo two reached industries trade with each other, the stop serves only the industry it is built for, and the station window switches each side on or off. Houses and objects keep off a ring round each industry. Greenhouses stand at a town's edge, and coast industries stand by the water. The build preview shows the reach in green and the mail square dashed, and a hover names the industry with \"For X\"."],
+	["industry", "industry-size", "Industry size at a glance", "built", "a5a5be1a79", "Industry size at a glance", "A bigger site makes more. An industry starts at half its usual output on its smallest layout and 1.5 times on its largest, so a big mine looks big on the map. Greenhouses come in small, middle and large sites. Types with one layout size, the farms among them, still start at a random output."],
+	["industry", "industry-giants", "Industry giants", "built", "dbab13b224 b8dcbd6c2b 0d989497e0", "Industry giants", "Most industry types have a few giants among many middle and small sites, and the site shows the size. Two giants of a type stand far apart. A steel mill, coal mine, iron ore mine, refinery, plastics plant, dairy, abattoir, household goods or furniture factory, oil wells and the three farms come in three sizes. A factory's size sets how much it processes a day, so small dairies serve the towns near them and giants ship all over the country. An industry that sells well grows onto a bigger site. The tiny farm at a town's edge never closes."],
+	["industry", "fund-sizes", "Pick a size when funding", "built", "e274850135", "Funding an industry", "The funding window lists each size of an industry with its site, output, jobs and price, giants too, and you pick one. Before the click the industry stands on the map as a ghost with its price, or with red tiles and the reason where it cannot be built. The [ and ] keys change the size while you hold it."],
+	["industry", "farm-fields", "Farm fields", "built", "7cbba64e20 a1a41a02fa", "Farm fields", "A farm plants one block of fields joined to its buildings, as many as its output makes, and nothing is built on them, as on the buildings. Only the bulldozer and buying land clear a field, the farm loses that output and any fields cut off, and towns take rim fields only from farms nobody serves. Its buildings always stay reachable by road or rail."],
+	["industry", "night-crews", "Night crews", "built", "e324532ebb", "Industry workers", "Mills, refineries, power stations, glass, plastics, textile, bakeries, coal and iron ore mines and oil wells work 06:00, 14:00 and 22:00, dairies, abattoirs, household goods and pharma two shifts, each worker 5 days a week. Output follows the shifts worked. Every shift needs a service there and home, the night shift too, and a plant with a night shift is lit."],
+
+	["routing", "destinations", "Destination routing", "built", "98f22a2 3a1e54c", "Exact destinations", "Every cargo packet follows its own route to a destination station, planned by cargodist."],
+	["routing", "route-repair", "Route repair", "built", "3a1e54c", "Exact destinations", "Cargo on a broken route replans, heads home or waits, and never bounces between stations."],
+	["routing", "peep-demand", "Demand from peeps", "built", "803dc10 3ee7f8e", "Peep demand, Peep trips", "Passenger demand comes from where peeps go. Vanilla town passengers are off."],
+	["routing", "no-manual", "Every cargo on cargodist", "built", "bdb2db9 a4ac8dd", "Decided", "No cargo has a manual distribution mode, since peeps plan rides and factories ask for freight on cargodist routes. A save or config with manual loads as asymmetric."],
+
+	["roads", "u-turns", "U-turns on the road", "built", "ec8c53f", "Roads and town streets", "A vehicle turns at any drive-through stop or road waypoint in its orders when going back beats driving on, instead of driving to the next dead end."],
+	["roads", "bus-bays", "Bus bays", "built", "ee3e854", "Roads and town streets", "The road widens at every drive-through bus stop, with a dotted yellow line and glass shelters, and a stopping bus pulls into the widening."],
+	["roads", "lay-bys", "Lay-bys", "built", "8af06a7 b0793dc 4fbdd14 096d740 714dcdf b86c3b9 c28292f", "Roads and town streets", "Every default drive-through stop, bus and truck, is a lay-by: a loading vehicle that fits pulls out of the lane so traffic passes, and pulls back in at a gap. One tile takes a bus or a semi, two take 3 buses or 2 semis. Bus lay-bys are brick red with the dotted yellow line, with glass shelters, a lit poster, a planter of red flowers and a bus sign. Truck lay-bys are hatched yellow, with small signal yellow metal sheds, lamps, crate pallets, striped bollards and a fence on the far side. Roofs and sign plates take the company colour. The bus and truck stop windows show the lay-by they build. A bridge over a lay-by needs 2 levels, so the deck clears the shelters and lamps."],
+	["roads", "deep-bays", "Deep bays", "built", "ca4b900 792b527 67391df 714dcdf 7a60fb4 c28292f ca881f2 1789545", "Roads and town streets", "The bay stop pictures build a dead-end yard off the street, 1 to 4 tiles deep and several bays wide. Buses, trucks and semis load nose to tail, one a tile, and turn where they stand once loaded. Its art is in game, and the stop window's facing buttons show a 1-tile yard: raised platforms with the lay-by pieces, a fence along the left edge, a platform across a bus yard's head and bollards at a truck yard's. A bus bay's lane is brick red with the dotted line, its shelter has a lit poster and a planter. A truck bay's lane is hatched yellow beside a signal yellow freight shed, at dock height where it stands in front of the trucks, with crate pallets on the islands. A bridge over a truck yard needs 3 levels and over a bus yard 2, so the deck clears the lamps, shed and shelters."],
+	["roads", "town-streets", "Town streets", "built", "d8cb750", "Roads and town streets", "Streets join a nearby road or wait for plots instead of leaving bare stubs, every street end gets houses, dead ends come only where water, a slope, a railway or the map edge stops them, and towns lay a main road to each neighbour."],
+	["roads", "diagonal-rings", "Diagonal rings", "built", "9636d6d47b 5af33367e8 ac369a5bc4 acb0e08f60", "Diagonal rings", "A city's ring and its boulevard run as straights and 45° diagonals, a smooth octagon where the sides zigzagged, with a row of trees between the two one-way rings. Where the land pushes the inner ring aside, the outer one keeps its line for a stretch and houses fill the gap."],
+	["roads", "town-districts", "Rings and districts in play", "later", "", "Roads and town streets", "Generation already lays each city's ring, and quarters fill its blocks. Still to come: a town that grows into a city during a game lays its own ring, and hamlets become named districts of their town instead of new towns."],
+	["roads", "avenues", "Avenues", "built", "1ab441a4e3 45864d1876 0b079b23e7 13a5bb02c8", "Avenues", "Big towns' main roads run as one-way pairs from the start: a boulevard with a tree median, or two one-way streets a block apart with houses between, joined every few tiles. Side streets and your own roads join them, traffic keeps to the right. A city's ring is a boulevard too, a second ring outside it the other way with trees between, and the arms inside the ring stay two-way."],
+	["roads", "diagonal-roads", "Diagonal roads", "built", "ac0a973cee 3255d22407 5d60979493 eed4f54707 1f53b4a0ad a8dea4b7da 61735e1ec7 b269c6741f 2aa00f37cb a0da9b2002 fb26c2e1f1 a426d63e4f e320a1ac88 8cda70b3bb 30aac45362 7a6f0566bc", "Diagonal roads", "Roads at 45° across the grid, dragged out like rail with the same toolbar keys. While you hold a road drag, straight or diagonal, on Street, Road, Motorway or a tramway, the road it will build shows faded inside the tile borders, joins and one-way arrows included. Two side by side make a dual carriageway, and a diagonal run bends smoothly into the straight road it meets. A road dragged as a straight and then a diagonal from its last tile is one road with a bend, on your own road and on a town's street end. Side streets, straight roads and other diagonals meet a diagonal as junctions with rounded kerbs. Town pavements follow the roadside. A lone diagonal run can go one way, with arrows on the road."],
+	["roads", "diagonal-systems", "Everything works on diagonals", "built", "a48409d74a 8e3a05146e 6741dd9f3a 6c25e75629 1ae73ddd33 a1bdb5944d 277bd18d03", "Diagonal roads", "Walkers and walk zones, the road census, company vans, lights and crosswalks at junctions, and old centre cobbles work on diagonal pieces and on the bent halves where they meet straight roads. Until then a diagonal in an old centre stays asphalt."],
+	["roads", "diagonal-towns", "Diagonals in towns", "built", "7abe8d6400 9f4b2aa1cb 4b73629414 3f974b2ba6 d0ba197a30 003e7679c1 c6a64debd1 0fdce41448 854fe0f116 15033498c2 d76968fe89 b6177c798a 1ac337b7aa c08f9e7ca6 3dc8e5aaa8 033d168016 ac4574e9a2 773cbf5368 31a6471279", "Diagonal roads", "Generation lays diagonals on waterfronts and angled main roads with their junctions, and towns extend them as they grow and lay side streets off them. Generation and growth turn down a step that would leave a stair on a main road and look for another way."],
+	["roads", "diagonal-motorways", "Diagonal motorways", "built", "826089e99f ac66df3452 61c4e10fb8 f2d603f638 b93a2e113b 3968cea0e7 ef9c0845dd de0060cd37 17fcd6f778 8ff9dbc900 7eea930055 d987726140 ad6db14475 fbeaee5ba2 16e146624c 18ac05dbfc 1bc96fc65c 5273689483 201aa66d14 8225e0a435 cb2a0d45c4 617f126feb 313eadef2b 3944d63235 49205f8b19 30aac45362", "Diagonal roads", "Motorways run on diagonals, each side laid on its own as a pair on the same tiles or a tile row apart, and bend into straight motorway at each end. They lie on flat land and keep the straight motorway's asphalt, lanes and guardrails past slopes and foundations beside them, with even dashes, guardrails seen end-on where they run up the screen and capped ends that meet at tile corners. A piece with no road at either end, alone or two on one tile, draws as a short closed pad. A side dragged in two steps, a straight then a diagonal or the other way round, joins into one road with a bend. One-way arrows lie along a diagonal side as on a straight. Interchanges, ramps and gantries stay on straights, and a shape that cannot draw clean is refused with its own text. Later still: trams on diagonals, steeper slopes, and a diagonal ending at a bridge or tunnel."],
+	["roads", "walk-zones", "Walk zones", "built", "28fc414", "Roads and town streets", "A stop reaches as far as peeps walk to it, so railways, motorways and water cut its reach and crossings join it. Its coverage shows the zone in blue."],
+	["roads", "walk-ways", "Walks along the zone", "built", "5fc1598 0c783c7 3683299 5f60455", "Roads and town streets", "The build preview shows a stop's walk zone, coverage drops the tiles only freight reaches, a walk to or from a stop takes as long as its way, and peeps press lights where that way crosses."],
+	["roads", "walk-sides", "Walks keep their side", "built", "f4ef08f 2388c56 5bdb4ec 95af65f 982697f", "Roads and town streets", "Walks to work and the shops follow the stop zones' walk rule, up to 10 and 20 walked tiles, so a walk crosses streets only where the zone does and goes round blocks of houses. Each worker decides once whether to walk or ride, and checks it each morning. Its cost was cut by a fifth, so the standing save stays within its 5 µs budget."],
+	["roads", "walk-passages", "Passages through blocks", "built", "5dda628 3bdcaff 3554af6 d98527e", "Roads and town streets", "Towns leave a footpath plot in a long block of houses where walking round is at least 4 tiles longer, so walkers cut through. Each passage is a lawn with a small plaza and flower bed or a winding path with a tree, about half each, with a lamp, a bench and the blue footpath sign where a street meets it."],
+	["roads", "back-houses", "Houses with a way in", "built", "2ff2e117f8 810661932c 5a10b194cc 1ce515d683 ed22e45175 c354613753 850a643fc5 10e4212644", "Stranded houses and town shapes for reach", "A house behind another is reached through its neighbour on the street, towns build one behind only where it has a way in and never take a neighbour's last one, gardens line up along a block, and footpaths can sit 2 tiles apart."],
+	["roads", "crosswalks", "Junction crosswalks", "built", "c3ba265 5c29b79", "Roads and town streets", "Every T and X junction, in town and country, has zebra stripes on each arm and an empty middle."],
+	["roads", "lights", "Traffic lights", "built", "a75cd30", "Roads and town streets", "Lights you build at junctions stay green while the way is clear, and peeps press for their turn to cross. Each arm, diagonal ones too, holds its traffic at one line before its crosswalk, and a vehicle goes in only when its way through is free and there is room past the junction."],
+	["roads", "crossings", "Zebra crossings", "built", "a75cd30", "Roads and town streets", "A zebra under the blue sign you build on a straight road or a slope, where traffic stops when peeps press to cross."],
+	["roads", "motorways", "Motorways", "built", "f6d45af 7fe0603 790160d 5b9d1ed f498524", "Roads and town streets", "A 130 km/h road type, always one-way, each side laid by hand, met at ramps and merges on either side, with gantry waypoints, crossed only by bridge or tunnel, never joined by towns."],
+	["roads", "motorway-look", "Motorway look", "built", "0a8653d 5a7112c 9f2e14c f5e960f 91f10ce 5067f5d 26a2dfc 9f98f41 4c76635 ed1200c f63d13d 3806f0a 195676b", "Roads and town streets", "Dark asphalt, a grass median with shrubs and tapers at ramps, drawn by Gemini. Guardrails, lane lines and dashes are drawn in code and run unbroken across tile joins, as do one-way arrows every 4 tiles. An open end closes with a guardrail and a turned edge line."],
+	["roads", "motorway-interchanges", "Motorway interchanges", "built", "8662f96 d6e037d 97232bc 69f775b 595fdf5 d690da2 31e617e dead121 2dd04bafb2", "Highways: interchanges", "A Ramp button (J) builds one exit or entry a drag, or the corners of a crossing a click, with its ghost first. By hand they work like real ones too: a road dragged across a motorway builds its bridge, and junction arms leading to a motorway draw no crosswalks. A slip that turns alongside and runs on for 3 tiles peels off as a lane over a 3-tile painted taper, cars drift across it and keep their speed, and your road drag makes a peeling road slip one-way with the flow."],
+	["roads", "speed-ladder", "Street and road speeds", "built", "ead16b3 c93ef34 56b3a19", "Roads and town streets", "Town streets at 50 km/h and roads at 80, so a motorway is the fast way between towns. Only towns lay streets, so the Road menu offers Road and Motorway."],
+	["roads", "private-cars", "Private cars", "built", "fb78764fe4 d9b8a151f6 81c5ea1ccb c8c1f8c4e7 09b9cd59fd ee3492e982", "Private cars", "3 adults in 20 own a car, more in villages and fewer in cities, and drive up to an hour where no good line goes."],
+	["roads", "car-parks", "Car parks at stations", "next", "", "Private cars", "Car owners drive to a station where you built a car park and ride on from there."],
+	["roads", "road-improvements", "Mini roundabouts and turns", "later", "", "Road improvements", "Mini roundabouts where any road vehicle may turn back, so a bus needs no loop of road, and junction turns for your small road vehicles and at lit junctions, as company vans already turn. Liked, not settled."],
+
+	["screens", "town-window", "Town window lines", "built", "cd5372f", "REDESIGN.md Town window", "Visitors beside population, needs and wishes met, and a Problems button that lists what the town's people miss."],
+	["screens", "people-window", "Needs window", "built", "7212047", "REDESIGN.md Town window", "Residents, jobs, visitors, beds taken, and each need's and wish's share side by side. A click on one lists its problems."],
+	["screens", "problems-window", "Problems window", "built", "33b120976d", "REDESIGN.md Problems window", "Everything people miss and why, biggest first, for all towns or one, with school apart from work. Filters by town, need or wish, problem and only my stops. The map marks what the list shows, or the one row you click."],
+	["screens", "people-news", "People news", "built", "e1c8276 345b4ab", "REDESIGN.md News", "Hamlets founded and town shortages, told only to companies the town has a rating for, and stranded passengers, told only to the company that stranded them."],
+	["screens", "industry-window", "Industry window lines", "built", "9931fdc 389f896 070740b", "REDESIGN.md Industry window", "Workers with locals, commuters and contractors, a cause row, stock against the warehouse, and a grocery's shelves."],
+	["screens", "recipe-strip", "Recipe strip", "built", "adda78f 640333c", "REDESIGN.md Industry window, Cargo icons", "A strip of cargo icons in the industry window and the fund window shows what an industry runs on. A slash joins cargos that replace each other, a dashed slot only adds, and an arrow points to what comes out. All 32 cargo icons are redrawn in one style, and every list and row shows them."],
+	["screens", "station-supplies", "Station window supplies", "built", "e9ddf06", "REDESIGN.md Station window", "A Supplies line under Accepts, and first in the Ratings view, lists what the station's catchment produces."],
+	["screens", "station-supplies-pax", "Supplies hints at workers", "built", "b9af339", "REDESIGN.md Station window", "Supplies lists Passengers by an industry, store or empty home with jobs no walking local holds, in the station window and the build window, so a stop there would bring workers."],
+	["screens", "grey-why", "Why a building is grey", "built", "f001e05 0ecf6d1", "REDESIGN.md Why a building is grey", "The land info tool on an empty home says why it emptied, and whether it waits for food in its shops or for a food shop to open, as the growth line does. The Needs window lists each grocery by a station that reaches it or its way from the centre, with what its shelves hold."],
+	["screens", "status-bar", "Status bar clock", "built", "de5582a", "REDESIGN.md Status bar", "Month and year beside the peep clock."],
+	["screens", "crash-news", "Crash news says injured", "built", "04bfe0e", "Decided", "Crash news reports injuries, not deaths."],
+	["screens", "missed-rides", "Where rides are missed", "built", "c8ccba9e3c 6bdd16a77f", "REDESIGN.md Where rides are missed", "The Problems window marks what it lists on the map. Blocks that want a stop get a tint, a ride with no route, no ride back, no ride at shift times or one too long draws a tapered arc between its stops, and stock or beds run out draw a diamond, sized by misses and coloured by why. Pointing at a stop lights its arcs and dims the rest."],
+	["screens", "destination-view", "Where people want to go", "open", "", "REDESIGN.md Where rides are missed", "Every trip a town's people want, drawn on the map with the part that got there and the part that missed. It also shows where the town's people work, which the industry window shows only from the industry's side, and where its visitors come from and what draws them, its sights and word of mouth. Shaped once the missed layer is in play."],
+	["screens", "news-volume", "How much news", "open", "", "REDESIGN.md News", "Warnings clear enough to act on without so much news that players stop reading it. Smaller items, such as a town missing one food, kept where a town you follow shows them and easy to ignore for the rest. Needs a design pass."],
+	["screens", "one-clock", "One clock", "built", "064335178b", "One clock", "Timetables, departure boards and dispatch show the peep clock, so they agree with the status bar. The old clock settings are gone, so no player can show another clock."],
+	["screens", "coverage-view", "Coverage view", "built", "ed5dfa3de7 052e74979e", "REDESIGN.md Coverage view", "K or a town's Coverage button pins a map view of what your stops reach, and any stop tool shows it while its picker is open. Reached ground gets a faint dot wash and reached buildings stay plain. A house no stop reaches gets a red outline, and a store or industry an orange one without a freight stop, purple without a passenger stop and red without either. At night the marks darken under the buildings. The pickers' highlight Off hides what a stop tool adds."],
+	["screens", "loading-status", "Loading status", "built", "75b2c995eb 40e879d2c3 db277d4f3a 198d1c038e c9fcec7a4f 78d46c3847", "REDESIGN.md Loading status", "A vehicle at a stop says why it waits, on the map, in its window and in the station window: loading with a fill time, waiting for cargo, or orange while its taker is full."],
+
+	["company", "infra-jobs", "Jobs at stations and depots", "built", "70e8549661 bffc1e5bc4 da3d0fb901 09abef93bf 6c0521c6e8 a4344330a9 9715406885 4282e6a372", "Company jobs", "Depots employ mechanics and service less when short. Stations, airports and docks employ staff for their platforms, stops, docks, towers and stands, plus ticketing and handling for the passengers and freight of the last day, and load slower when fewer are at their posts. A built HQ employs office staff. No drivers. Jobs follow changes at once and hire at once, and staff past a smaller count leave once it has held 3 days. Staff work shifts over the hours vehicles stop there, on a rota with 2 rest days a week, and the staff line shows each shift."],
+	["company", "drivers-vans", "Drivers and company vans", "built", "676460da52 89e62b774b f57163836f 731c757d24 5955163f64 275810ada4 fab1240208 b468058a4f 6ea362c538 9c98b814ee 0009e5c418 0c9adc1c00 0cacc57069 70899092fc d658d5257a f24dd1d155 f0940f0b9c 52e9bd4723 c38aea3ce2 8184629e57 9bd23f095d 94c7751ccf 7e144b9d77 557f9146de e25e9080c2 4ea3d919e7 4da474060b 7d97fe7e0d 998446665f 39cc5896da a1075de7c3 d8c44a3656 c5f873b288 873b3e89be 263d35890d afb3e55175 0e1e1f5c9a 68b7882d66 8d762d9048 7372ccfe47 bfaf7125c7 dcd4c83224 6dc4c99cfe cdd4a9e2f9 21dc590393 85a06addfc", "docs/design/drivers-and-vans.md", "Every company vehicle needs its drivers, hired from homes in reach of its depot and worked on a rota of shifts with standbys. A short vehicle waits in its depot, and its status says when the driver is due. Drivers change at a relief stop on the route. Company minibuses take drivers to their duties and home, planned in rounds per depot, and the bus window follows the van bringing its driver. Until that van is out the window shows the driver's home and says why they are not there yet, and its Drivers button lists who has each shift. A driver is seen walking out of its door and into the van, and back home at a drop-off. The depot window shows who waits and how many vans are out."],
+	["company", "lines", "Lines and timetables", "built", "d02b20adcb 32166a3fc1 b0598e46c4 593a37bc15 26b769f110 d07d572123 ccc1858ac4 6fa7f32ad6 575ce85765 cf743fc43f c2fdb26d56 7ca3681cf1 af743d07ac 73fda8d144 dd99b790e1", "Lines and timetables", "A line is made from a vehicle's orders: Make line in its orders window, then Route Loop or Back and forth, where the line makes the way back and shows it grey. A passenger line leaves as its riders need or at times you type, a freight line also at one frequency, and Mirror keeps matching times both ways. Idle vehicles wait in the nearest depot for free when the drive there and back and a 30 minute rest fit before their next departure, else in the stop. A bus whose depot lies behind it turns in the stop, and a vehicle that arrives late runs the latest departure still free. Peeps plan only on departures a vehicle covers. The vehicles toolbar menus and the group window's Lines button open the line list, a line badge in the orders window, the vehicle window and the departures board opens the line, and each line has one window: Buy and Replace fleet, a vehicle count that opens the line's vehicle list, where each row says what that vehicle does for the line, its stops in a strip down the right side, and the timetable as one sentence, Leave every 20 min from 06:00 to 22:00, over each end's times with yesterday's riders. While the window is open its route draws on the map in the line colour, a broken leg in red. A vehicle with nothing to do at its end runs empty to the other end when a departure there needs it. A strip at the top of the window lists the line's problems worst first, each with a fix button: buy a vehicle at a depot near the short end, add a departure, remove an unused stop, show a late vehicle. Replace fleet moves the whole line to the newest model at each vehicle's next depot visit, and a line of a model no longer sold to the sold one nearest its speed. The Night button sets 22:00 to 06:00, and night lines carry a moon in the list. Each station's departures board lists the lines calling there at their timetable times."],
+	["company", "both-ways", "Loops both ways", "built", "45f27d0d22 56846522d7 84a6805b8a 0f9a9bab76 63adc3a2d8 db54effa7f c887c64c71 78d7c9c52d 43ece0f92b c8adc4845d 3163f8baa3", "Loops both ways", "Tick Both ways beside Route Loop and the line runs its loop both ways. Each bus keeps one way for good, a new bus joins the side with fewer, and its orders window shows its own way with the other in grey. One window and one timetable with a column per way, each way named as on a real ring, Clockwise via Molina. Reverse, edits and insert from vehicle keep every bus on the leg it drives. A loop of 2 stops runs one way until a third stop wakes the other. On Back and forth the box greys out, since the way back already serves each stop both ways."],
+	["company", "line-strip", "Line strip", "built", "6d8439c23e 6e8394c4cc 242af389a9", "REDESIGN.md Line strip", "The line window lists its stops down a strip on its right side, one row per stop, scrolling on long lines. A loop's rule turns back up beside the stops as a ring, turned the way the loop turns on the map. Each vehicle is drawn as itself on the leg it drives or beside the stop it loads at, those going the other way on the other side of the rule, 2 or more at one place as one picture with a count. A click opens the stop or vehicle, Ctrl+click jumps the view to it."],
+	["company", "line-names", "Line vehicle names", "built", "141409bfe9", "REDESIGN.md Line vehicle names", "Each line numbers its own vehicles, so a bus reads Torremerluza bus #3 in its window, the news and the stop boards, with no renaming. A bus bought or moved onto a line takes the lowest free number there, one that leaves frees its number, and a renewed bus keeps it. The line's own list counts 1 to 4, other lists keep the company number. A typed name always wins."],
+	["company", "line-codes", "Line names and badges", "built", "e32cbbceb5 670034e763 b380c65794 2399490ae2 07dfc8bb2d cbc523bd86 fc07f34509 54516e9474", "docs/design/line-names.md", "Each bus, truck, ship and plane line gets a code from its first town, SJ 1 and SJ 2 from San Juan del Goy, and each train or tram line a name and letters as in Tokyo, Torregrillo Line with a T. The badge has the line's own colour in every window and beside the station signs on the map, where a click opens the line. The Lines list groups by town, with a find box and a filter for lines short of vehicles. The letters, number and name can be typed in the line's rename window."],
+	["company", "line-windows", "Line windows", "built", "3dbc3d8643 7498f58565 8db643103f", "REDESIGN.md Line windows: who edits what", "A line's window shows its timetable on top and its stops in the order editor below, so everything about the line is in one place. Make line opens it. A line with no vehicles shows the timetable alone. A bus on a line shows its orders and timetable read-only, under Stops set by the line or Departures set by the line, with Edit stops, Leave line and Skip. Leave line gives the bus its own copy of the stops. The scheduled dispatch window refuses a line's buses, since the line sets their departures."],
+	["company", "line-window-look", "Line window look", "built", "c3f9dedc2f 8c576652a3 2938d18084 6db1616ac1 a4ba82b03c 71b05771d9 78505f5e18", "REDESIGN.md Line window look", "The line window says things with pictures. Its day stands in pages of 6 hours, as a bar for each departure as tall as its riders or tonnes of yesterday, and a button turns the bars into a station timetable. The stops are a diagram of the line beside their order rows, with its vehicles on it. Each problem row starts with its kind, each order button has an icon, and full load, unload, refit and wait show as small icons on the stop's row. Stops of one town drop the town's name, which stays in the window's title. The names, the stop marks and the window itself keep their place and size whatever you click."],
+	["company", "line-periods", "Peak and off-peak lines", "built", "6bd346198d 8914e20e85 250095ecf8 a28ae059d3 5e7ceadbeb faab70e662 fb0e994b6e", "Timetable periods", "A passenger line has a plan of its own for weekdays, the weekend and festivals. Each hour of the day is peak, off-peak or low traffic, shown by the ground behind it, and each period has its own frequency. The game draws hours and frequencies from the riders it counted, and whatever you set by hand gets a white pencil and stays as you set it. The window shows how many vehicles each period takes and how many the line needs in all. What is wrong with the line stands in three rows at the foot of the window, each with a button that fixes it. A bus that waits long at an end stop clears it for the buses behind."],
+	["company", "timed-connections", "Timed connections", "later", "", "Timetables and routes", "A line waits at a station for another line's arrival, and peeps plan the change between them."],
+	["company", "fuel", "Company fuel", "built", "0db8741498 e57ff780da 789cf1009b f3798f4215 86dd44696a 458b7013cc 455e133be4 d1d6a4b3ee 7613cce89b 3b503780c8 caf04b3a69 50e9fb6224 ee8cc3a13c b1c40f9f06", "Town needs", "Each model burns its own fuel by distance, charged on a Fuel row in finances. The buy window's running cost adds a year's fuel at today's price, with the model's burn under it. Fuel you deliver to your own stations fills the tanks of your depots and airport fuel farms in reach, unpaid, and every vehicle fills at each depot visit, burning its own fuel before it buys. The depot window shows the tank, and every depot draws it on a concrete pad beside a narrower building, in company colour while it holds fuel and gray once empty. One market price for diesel, petrol, jet and marine fuel follows the oil hauled to the map's refineries, between 0.7 and 1.5 times the base, and every fuel price follows the Running costs difficulty as running costs do. Finances shows today's diesel price and whether oil is short, and the news reports each tenth it moves."],
+	["company", "modular-airports", "Modular airports", "built", "203a4c480c e247f27f67 85e9ba9554 6fe08a211a 3965336ef0 424960573f affe8789dd 96fe322577 aa9cda159e f1403a6e64 51dfc7a8a4 5f31b3023d 892f9f5070 e2f29b2380 f89c28a803 9997bd0c9a c1fa56bce4 35c9f533ca 166986bfb1 2936c2698b b6e2f86a27 c0680999ec 80c82e358d", "Custom airports, REDESIGN.md Airport tool", "Airports built piece by piece like roads: runways that work both ways into the wind, straight or diagonal, taxiways, terminals where every tile is a gate with a jet bridge, remote stands boarded by apron bus, a hangar and a fuel farm. Planes wait their turn and never jam, and while you build, the map marks any stand or runway end planes can't reach. Homes under a runway's approach dent your rating in that town. Straight runways can cross each other mid runway. Taxiways are smooth paved strips with rounded corners. Buildings wear your company colour, and their windows light up at night. The fuel farm's tank waits for company fuel."],
+	["company", "port-berths", "Port berths", "built", "345d3e27c3 c0af9fa3ea", "Ports", "A dock takes one ship at a time, and a station with several docks serves as many. A ship that finds every dock taken drops anchor a few tiles out and takes the next free dock in the order the ships arrived, and its status line says it waits for a berth. A ship that has sat at a dock for 15 days while others wait leaves, full load or not. An oil rig takes one ship at a time too."],
+	["company", "port-quays", "Quays and piers", "built", "8bca58926c 82d7ba0d29 3ec6a9068e", "Ports", "Quay and Pier buttons beside the dock build a quay along a shore or bank and a pier out over the water. A ship moors on as many tiles as it is long (1, 2 or 3 tiles), a quay along its water side and a pier on both sides, and turns on the spot alongside. A ship too long for every free stretch waits at anchor while shorter ones take the gaps, and a ship that held its stretch 15 days gives way to a waiting one."],
+	["company", "port-terminals", "Port terminals", "built", "b12d3c2 d17a3f5 c538fd1 42277c4 e6d7712", "Ports", "Cranes, silos and conveyors, a tank farm and a passenger terminal stand on the land behind a quay, dragged along it like the quay. A ship moored right in front of the pieces for its cargo loads at full speed, anywhere else on a quay or pier at half speed, as with a mobile crane. The piece at a pier's root serves the whole pier, and a ship takes a free stretch in front of its pieces when there is one. Each piece has staff. A modern look in company colours: a gantry crane over containers, silos with a conveyor, white tanks and a glass hall that lights at night, on concrete quays and piers with yellow edge lines, bollards and fendered walls."],
+	["company", "port-tugs", "Pilots and tugs", "built", "24a8c24eb3 9470a13dcc", "Ports", "A big ship of 3 tiles or more calling at a quay or pier waits at anchor while a free pilot boat and two tugs sail out from the company's nearest ship depot. They bring it in at tug pace and turn it four times slower than alone, then go home. A quay station gets 6 more posts for pilots and tug crews. Short of staff, big ships take turns, and with no depot or no staff they come in alone."],
+	["company", "water-depth", "Water depth", "built", "4106a4230f a4dc96e1d4 26885bf920 1721ebbc59 09c11a38c5", "Ports", "Each water tile gets a depth from world generation and each ship a draft, loaded and empty, so a ship sails only where it fits and loads only what the way ahead allows. Water shades by depth, and a company dredges it deeper at once for the price it picks from a list. Four river barges and push convoys of 2 and 4 lighters, a hold for each lighter, join the ship set."],
+	["company", "power", "Power grid", "built", "458b7013cc 455e133be4 d1d6a4b3ee caf04b3a69 50e9fb6224", "Company fuel grid and price", "Coal you deliver to a power station builds your power credit there, up to 500 MWh, beside the towns it powers. Electric vehicles charge from it free at depots within 128 tiles and buy the rest at €0.12 a kWh. The depot window shows the credit beside the fuel, and the power station window lists each company's credit."],
+	["company", "vehicle-wear", "Vehicle wear", "built", "51e31f6", "Money, Vehicle wear", "No breakdowns. A vehicle wears while it works, faster when a service is overdue, and its running cost climbs up to double at half its life. Autorenew renews at a wear share."],
+	["company", "vehicle-set", "Our own vehicle set", "built", "9d7eeda 4bcfb8e adf8c4e 434c7de 45c5225 83745bc b158cea 6f05c3f d0ac90d 8cbb862 11a1497 6fbf4d2", "Vehicle set", "One roster you can buy from day one, freight by cargo kind with fridge vans and tankers: 2cc trains, Road Hog trams, Squid Ate FISH ships, World Airliners planes and Gemini-drawn road vehicles, priced by the money table. The road vehicles are all built, and the base game's buses and trucks are no longer sold. The city bus is no longer sold, so the big bus is the town bus and the coach the faster intercity bus. They run Gemini's art picks, a double decker and a coach with a painted roof, until you pick from the options in art/big_bus/ and art/coach/. The trams are built from Road Hog's art: the Twinhills, also coupled into a 4-car, 280 seat tram, the mail tram and seven freight trams sold in sets of 1 to 4 cars. A bag of mail weighs a real 12.5 kg. The trains are built from 2cc's art: the Gravita, Lint 41 and Taurus with a wagon of each kind, a 70 seat coach and a mail coach, the ICE 3 in 4-car sets that couple into the real 8-car train, and the Transrapid and the L0 maglev from 2030. The base game's trains are no longer sold, and every train but the maglevs runs on electrified track, the diesels too, so plain rail is no longer built. The BR 67 and the Flirt are no longer sold but keep running in games that have them. The ships are built from Squid Ate FISH's art: a ferry, a hovercraft, a mail launch and nine freighters that carry every cargo kind. The planes are built from World Airliners' art: the ATR 42, Embraer 190, A320 and A330, which carry mail in their holds, and the ATR 42 and 747 freighters, which carry mail and every processed cargo. Every plane shows company colours. The base game's ships and planes are no longer sold. Road vehicles run on the realistic model at motorway speeds: the coach, the parcel van and light trucks 130 km/h, buses and semis 110. All of it is in the play build, the coupled Twinhills since 13 November, where new games start in 2020 with prices in euros."],
+	["company", "electric-bus", "Electric bus", "built", "15628ba91e", "Electric bus", "A 12 m battery city bus sold beside the big bus, 60 riders against 72 at the same 110 km/h. It costs about a sixth more to buy at the subsidised price and about a fifth less a seat to run, and wears slower. It charges at depot visits, so its default service interval is short, and pays for power like the other electric vehicles. The diesel big bus is off sale from 2035. Buses already running keep going, though autorenew skips a model no longer sold. Not in the play build yet."],
+	["company", "money-scale", "Money scale", "built", "0ae7154", "Town needs, Stores become industries, Money", "A company starts on a €250,000 loan and may borrow €550,000. A road tile costs €100, a rail tile €150, a bus €20,000 running €7,000 a year, a locomotive €150,000, each platform after a station's first €5,000. A passenger pays €2 over 30 tiles, a tonne of coal €10."],
+	["company", "bridges", "Bridges picked by look", "built", "840fd21 c2af26a 4d8a794", "Bridges", "Drag a bridge and a window lists every look that spans it, 13 in all, from wooden to tubular. They differ in looks and length alone: none has a speed limit and each costs €300 a tile. Click an end of a built bridge to change its look. Ctrl repeats the last pick. Towns keep to a concrete beam, or a grey suspension bridge past 8 tiles."],
+	["company", "sunk-tunnels", "Sunk tunnels", "built", "21cc7c791f 57228664cb", "City transit", "Rail reaches a city station under the houses: on flat ground the tunnel tool drags from portal to portal like a bridge, up to 20 tiles apart, its cost or the reason it can't be built shown while dragging. Each portal is an open stone-walled cutting where the train ramps down one level, and the houses above stay. It costs the most per tile of any way into a city, about three times clearing a 2 by 15 strip of centre houses. A train in any tunnel shows as a faint glass ghost over the houses in its own colours, by day and night, on by default."],
+	["company", "corridor-deal", "Corridor deal", "built", "cf2de6fc99", "City transit", "Buy land on a house orders its town to clear it: the company pays the house's clear cost plus the land at once, about €675 a home, with no rating cost. An office or other workplace nobody lives in is bulldozed instead, at the bulldozer's price plus the land. The residents keep their jobs while the town builds them new homes 4 times as fast, each emptied house turns grey and the town clears it into the company's land. A dashed outline in the company colour marks the order, the drag tooltip names the town, homes, people, price and about how many months, and the town window has a row per order with a refunding cancel."],
+	["company", "bulldoze-drag", "Bulldozer drag keeps buildings", "built", "4a2719205c", "Corridor deal", "A bulldozer drag leaves houses and shops standing, so one drag clears a town's streets without taking a building by accident. A click on a building still demolishes it, and Buy land clears many through the town. The magic bulldozer cheat and the scenario editor drag through everything."],
+	["company", "curves-slopes", "Softer curves and slopes", "built", "703b022", "Curves and slopes", "A road vehicle keeps 77% of its speed through a corner and 68% up a slope tile, where it kept 56% and 45%. Each train curve limit is a quarter higher: 110 km/h for a tight curve where it was 88."],
+
+	["sets", "industry-set", "Industry set", "built", "8b7534d", "Industry set scouting, Economy", "28 industries and 32 cargos on FIRS art, replacing vanilla temperate."],
+	["sets", "own-art", "Own industry art", "built", "f7677ad 8a97e89 16e7669", "Industry set scouting", "Bug farm, greenhouse, cotton farm and clothing factory, drawn by Gemini from mockups."],
+	["sets", "slop", "Slop feeds bugos and fish", "built", "ef7f7ebe9c 5b4da0af84", "Slop", "Bakeries and dairies have slop left over, a quarter of a tonne for each tonne they work, and bugo farms and fish farms eat it, with grain for the rest. Bugos no longer eat soybeans. Nobody has to collect it: the bread goes on either way."],
+	["sets", "any-input", "Any-input badge", "built", "66ed4a7", "Economy", "Marks the factories that run on any one input."],
+	["sets", "store-set", "Store set", "built", "4a74ae0 fba2c6d 3e64193", "Town needs, own house set", "13 stores beside ITL Houses, as industry types with role and look badges."],
+	["sets", "quarter-tiles", "Quarter tiles and backyards", "built", "b05aaaf 9da2556 ba01618 6683a2c788 c4316e6357 45f99c5a87 ecb318081f 788c7e2293 d578d6c20a 82fb90c7c1", "Quarter tiles and backyards", "Run-down rows, a warehouse, an old works, allotments, a sports field and backyards in our house set, drawn by Gemini. Towns lay a backyard on a back plot no house could reach, and walkers cross it like grass. Towns lay the other tiles in their quarter zones."],
+	["sets", "set-polish", "Animation and layouts", "later", "", "Economy", "Animation and smoke, FIRS outpost layouts, and forest trees on slopes."],
+	["sets", "own-homes", "Own homes and workplaces", "later", "", "TODO.md own house set", "Only if ITL's numbers get in the way."],
+	["sets", "nml-report", "NML bug report", "later", "", "TODO.md", "A thank-you report to NML about multi-tile house badges, read by you before filing."],
+
+	["looks", "follow-person", "Follow a person and find people", "built", "60bc13bd9b", "REDESIGN.md Following one person", "A person's window shows them live, on foot, aboard, at the wheel, in their own car or on a crew boat. Below are the steps of their trip with times, and a Route switch draws the trip on the map. Follow moves the main view along. The People list shows who is where on the whole map or in a town, vehicle, stop or building, in groups or by name, with a search. Open it from the Town menu or the person icon on a window."],
+	["looks", "walkers", "Walkers on the map", "built", "7941c69848 03310d1f81 fe5dd0615e 09bf6a60f6 ac86a3b98a e8ae182b8c", "DESIGN.md Walkers on the map", "People walking to stops, work and shops on the pavement, drawn on each client only: every walk in view, guests seated at terrace tables, and one figure per peep waiting at a bus stop, in a loose group that spills onto open ground nearby, none past 2x out. Click a figure for its peep window, with a follow button that stays on the bus the peep boards. A Graphics setting turns them off."],
+	["looks", "day-night", "Day and night", "built", "e0bedb1f27 1ed00cffff 446e5abbe2 7fb8f2ca20 259ad8985f 823b1808a9 ca65306f54 270d9cbfad", "DESIGN.md Day and night", "The map darkens with the peep clock, dusk at 20, full dark from 22 to 4, dawn at 6. Street and passage lamps, platforms, stops and headlights light pools of ground in its day colour that step down in grain like the base set's art, with no haze, houses light their own window panes, and lit houses and stores light the ground before them. Every window's view of the map darkens too. Drawn on each client. A Graphics setting turns it off and sets how dark the night gets, 65% by default, 40% giving the darker look."],
+
+	["world", "land", "Land shaped for transport", "built", "4331961476 f7ed4a6e6f 9824a69756 8465661c5d d7b50c2d9e 757ad385e6 1ee87c1d59 edd24d748a cd463cf989", "World generation", "New maps get bent mountain ranges with passes, wide plains, a coast with bays and sea arms, main rivers ships sail up with fords, streams, mountain lakes and island groups out of bridge range. Knobs in the new game window: ranges, plains, island groups, river width, lakes."],
+	["world", "town-generation", "Towns placed by the land", "built", "f666bec37d d5b857009a 700c70a316 3ffbd6632e cc23fa8238 f5af391dbb", "World generation", "Cities on the plains and at the best port, towns on rivers and the coast, villages in valleys, at passes and on islands, each shaped by its place: a port on its waterfront, a river town on both banks with one bridge, a round city with a ring road, a valley town along its road. Main roads join neighbours, villages get grass verges, and a new game starts at 7:00."],
+	["world", "quarters", "Town quarters", "built", "16fd85df57 4de694abaf e53fb20421 617f51b31e 01e4a0d46a e47c0e5ceb d0835cb471 f4f7d58b69 2a18ea9605 2c84f84505 9459ad60ce fc0e0067fb ccfeabd664 3b09c5446a 244ec4a795 a076eb4673 f9780e3c65", "Quarter zones", "Towns get zones as they grow past each size: allotments from 300 residents, a warehouse yard and a sports field from 3,000, and a warehouse district from 10,000. Cities made with the map also get an old works on a street lined both sides with rows of homes, backyards behind them. Growth builds only a zone's own kind, so a warehouse district stays halls. Green strips leave room for stations."],
+	["world", "quarters-more", "More town quarters", "later", "", "Quarter zones", "Old centre and square, park square, cemetery, a dock quarter in a port. Each waits for its own art."],
+	["world", "main-road-look", "Main roads look different", "next", "", "World generation", "Main roads get a look of their own, such as a tree-lined verge, so a town's ring and arms read apart from its streets."],
+	["world", "big-map-islands", "Islands on 4096 maps", "later", "", "World generation", "On a 4096 map the island groups line up along a thin strip of sea and only 14 of 32 fit. The pick is sea depth that grows with the map."],
+	["world", "industry-regions", "Industries by region", "built", "cde0b98369 dd1552b033 f198ba0401", "DESIGN.md Industries by region", "Mines in the hills, forests on hillsides, farms on the plains, sand pits by rivers and the coast, oil wells only on islands and several to a town there, mills and factories on the plains near towns. Island industries make twice as much per worker. A company's first rail station in a town keeps a free ring so it can grow."],
+
+	["engine", "event-driven", "Event-driven peeps", "built", "0f418bb", "Performance spike", "A peep costs CPU only when its state changes, about 30 us a tick on the 4-AI save."],
+	["engine", "save-sync", "Saves and multiplayer sync", "built", "0f418bb 4e4f7d8", "Performance spike", "Peeps save and load, and a server and a joining client stay identical."],
+	["engine", "game-defaults", "New game defaults", "built", "a544b10 11ce4a4 60825b4 dde9e4d", "Vehicle set", "New games start in 2020 with traffic on the right and prices in euros at the money table's figures, and trains up to 8 tiles long for the L0."],
+	["engine", "longer-day", "Longer peep day", "built", "00cd5d39fb fa9bc30a3a d3e39fb 0f12466", "DESIGN.md Longer peep day", "A day takes about 20 real minutes and walkers 2 seconds a tile, slower than buses. Fares and shopping rise to match, and new games use day length 76."],
+	["engine", "faster-vehicles", "Faster vehicles", "built", "7c51173fcb..b800beb903, ea75945939..b0a35c4ec8", "DESIGN.md Longer peep day", "Ground vehicles and ships move twice as far a tick but speed up at the stock look, so people ride farther in the same time. Fares drop to match, and vehicle prices and running costs are worked out again at the new pace, so trains and planes cost less and ships more. Ships brake into their docks instead of stopping dead."],
+	["engine", "homes-over-ticks", "Big towns update over ticks", "next", "", "World generation", "A big town's homes update over several ticks, so a city of 25,000 no longer costs one 9 ms tick."],
+	["engine", "smaller-saves", "Smaller saves", "later", "", "Performance spike", "Sort peeps by home to shrink saves, if joining a friend's game gets slow."],
+].map(([area, id, name, status, commits, doc, desc]) => ({
+	area, id, name, status, doc, desc,
+	commits: commits ? commits.split(" ") : [],
+}));
+
+const FILTERS = [
+	{ key: "all", label: "All", title: "Show every feature (1)" },
+	{ key: "built", label: "Built", title: "Show built features (2)" },
+	{ key: "unplayed", label: "Not played", title: "Show built features you have not ticked yet (3)" },
+	{ key: "next", label: "Next", title: "Show agreed work that is queued (4)" },
+	{ key: "later", label: "Later", title: "Show decided or liked work that is not queued (5)" },
+	{ key: "open", label: "Open", title: "Show features that still need a decision (6)" },
+];
+
+const STATUS_TITLES = {
+	next: "Agreed and queued",
+	later: "Decided or liked, not queued yet",
+	open: "Needs a decision",
+};
+
+const STORE_PLAYED = "openttd-alive-played";
+const STORE_FILTER = "openttd-alive-filter";
+const STORE_DETAILS = "openttd-alive-details";
+
+function readStore(key, fallback) {
+	try {
+		const raw = localStorage.getItem(key);
+		return raw === null ? fallback : JSON.parse(raw);
+	} catch {
+		return fallback;
+	}
+}
+
+function writeStore(key, value) {
+	try {
+		localStorage.setItem(key, JSON.stringify(value));
+	} catch {
+		/* Storage can be blocked for file pages, and the page works without it. */
+	}
+}
+
+const played = new Set(readStore(STORE_PLAYED, []));
+let filter = readStore(STORE_FILTER, "all");
+if (!FILTERS.some(f => f.key === filter)) filter = "all";
+let details = readStore(STORE_DETAILS, true) !== false;
+let query = "";
+
+const areasEl = document.getElementById("areas");
+const countsEl = document.getElementById("counts");
+const chipsEl = document.getElementById("chips");
+const searchEl = document.getElementById("search");
+const detailsEl = document.getElementById("details");
+const emptyEl = document.getElementById("empty");
+
+function el(tag, className, text) {
+	const node = document.createElement(tag);
+	if (className) node.className = className;
+	if (text !== undefined) node.textContent = text;
+	return node;
+}
+
+function rowTitle(feature) {
+	const commits = feature.commits.length > 0 ? `Commits: ${feature.commits.join(", ")}. ` : "";
+	return `${commits}Notes: ${feature.doc}.`;
+}
+
+function buildRow(feature) {
+	const row = el("li", `row ${feature.status}`);
+	row.dataset.id = feature.id;
+	row.title = rowTitle(feature);
+	const text = el("div", "text");
+	text.append(el("span", "name", feature.name), el("span", "desc", feature.desc));
+
+	if (feature.status !== "built") {
+		const tag = el("span", `tag ${feature.status}`, feature.status);
+		tag.title = STATUS_TITLES[feature.status];
+		row.append(el("span", "slot"), text, tag);
+		return row;
+	}
+
+	const label = el("label");
+	const box = el("input");
+	box.type = "checkbox";
+	box.checked = played.has(feature.id);
+	box.setAttribute("aria-label", `Played ${feature.name}`);
+	box.addEventListener("change", () => {
+		if (box.checked) played.add(feature.id);
+		else played.delete(feature.id);
+		writeStore(STORE_PLAYED, [...played]);
+		row.classList.toggle("is-played", box.checked);
+		updateCounts();
+		applyFilter();
+	});
+	const extra = feature.commits.length > 1 ? ` +${feature.commits.length - 1}` : "";
+	label.append(box, text, el("span", "meta", feature.commits[0] + extra));
+	row.append(label);
+	row.classList.toggle("is-played", box.checked);
+	return row;
+}
+
+const areaParts = new Map();
+
+function buildAreas() {
+	for (const area of AREAS) {
+		const section = el("section", "area");
+		const head = el("header", "area-head");
+		head.append(el("h2", "", area.name));
+		if (area.owner) head.append(el("span", "owner", area.owner));
+		const count = el("span", "area-count");
+		head.append(count);
+		const bar = el("div", "bar");
+		const barBuilt = el("span", "built");
+		const barPlayed = el("span", "played");
+		bar.append(barBuilt, barPlayed);
+		const list = el("ul", "rows");
+		for (const feature of FEATURES.filter(f => f.area === area.key)) list.append(buildRow(feature));
+		section.append(head, bar, list);
+		areasEl.append(section);
+		areaParts.set(area.key, { section, count, bar, barBuilt, barPlayed, list });
+	}
+}
+
+function updateCounts() {
+	const built = FEATURES.filter(f => f.status === "built");
+	const playedCount = built.filter(f => played.has(f.id)).length;
+	countsEl.replaceChildren();
+	const builtSpan = el("span");
+	builtSpan.append(el("b", "", String(built.length)), ` of ${FEATURES.length} built`);
+	const playedSpan = el("span", "played");
+	playedSpan.append(el("b", "", String(playedCount)), ` of ${built.length} played`);
+	countsEl.append(builtSpan, playedSpan);
+
+	for (const area of AREAS) {
+		const parts = areaParts.get(area.key);
+		const features = FEATURES.filter(f => f.area === area.key);
+		const areaBuilt = features.filter(f => f.status === "built");
+		const areaPlayed = areaBuilt.filter(f => played.has(f.id)).length;
+		parts.count.textContent = `${areaBuilt.length} of ${features.length} built`;
+		parts.barBuilt.style.width = `${(100 * areaBuilt.length) / features.length}%`;
+		parts.barPlayed.style.width = `${(100 * areaPlayed) / features.length}%`;
+		parts.bar.title = `${areaBuilt.length} built, ${areaPlayed} played, of ${features.length}`;
+	}
+}
+
+function matches(feature) {
+	const byStatus =
+		filter === "all" ||
+		(filter === "unplayed" ? feature.status === "built" && !played.has(feature.id) : feature.status === filter);
+	if (!byStatus) return false;
+	if (query === "") return true;
+	const area = AREAS.find(a => a.key === feature.area);
+	const haystack = `${feature.name} ${feature.desc} ${area.name} ${feature.commits.join(" ")}`.toLowerCase();
+	return haystack.includes(query);
+}
+
+function applyFilter() {
+	let shown = 0;
+	for (const area of AREAS) {
+		const parts = areaParts.get(area.key);
+		let areaShown = 0;
+		for (const row of parts.list.children) {
+			const feature = FEATURES.find(f => f.id === row.dataset.id);
+			const visible = matches(feature);
+			row.hidden = !visible;
+			if (visible) areaShown++;
+		}
+		parts.section.hidden = areaShown === 0;
+		shown += areaShown;
+	}
+	emptyEl.hidden = shown > 0;
+	if (shown === 0) {
+		const chip = FILTERS.find(f => f.key === filter).label;
+		emptyEl.textContent = query
+			? `Nothing under ${chip} matches "${searchEl.value}". Press Escape in the search box to clear it.`
+			: `Nothing under ${chip} right now.`;
+	}
+}
+
+function setFilter(key) {
+	filter = key;
+	writeStore(STORE_FILTER, filter);
+	for (const chip of chipsEl.children) chip.setAttribute("aria-pressed", String(chip.dataset.key === filter));
+	applyFilter();
+}
+
+function setDetails(on) {
+	details = on;
+	writeStore(STORE_DETAILS, details);
+	document.body.classList.toggle("compact", !details);
+	detailsEl.setAttribute("aria-pressed", String(details));
+}
+
+function buildChips() {
+	for (const f of FILTERS) {
+		const chip = el("button", "chip", f.label);
+		chip.type = "button";
+		chip.dataset.key = f.key;
+		chip.title = f.title;
+		chip.addEventListener("click", () => setFilter(f.key));
+		chipsEl.append(chip);
+	}
+}
+
+searchEl.addEventListener("input", () => {
+	query = searchEl.value.trim().toLowerCase();
+	applyFilter();
+});
+searchEl.addEventListener("keydown", event => {
+	if (event.key !== "Escape") return;
+	searchEl.value = "";
+	query = "";
+	applyFilter();
+	searchEl.blur();
+});
+detailsEl.addEventListener("click", () => setDetails(!details));
+
+document.addEventListener("keydown", event => {
+	if (event.ctrlKey || event.metaKey || event.altKey) return;
+	const typing = event.target instanceof HTMLInputElement && event.target.type !== "checkbox";
+	if (typing) return;
+	if (event.key === "/") {
+		event.preventDefault();
+		searchEl.focus();
+		return;
+	}
+	if (event.key === "d") {
+		setDetails(!details);
+		return;
+	}
+	const index = Number(event.key) - 1;
+	if (Number.isInteger(index) && index >= 0 && index < FILTERS.length) setFilter(FILTERS[index].key);
+});
+
+buildChips();
+buildAreas();
+updateCounts();
+setDetails(details);
+setFilter(filter);
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+// Written by tools/walkzone_show/footpath_art.py, rerun it instead of editing.
+// (Info version 32)
+// Escapes: 2+ 2- 2< 2> 2u< 2u> 2/ 2% 2u/ 2u% 2* 2& 2| 2^ 2sto = 2s 2rst = 2r 2psto 2ror = 2rot 2cmp 2ucmp 2<< 2u>> 2>>
+// Escapes: 71 70 7= 7! 7< 7> 7G 7g 7gG 7GG 7gg 7c 7C
+// Escapes: D= = DR D+ = DF D- = DC Du* = DM D* = DnF Du<< = DnC D<< = DO D& D| Du/ D/ Du% D%
+// Format: spritenum imagefile depth xpos ypos xsize ysize xrel yrel zoom flags
+    0 sprites/footpath.png 8bpp    4    4   64   31  -31    0 normal
+    | sprites/footpath_2x.png 8bpp    4    4  128   62  -62    0 zi2
+    | sprites/footpath_4x.png 8bpp    4    4  256  124 -124    0 zi4
+    1 sprites/footpath.png 8bpp   72    4    3   20   -1  -19 normal
+    | sprites/footpath_2x.png 8bpp  136    4    6   39   -2  -37 zi2
+    | sprites/footpath_4x.png 8bpp  264    4   12   78   -4  -74 zi4
+    2 sprites/footpath.png 8bpp   79    4    7    6   -3   -4 normal
+    | sprites/footpath_2x.png 8bpp  146    4   15   14   -7   -9 zi2
+    | sprites/footpath_4x.png 8bpp  280    4   30   28  -14  -18 zi4
+    3 sprites/footpath.png 8bpp   90    4    7    6   -3   -4 normal
+    | sprites/footpath_2x.png 8bpp  165    4   15   14   -6   -9 zi2
+    | sprites/footpath_4x.png 8bpp  314    4   30   28  -12  -18 zi4
+    4 sprites/footpath.png 8bpp  101    4    4   11   -1  -10 normal
+    | sprites/footpath_2x.png 8bpp  184    4    8   21   -3  -19 zi2
+    | sprites/footpath_4x.png 8bpp  348    4   16   42   -6  -38 zi4
+    5 sprites/footpath.png 8bpp  109    4    5   11   -2  -10 normal
+    | sprites/footpath_2x.png 8bpp  196    4    8   21   -3  -19 zi2
+    | sprites/footpath_4x.png 8bpp  368    4   16   42   -6  -38 zi4
+    6 sprites/footpath.png 8bpp  118    4   64   31  -31    0 normal
+    | sprites/footpath_2x.png 8bpp  208    4  128   62  -62    0 zi2
+    | sprites/footpath_4x.png 8bpp  388    4  256  124 -124    0 zi4
+    7 sprites/footpath.png 8bpp  186    4   64   31  -31    0 normal
+    | sprites/footpath_2x.png 8bpp  340    4  128   62  -62    0 zi2
+    | sprites/footpath_4x.png 8bpp  648    4  256  124 -124    0 zi4
+    8 sprites/footpath.png 8bpp  254    4    9   13   -4  -12 normal
+    | sprites/footpath_2x.png 8bpp  472    4   18   26   -8  -24 zi2
+    | sprites/footpath_4x.png 8bpp  908    4   36   52  -16  -48 zi4

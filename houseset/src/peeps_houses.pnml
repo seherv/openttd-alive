@@ -1,0 +1,37 @@
+grf {
+	grfid: "OAI\02";
+	name: string(STR_GRF_NAME);
+	desc: string(STR_GRF_DESC);
+	// Version 2 turned the store houses into industries, so saves from before refuse it.
+	version: 2;
+	min_compatible_version: 2;
+}
+
+if (climate != CLIMATE_TEMPERATE) {
+	error(FATAL, string(STR_ERR_TEMPERATE_ONLY));
+}
+
+// The industry set defines every label but PASS and MAIL. Without it a store takes only mail.
+cargotable {
+	PASS, MAIL, GOOD, PETR, BRED, DAIR, MEAT, EGGS, BUGS, FISH, VEG_, CLTH, FURN, MEDS, WOOD, STEL, GLAS
+}
+
+badgetable {
+	"peeps_role", "peeps_role/home", "peeps_role/workplace", "peeps_role/home_above_shop", "peeps_role/hotel",
+	"peeps_role/sight", "peeps_role/grocery", "peeps_role/restaurant", "peeps_role/gas_station",
+	"peeps_role/general_store", "peeps_role/school", "peeps_role/hospital", "peeps_role/builders_yard", "peeps_role/university",
+	"peeps_role/church", "peeps_role/town_hall", "peeps_role/post_office", "peeps_role/library", "peeps_role/police",
+	"peeps_role/fire_station", "peeps_role/offices",
+	"peeps_look", "peeps_look/village", "peeps_look/town", "peeps_look/city",
+	"peeps_quarter", "peeps_quarter/warehouse", "peeps_quarter/works", "peeps_quarter/row", "peeps_quarter/backyard",
+	"peeps_quarter/allotment", "peeps_quarter/pitch",
+	"peeps_front", "peeps_front/ne", "peeps_front/se", "peeps_front/sw", "peeps_front/nw",
+	"peeps_role/container_home",
+	"peeps_people", "peeps_people/375"
+}
+
+#include "badges.pnml"
+#include "stores.pnml"
+#include "quarters.pnml"
+#include "containers.pnml"
+#include "hotels.pnml"

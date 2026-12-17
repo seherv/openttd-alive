@@ -1,0 +1,35 @@
+// The offshore platform (DESIGN.md Sea industries): the engine's oil rig, its crew living aboard on food that supply
+// ships bring. Its own tiles draw the base set's oil rig tiles 25 to 28 and take the food and fuel. Two stacked tiles 24
+// become the dock station, as at the sand bank.
+#define OFFSHORE_PLATFORM_COLOURS colours_elton
+#define OFFSHORE_PLATFORM_ACCEPTS [[BRED, 8], [DAIR, 8], [MEAT, 8], [VEG_, 8], [PETR, 8]]
+
+#define OFFSHORE_PLATFORM_TILE(name, id, base_tile) \
+	item(FEAT_INDUSTRYTILES, offshore_platform_##name##_tile, id) { \
+		property { \
+			substitute: base_tile; \
+			special_flags: 0; \
+			accepted_cargos: OFFSHORE_PLATFORM_ACCEPTS; \
+		} \
+	}
+
+OFFSHORE_PLATFORM_TILE(deck, 216, 25)
+OFFSHORE_PLATFORM_TILE(derrick, 217, 26)
+OFFSHORE_PLATFORM_TILE(flare, 218, 27)
+OFFSHORE_PLATFORM_TILE(quarters, 219, 28)
+
+// The engine's oil rig, 2 by 3 tiles, with 2 tiles of open water on each side.
+tilelayout offshore_platform_layout {
+	0, 0: clear; 0, 1: clear; 0, 2: clear; 0, 3: clear; 0, 4: clear; 0, 5: clear; 0, 6: clear;
+	1, 0: clear; 1, 1: clear; 1, 2: clear; 1, 3: clear; 1, 4: clear; 1, 5: clear; 1, 6: clear;
+	2, 0: clear; 2, 1: clear; 2, 2: 24; 2, 3: 24; 2, 4: offshore_platform_deck_tile; 2, 5: clear; 2, 6: clear;
+	3, 0: clear; 3, 1: clear; 3, 2: offshore_platform_derrick_tile; 3, 3: offshore_platform_flare_tile; 3, 4: offshore_platform_quarters_tile; 3, 5: clear; 3, 6: clear;
+	4, 0: clear; 4, 1: clear; 4, 2: clear; 4, 3: clear; 4, 4: clear; 4, 5: clear; 4, 6: clear;
+	5, 0: clear; 5, 1: clear; 5, 2: clear; 5, 3: clear; 5, 4: clear; 5, 5: clear; 5, 6: clear;
+}
+
+// Platforms stand on the shelf off the coast, 12 to 64 tiles from land (default).
+switch (FEAT_INDUSTRIES, SELF, offshore_platform_offshore, water_distance >= 12 && water_distance <= 64 && nearby_tile_water_class(0, 0) == WATER_CLASS_SEA) {
+	1: return CB_RESULT_LOCATION_ALLOW;
+	return string(STR_ERR_OFFSHORE);
+}

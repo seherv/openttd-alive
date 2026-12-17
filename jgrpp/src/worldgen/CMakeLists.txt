@@ -1,0 +1,22 @@
+add_files(
+    coast.cpp
+    coast.h
+    depth.cpp
+    depth.h
+    field.cpp
+    field.h
+    industry_regions.cpp
+    industry_regions.h
+    islands.cpp
+    islands.h
+    land_pass.cpp
+    land_pass.h
+    ranges.cpp
+    ranges.h
+    rivers.cpp
+    rivers.h
+    town_skeleton.cpp
+    town_skeleton.h
+    towns.cpp
+    towns.h
+)

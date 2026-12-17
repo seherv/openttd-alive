@@ -1,0 +1,214 @@
+# The builds of a release. tools/release/release.py starts it and names each one it wants, so nothing is built twice.
+name: Release builds
+# The command finds its run by this.
+run-name: Release builds of ${{ inputs.commit }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Commit to build, since main can move before the run starts
+        required: true
+      game_linux:
+        description: Key of the Linux game, empty to skip it
+        default: ""
+      game_windows:
+        description: Key of the Windows game, empty to skip it
+        default: ""
+      programs_linux:
+        description: Key of the Linux launcher and server program, empty to skip them
+        default: ""
+      programs_windows:
+        description: Key of the Windows launcher, empty to skip it
+        default: ""
+      core:
+        description: Core version of the programs
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  # GitHub keeps no build longer than this.
+  KEEP_DAYS: 90
+
+jobs:
+  game_linux:
+    name: Game for Linux
+    if: inputs.game_linux != ''
+    runs-on: ubuntu-latest
+    # As upstream's release-linux.yml. With glibc 2.28, it runs on any Linux from 2018 on.
+    container: quay.io/pypa/manylinux_2_28_x86_64
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        ref: ${{ inputs.commit }}
+
+    - name: Install fluidsynth
+      run: |
+        # The packaged one brings every audio driver, and the game has its own.
+        curl -sSfL https://github.com/FluidSynth/fluidsynth/archive/v2.4.4.tar.gz | tar xz -C /tmp
+        cmake -S /tmp/fluidsynth-2.4.4 -B /tmp/fluidsynth -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=/usr
+        cmake --build /tmp/fluidsynth -j "$(nproc)"
+        cmake --install /tmp/fluidsynth
+
+    - name: Install what vcpkg and SDL build with
+      run: |
+        yum install -y \
+          autoconf-archive perl-IPC-Cmd perl-Time-Piece wget zip \
+          alsa-lib-devel pulseaudio-libs-devel pipewire-devel \
+          libX11-devel libXcursor-devel libXext-devel libXfixes-devel libXi-devel libxkbcommon-devel libXrandr-devel \
+          libXScrnSaver-devel mesa-libEGL-devel mesa-libGL-devel mesa-libGLES-devel wayland-devel wayland-protocols-devel
+        # aclocal reads only the first of the two folders once it exists.
+        cp /usr/share/aclocal/* /usr/local/share/aclocal/
+
+    - name: Setup vcpkg
+      id: vcpkg
+      uses: OpenTTD/actions/setup-vcpkg@v6
+      with:
+        vcpkg-location: /vcpkg
+        mono-install-command: yum install -y mono-complete
+
+    - name: Build
+      run: |
+        cmake -S jgrpp -B build \
+          -DCMAKE_TOOLCHAIN_FILE="${{ steps.vcpkg.outputs.vcpkg-cmake }}" \
+          -DCMAKE_BUILD_TYPE=Release \
+          -DOPTION_LTO=ON \
+          -DOPTION_TRIM_PATH_PREFIX=ON \
+          -DOPTION_PACKAGE_DEPENDENCIES=ON
+        cmake --build build -j "$(nproc)" --target openttd
+
+    - name: Check version
+      run: grep -qF "_openttd_revision[] = \"$(cut -f1 jgrpp/.ottdrev)\";" build/generated/rev.cpp
+
+    - name: Package
+      run: |
+        # cpack finds the libraries the game needs and puts them in lib/.
+        (cd build && cpack)
+        mkdir -p out/licences/libraries
+        tar xf build/bundles/*.tar.xz --strip-components=1 -C out
+        cp /tmp/fluidsynth-2.4.4/LICENSE out/licences/libraries/fluidsynth.txt
+        for notice in build/vcpkg_installed/x64-linux/share/*/copyright; do
+          cp "$notice" "out/licences/libraries/$(basename "$(dirname "$notice")").txt"
+        done
+        tools/release/library_licences.sh out
+
+    - uses: actions/upload-artifact@v7
+      with:
+        name: game_linux-${{ inputs.game_linux }}
+        path: out
+        retention-days: ${{ env.KEEP_DAYS }}
+
+  game_windows:
+    name: Game for Windows
+    if: inputs.game_windows != ''
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        ref: ${{ inputs.commit }}
+
+    - name: Setup vcpkg
+      id: vcpkg
+      uses: OpenTTD/actions/setup-vcpkg@v6
+
+    - name: Configure developer command prompt for x64
+      uses: ilammy/msvc-dev-cmd@v1
+      with:
+        arch: x64
+
+    - name: Build
+      env:
+        NINJA_STATUS: "[%f/%t -- %e] "
+      run: |
+        cmake -S jgrpp -B build -GNinja \
+          -DVCPKG_TARGET_TRIPLET=x64-windows-static \
+          -DCMAKE_TOOLCHAIN_FILE="${{ steps.vcpkg.outputs.vcpkg-cmake }}" \
+          -DCMAKE_BUILD_TYPE=RelWithDebInfo
+        # -k 0 keeps going past a failed file, so one run lists every MSVC error.
+        cmake --build build --target openttd -- -k 0
+
+    - name: Check version
+      run: grep -qF "_openttd_revision[] = \"$(cut -f1 jgrpp/.ottdrev)\";" build/generated/rev.cpp
+
+    - name: Package
+      run: |
+        mkdir -p out/licences/libraries
+        cp build/openttd.exe out/
+        for notice in build/vcpkg_installed/x64-windows-static/share/*/copyright; do
+          cp "$notice" "out/licences/libraries/$(basename "$(dirname "$notice")").txt"
+        done
+
+    - uses: actions/upload-artifact@v7
+      with:
+        name: game_windows-${{ inputs.game_windows }}
+        path: out
+        retention-days: ${{ env.KEEP_DAYS }}
+
+    - uses: actions/upload-artifact@v7
+      with:
+        name: game_windows_symbols-${{ inputs.game_windows }}
+        path: build/openttd.pdb
+        retention-days: ${{ env.KEEP_DAYS }}
+
+  programs_linux:
+    name: Launcher and server program for Linux
+    if: inputs.programs_linux != ''
+    runs-on: ubuntu-latest
+    container: quay.io/pypa/manylinux_2_28_x86_64
+    env:
+      OPENTTD_ALIVE_CORE_VERSION: ${{ inputs.core }}
+      OPENTTD_ALIVE_FEED: ${{ github.api_url }}/repos/${{ github.repository }}
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        ref: ${{ inputs.commit }}
+    - uses: dtolnay/rust-toolchain@stable
+
+    - name: Build
+      run: cargo build --release --locked --manifest-path tools/launcher/Cargo.toml --target-dir target
+
+    - uses: actions/upload-artifact@v7
+      with:
+        name: programs_linux-${{ inputs.programs_linux }}
+        path: |
+          target/release/openttd-alive-launcher
+          target/release/openttd-alive-server
+          target/release/release_pack
+        if-no-files-found: error
+        retention-days: ${{ env.KEEP_DAYS }}
+
+  programs_windows:
+    name: Launcher for Windows
+    if: inputs.programs_windows != ''
+    runs-on: windows-latest
+    env:
+      OPENTTD_ALIVE_CORE_VERSION: ${{ inputs.core }}
+      OPENTTD_ALIVE_FEED: ${{ github.api_url }}/repos/${{ github.repository }}
+      # Without it the launcher needs a Microsoft runtime that a new PC lacks.
+      RUSTFLAGS: -C target-feature=+crt-static
+      # The encryption library's assembly comes ready made, since the runner has no assembler for it.
+      AWS_LC_SYS_PREBUILT_NASM: 1
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        ref: ${{ inputs.commit }}
+    - uses: dtolnay/rust-toolchain@stable
+
+    - name: Build
+      run: cargo build --release --locked --package openttd-alive-launcher --manifest-path tools/launcher/Cargo.toml --target-dir target
+
+    - uses: actions/upload-artifact@v7
+      with:
+        name: programs_windows-${{ inputs.programs_windows }}
+        path: target/release/openttd-alive-launcher.exe
+        if-no-files-found: error
+        retention-days: ${{ env.KEEP_DAYS }}

@@ -1,0 +1,15 @@
+Cut by shipset/tools/cut_ships.py. GPL v2 (LICENSE.txt, LICENSE_SHARK.txt), FISH and SHARK also under any later version.
+
+Ships from Squid Ate FISH (FISH 2) 2.0.3, github.com/andythenorth/fish at 7cc741b (tag 2.0.3). Graphics and code:
+andythenorth, translations through eints.
+
+The Heilbronn Europa Barge, Duisburg Large Motor Barge and Pernis Tank Barge from SHARK, github.com/EmperorJake/SHARK at
+3560b06, its Lutschine, Schipbeek and Volgoneft 540. Graphics: EmperorJake, on andythenorth's FISH.
+
+Drawn for this set from generated pictures, each cut by its script in tools/industrysets: the Zeeland Hopper Dredger
+(dredger.py), Esbjerg Crew Transfer Vessel (crewboat.py), Hoek Pilot Boat (pilotboat.py), Gorinchem Harbour Tug
+(tug.py), Hitra Fish Farm Workboat (workboat.py) and Nijmegen Container Barge (container_barge.py). The wake each one
+makes when moving is another ship's, named in its script: SHARK's Schipbeek for the barge, FISH's for the rest.
+
+The Ruhrort Push Convoys from Unsinkable Sam, github.com/andythenorth/unsinkable-sam at a37a999, GPL v2, its pusher
+and push barge hulls, with a load drawn for each lighter. Graphics: andythenorth. Cut by shipset/tools/cut_convoys.py.

@@ -1,0 +1,70 @@
+# Installs and plays a draft release on Windows before it turns public. tools/release/release.py starts it.
+name: Windows check
+# The command finds its run by this.
+run-name: Windows check of draft ${{ inputs.draft }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      draft:
+        description: The draft's own id, since two drafts can have the same tag
+        required: true
+      commit:
+        description: The commit with the check that fits the draft
+        required: true
+      whole:
+        description: Every case of the launcher and the test save too, not only a first install
+        type: boolean
+        default: true
+
+permissions:
+  # GitHub shows a draft only to who may change it. So what others made runs here only in versions pinned by their hash.
+  contents: write
+
+jobs:
+  check:
+    name: Install and play
+    runs-on: windows-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: 1
+      # The encryption library's assembly comes ready made, since the runner has no assembler for it.
+      AWS_LC_SYS_PREBUILT_NASM: 1
+
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      with:
+        ref: ${{ inputs.commit }}
+        persist-credentials: false
+        sparse-checkout: tools
+
+    - name: Download the draft
+      env:
+        GH_TOKEN: ${{ github.token }}
+        DRAFT: ${{ inputs.draft }}
+      run: |
+        mkdir "$RUNNER_TEMP/release"
+        gh api --paginate "repos/$GITHUB_REPOSITORY/releases/$DRAFT/assets" --jq '.[] | "\(.id) \(.name)"' | tr -d '\r' > assets.txt
+        while read -r id name; do
+          gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$id" > "$RUNNER_TEMP/release/$name"
+        done < assets.txt
+
+    - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+      with:
+        python-version: "3.14"
+    - run: "python -m pip install --require-hashes --only-binary :all: -r tools/release/windows_check.txt"
+
+    - name: Install and play
+      env:
+        WHOLE: ${{ inputs.whole && '--whole' || '' }}
+      run: python tools/release/windows_check.py "$RUNNER_TEMP/release" "$RUNNER_TEMP/work" "$RUNNER_TEMP/out" $WHOLE
+
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      if: always()
+      with:
+        name: windows-check
+        path: ${{ runner.temp }}/out
+        retention-days: 7

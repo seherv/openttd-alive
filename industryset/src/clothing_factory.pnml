@@ -1,0 +1,25 @@
+// The clothing factory draws the Gemini sheet (art/clothingfactory) on base set concrete. Cells and offsets come from
+// tools/industrysets/art_sprites.py, which prints them.
+#define CLOTHING_SHEET "../art/clothingfactory/clothingfactory_sprites.png"
+
+spriteset(clothing_factory_mill_set, CLOTHING_SHEET) { [10, 60, 64, 61, -31, -30] }
+spriteset(clothing_factory_hall_right_set, CLOTHING_SHEET) { [80, 60, 64, 41, -31, -10] }
+spriteset(clothing_factory_hall_left_set, CLOTHING_SHEET) { [150, 60, 64, 41, -31, -10] }
+spriteset(clothing_factory_yard_set, CLOTHING_SHEET) { [220, 60, 64, 31, -31, 0] }
+
+OWN_LAYOUT(clothing_factory_mill, GROUNDSPRITE_CONCRETE)
+OWN_LAYOUT(clothing_factory_hall_right, GROUNDSPRITE_CONCRETE)
+OWN_LAYOUT(clothing_factory_hall_left, GROUNDSPRITE_CONCRETE)
+OWN_LAYOUT(clothing_factory_yard, GROUNDSPRITE_CONCRETE)
+INDUSTRY_TILE(clothing_factory_mill, 208, CLOTHING_FACTORY_ACCEPTS)
+INDUSTRY_TILE(clothing_factory_hall_right, 209, CLOTHING_FACTORY_ACCEPTS)
+INDUSTRY_TILE(clothing_factory_hall_left, 210, CLOTHING_FACTORY_ACCEPTS)
+INDUSTRY_TILE(clothing_factory_yard, 211, CLOTHING_FACTORY_ACCEPTS)
+
+// The cut script counts x down to the right, where the game counts y, so its right hand hall (1,0) is (0,1) here.
+tilelayout clothing_factory_layout {
+	0, 0: clothing_factory_mill_tile;
+	0, 1: clothing_factory_hall_right_tile;
+	1, 0: clothing_factory_hall_left_tile;
+	1, 1: clothing_factory_yard_tile;
+}

@@ -1,0 +1,23 @@
+// The cotton farm draws the Gemini sheet (art/cottonfarm) on farmyard ground, beside the FIRS arable farmhouse tile.
+// Cells and offsets come from tools/industrysets/art_sprites.py, which prints them.
+#define COTTON_SHEET "../art/cottonfarm/cottonfarm_sprites.png"
+#define GROUND_MUD_TRACKS 2022
+
+spriteset(cotton_farm_gin_set, COTTON_SHEET) { [10, 60, 64, 59, -31, -28] }
+spriteset(cotton_farm_modules_set, COTTON_SHEET) { [80, 60, 64, 33, -31, -2] }
+spriteset(cotton_farm_bales_set, COTTON_SHEET) { [150, 60, 64, 33, -31, -2] }
+
+OWN_LAYOUT(cotton_farm_gin, GROUND_MUD_TRACKS)
+OWN_LAYOUT(cotton_farm_modules, GROUND_MUD_TRACKS)
+OWN_LAYOUT(cotton_farm_bales, GROUND_MUD_TRACKS)
+INDUSTRY_TILE(cotton_farm_gin, 205, COTTON_FARM_ACCEPTS)
+INDUSTRY_TILE(cotton_farm_modules, 206, COTTON_FARM_ACCEPTS)
+INDUSTRY_TILE(cotton_farm_bales, 207, COTTON_FARM_ACCEPTS)
+
+// The cut script counts x down to the right, where the game counts y, so its (1,0) farmhouse is (0,1) here.
+tilelayout cotton_farm_layout {
+	0, 0: cotton_farm_gin_tile;
+	0, 1: arable_farm_3_tile;
+	1, 0: cotton_farm_modules_tile;
+	1, 1: cotton_farm_bales_tile;
+}

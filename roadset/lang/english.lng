@@ -1,0 +1,10 @@
+##grflangid 0x01
+STR_GRF_NAME                :openttd-alive roads
+STR_GRF_DESC                :Junction paint on every paved town junction, and the Street, Road and Motorway road types.{}Road art from OpenGFX by the OpenGFX team, repainted at the junctions. GPL v2.
+STR_STREET_NAME             :Street
+STR_MOTORWAY_NAME           :Motorway
+STR_MOTORWAY_MENU           :Motorway construction
+STR_MOTORWAY_TOOLBAR        :Motorway Construction
+STR_ROAD_BUILD_WINDOW       :New Road Vehicles
+STR_ROAD_AUTOREPLACE        :Road Vehicles
+STR_ROAD_NEW_ENGINE         :New Road Vehicle

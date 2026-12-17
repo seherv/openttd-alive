@@ -1,0 +1,366 @@
+// Written by tools/water/flats_grf.py, rerun it instead of editing.
+// (Info version 32)
+// Escapes: 2+ 2- 2< 2> 2u< 2u> 2/ 2% 2u/ 2u% 2* 2& 2| 2^ 2sto = 2s 2rst = 2r 2psto 2ror = 2rot 2cmp 2ucmp 2<< 2u>> 2>>
+// Escapes: 71 70 7= 7! 7< 7> 7G 7g 7gG 7GG 7gg 7c 7C
+// Escapes: D= = DR D+ = DF D- = DC Du* = DM D* = DnF Du<< = DnC D<< = DO D& D| Du/ D/ Du% D%
+// Format: spritenum imagefile depth xpos ypos xsize ysize xrel yrel zoom flags
+    0 sprites/water_flats.png 8bpp    4    4   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp    4    4  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp    4    4  256  124 -124    0 zi4 chunked
+    1 sprites/water_flats.png 8bpp   72    4   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  136    4  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  264    4  256  124 -124    0 zi4 chunked
+    2 sprites/water_flats.png 8bpp  140    4   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  268    4  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  524    4  256  124 -124    0 zi4 chunked
+    3 sprites/water_flats.png 8bpp  208    4   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  400    4  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  784    4  256  124 -124    0 zi4 chunked
+    4 sprites/water_flats.png 8bpp  276    4   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  532    4  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1044    4  256  124 -124    0 zi4 chunked
+    5 sprites/water_flats.png 8bpp  344    4   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  664    4  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1304    4  256  124 -124    0 zi4 chunked
+    6 sprites/water_flats.png 8bpp  412    4   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  796    4  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1564    4  256  124 -124    0 zi4 chunked
+    7 sprites/water_flats.png 8bpp  480    4   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  928    4  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1824    4  256  124 -124    0 zi4 chunked
+    8 sprites/water_flats.png 8bpp    4   39   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp    4   70  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp    4  132  256  124 -124    0 zi4 chunked
+    9 sprites/water_flats.png 8bpp   72   39   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  136   70  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  264  132  256  124 -124    0 zi4 chunked
+   10 sprites/water_flats.png 8bpp  140   39   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  268   70  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  524  132  256  124 -124    0 zi4 chunked
+   11 sprites/water_flats.png 8bpp  208   39   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  400   70  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  784  132  256  124 -124    0 zi4 chunked
+   12 sprites/water_flats.png 8bpp  276   39   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  532   70  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1044  132  256  124 -124    0 zi4 chunked
+   13 sprites/water_flats.png 8bpp  344   39   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  664   70  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1304  132  256  124 -124    0 zi4 chunked
+   14 sprites/water_flats.png 8bpp  412   39   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  796   70  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1564  132  256  124 -124    0 zi4 chunked
+   15 sprites/water_flats.png 8bpp  480   39   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  928   70  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1824  132  256  124 -124    0 zi4 chunked
+   16 sprites/water_flats.png 8bpp    4   74   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp    4  136  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp    4  260  256  124 -124    0 zi4 chunked
+   17 sprites/water_flats.png 8bpp   72   74   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  136  136  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  264  260  256  124 -124    0 zi4 chunked
+   18 sprites/water_flats.png 8bpp  140   74   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  268  136  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  524  260  256  124 -124    0 zi4 chunked
+   19 sprites/water_flats.png 8bpp  208   74   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  400  136  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  784  260  256  124 -124    0 zi4 chunked
+   20 sprites/water_flats.png 8bpp  276   74   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  532  136  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1044  260  256  124 -124    0 zi4 chunked
+   21 sprites/water_flats.png 8bpp  344   74   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  664  136  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1304  260  256  124 -124    0 zi4 chunked
+   22 sprites/water_flats.png 8bpp  412   74   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  796  136  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1564  260  256  124 -124    0 zi4 chunked
+   23 sprites/water_flats.png 8bpp  480   74   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  928  136  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1824  260  256  124 -124    0 zi4 chunked
+   24 sprites/water_flats.png 8bpp    4  109   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp    4  202  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp    4  388  256  124 -124    0 zi4 chunked
+   25 sprites/water_flats.png 8bpp   72  109   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  136  202  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  264  388  256  124 -124    0 zi4 chunked
+   26 sprites/water_flats.png 8bpp  140  109   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  268  202  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  524  388  256  124 -124    0 zi4 chunked
+   27 sprites/water_flats.png 8bpp  208  109   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  400  202  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  784  388  256  124 -124    0 zi4 chunked
+   28 sprites/water_flats.png 8bpp  276  109   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  532  202  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1044  388  256  124 -124    0 zi4 chunked
+   29 sprites/water_flats.png 8bpp  344  109   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  664  202  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1304  388  256  124 -124    0 zi4 chunked
+   30 sprites/water_flats.png 8bpp  412  109   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  796  202  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1564  388  256  124 -124    0 zi4 chunked
+   31 sprites/water_flats.png 8bpp  480  109   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  928  202  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1824  388  256  124 -124    0 zi4 chunked
+   32 sprites/water_flats.png 8bpp    4  144   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp    4  268  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp    4  516  256  124 -124    0 zi4 chunked
+   33 sprites/water_flats.png 8bpp   72  144   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  136  268  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  264  516  256  124 -124    0 zi4 chunked
+   34 sprites/water_flats.png 8bpp  140  144   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  268  268  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  524  516  256  124 -124    0 zi4 chunked
+   35 sprites/water_flats.png 8bpp  208  144   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  400  268  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  784  516  256  124 -124    0 zi4 chunked
+   36 sprites/water_flats.png 8bpp  276  144   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  532  268  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1044  516  256  124 -124    0 zi4 chunked
+   37 sprites/water_flats.png 8bpp  344  144   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  664  268  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1304  516  256  124 -124    0 zi4 chunked
+   38 sprites/water_flats.png 8bpp  412  144   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  796  268  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1564  516  256  124 -124    0 zi4 chunked
+   39 sprites/water_flats.png 8bpp  480  144   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  928  268  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1824  516  256  124 -124    0 zi4 chunked
+   40 sprites/water_flats.png 8bpp    4  179   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp    4  334  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp    4  644  256  124 -124    0 zi4 chunked
+   41 sprites/water_flats.png 8bpp   72  179   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  136  334  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  264  644  256  124 -124    0 zi4 chunked
+   42 sprites/water_flats.png 8bpp  140  179   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  268  334  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  524  644  256  124 -124    0 zi4 chunked
+   43 sprites/water_flats.png 8bpp  208  179   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  400  334  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  784  644  256  124 -124    0 zi4 chunked
+   44 sprites/water_flats.png 8bpp  276  179   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  532  334  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1044  644  256  124 -124    0 zi4 chunked
+   45 sprites/water_flats.png 8bpp  344  179   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  664  334  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1304  644  256  124 -124    0 zi4 chunked
+   46 sprites/water_flats.png 8bpp  412  179   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  796  334  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1564  644  256  124 -124    0 zi4 chunked
+   47 sprites/water_flats.png 8bpp  480  179   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  928  334  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1824  644  256  124 -124    0 zi4 chunked
+   48 sprites/water_flats.png 8bpp    4  214   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp    4  400  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp    4  772  256  124 -124    0 zi4 chunked
+   49 sprites/water_flats.png 8bpp   72  214   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  136  400  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  264  772  256  124 -124    0 zi4 chunked
+   50 sprites/water_flats.png 8bpp  140  214   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  268  400  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  524  772  256  124 -124    0 zi4 chunked
+   51 sprites/water_flats.png 8bpp  208  214   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  400  400  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  784  772  256  124 -124    0 zi4 chunked
+   52 sprites/water_flats.png 8bpp  276  214   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  532  400  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1044  772  256  124 -124    0 zi4 chunked
+   53 sprites/water_flats.png 8bpp  344  214   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  664  400  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1304  772  256  124 -124    0 zi4 chunked
+   54 sprites/water_flats.png 8bpp  412  214   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  796  400  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1564  772  256  124 -124    0 zi4 chunked
+   55 sprites/water_flats.png 8bpp  480  214   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  928  400  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1824  772  256  124 -124    0 zi4 chunked
+   56 sprites/water_flats.png 8bpp    4  249   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp    4  466  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp    4  900  256  124 -124    0 zi4 chunked
+   57 sprites/water_flats.png 8bpp   72  249   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  136  466  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  264  900  256  124 -124    0 zi4 chunked
+   58 sprites/water_flats.png 8bpp  140  249   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  268  466  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  524  900  256  124 -124    0 zi4 chunked
+   59 sprites/water_flats.png 8bpp  208  249   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  400  466  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  784  900  256  124 -124    0 zi4 chunked
+   60 sprites/water_flats.png 8bpp  276  249   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  532  466  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1044  900  256  124 -124    0 zi4 chunked
+   61 sprites/water_flats.png 8bpp  344  249   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  664  466  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1304  900  256  124 -124    0 zi4 chunked
+   62 sprites/water_flats.png 8bpp  412  249   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  796  466  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1564  900  256  124 -124    0 zi4 chunked
+   63 sprites/water_flats.png 8bpp  480  249   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  928  466  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1824  900  256  124 -124    0 zi4 chunked
+   64 sprites/water_flats.png 8bpp    4  284   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp    4  532  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp    4 1028  256  124 -124    0 zi4 chunked
+   65 sprites/water_flats.png 8bpp   72  284   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  136  532  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  264 1028  256  124 -124    0 zi4 chunked
+   66 sprites/water_flats.png 8bpp  140  284   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  268  532  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  524 1028  256  124 -124    0 zi4 chunked
+   67 sprites/water_flats.png 8bpp  208  284   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  400  532  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  784 1028  256  124 -124    0 zi4 chunked
+   68 sprites/water_flats.png 8bpp  276  284   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  532  532  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1044 1028  256  124 -124    0 zi4 chunked
+   69 sprites/water_flats.png 8bpp  344  284   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  664  532  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1304 1028  256  124 -124    0 zi4 chunked
+   70 sprites/water_flats.png 8bpp  412  284   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  796  532  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1564 1028  256  124 -124    0 zi4 chunked
+   71 sprites/water_flats.png 8bpp  480  284   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  928  532  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1824 1028  256  124 -124    0 zi4 chunked
+   72 sprites/water_flats.png 8bpp    4  319   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp    4  598  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp    4 1156  256  124 -124    0 zi4 chunked
+   73 sprites/water_flats.png 8bpp   72  319   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  136  598  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  264 1156  256  124 -124    0 zi4 chunked
+   74 sprites/water_flats.png 8bpp  140  319   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  268  598  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  524 1156  256  124 -124    0 zi4 chunked
+   75 sprites/water_flats.png 8bpp  208  319   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  400  598  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  784 1156  256  124 -124    0 zi4 chunked
+   76 sprites/water_flats.png 8bpp  276  319   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  532  598  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1044 1156  256  124 -124    0 zi4 chunked
+   77 sprites/water_flats.png 8bpp  344  319   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  664  598  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1304 1156  256  124 -124    0 zi4 chunked
+   78 sprites/water_flats.png 8bpp  412  319   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  796  598  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1564 1156  256  124 -124    0 zi4 chunked
+   79 sprites/water_flats.png 8bpp  480  319   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  928  598  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1824 1156  256  124 -124    0 zi4 chunked
+   80 sprites/water_flats.png 8bpp    4  354   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp    4  664  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp    4 1284  256  124 -124    0 zi4 chunked
+   81 sprites/water_flats.png 8bpp   72  354   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  136  664  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  264 1284  256  124 -124    0 zi4 chunked
+   82 sprites/water_flats.png 8bpp  140  354   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  268  664  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  524 1284  256  124 -124    0 zi4 chunked
+   83 sprites/water_flats.png 8bpp  208  354   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  400  664  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  784 1284  256  124 -124    0 zi4 chunked
+   84 sprites/water_flats.png 8bpp  276  354   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  532  664  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1044 1284  256  124 -124    0 zi4 chunked
+   85 sprites/water_flats.png 8bpp  344  354   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  664  664  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1304 1284  256  124 -124    0 zi4 chunked
+   86 sprites/water_flats.png 8bpp  412  354   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  796  664  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1564 1284  256  124 -124    0 zi4 chunked
+   87 sprites/water_flats.png 8bpp  480  354   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  928  664  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1824 1284  256  124 -124    0 zi4 chunked
+   88 sprites/water_flats.png 8bpp    4  389   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp    4  730  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp    4 1412  256  124 -124    0 zi4 chunked
+   89 sprites/water_flats.png 8bpp   72  389   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  136  730  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  264 1412  256  124 -124    0 zi4 chunked
+   90 sprites/water_flats.png 8bpp  140  389   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  268  730  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  524 1412  256  124 -124    0 zi4 chunked
+   91 sprites/water_flats.png 8bpp  208  389   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  400  730  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  784 1412  256  124 -124    0 zi4 chunked
+   92 sprites/water_flats.png 8bpp  276  389   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  532  730  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1044 1412  256  124 -124    0 zi4 chunked
+   93 sprites/water_flats.png 8bpp  344  389   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  664  730  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1304 1412  256  124 -124    0 zi4 chunked
+   94 sprites/water_flats.png 8bpp  412  389   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  796  730  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1564 1412  256  124 -124    0 zi4 chunked
+   95 sprites/water_flats.png 8bpp  480  389   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  928  730  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1824 1412  256  124 -124    0 zi4 chunked
+   96 sprites/water_flats.png 8bpp    4  424   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp    4  796  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp    4 1540  256  124 -124    0 zi4 chunked
+   97 sprites/water_flats.png 8bpp   72  424   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  136  796  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  264 1540  256  124 -124    0 zi4 chunked
+   98 sprites/water_flats.png 8bpp  140  424   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  268  796  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  524 1540  256  124 -124    0 zi4 chunked
+   99 sprites/water_flats.png 8bpp  208  424   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  400  796  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  784 1540  256  124 -124    0 zi4 chunked
+  100 sprites/water_flats.png 8bpp  276  424   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  532  796  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1044 1540  256  124 -124    0 zi4 chunked
+  101 sprites/water_flats.png 8bpp  344  424   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  664  796  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1304 1540  256  124 -124    0 zi4 chunked
+  102 sprites/water_flats.png 8bpp  412  424   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  796  796  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1564 1540  256  124 -124    0 zi4 chunked
+  103 sprites/water_flats.png 8bpp  480  424   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  928  796  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1824 1540  256  124 -124    0 zi4 chunked
+  104 sprites/water_flats.png 8bpp    4  459   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp    4  862  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp    4 1668  256  124 -124    0 zi4 chunked
+  105 sprites/water_flats.png 8bpp   72  459   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  136  862  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  264 1668  256  124 -124    0 zi4 chunked
+  106 sprites/water_flats.png 8bpp  140  459   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  268  862  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  524 1668  256  124 -124    0 zi4 chunked
+  107 sprites/water_flats.png 8bpp  208  459   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  400  862  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  784 1668  256  124 -124    0 zi4 chunked
+  108 sprites/water_flats.png 8bpp  276  459   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  532  862  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1044 1668  256  124 -124    0 zi4 chunked
+  109 sprites/water_flats.png 8bpp  344  459   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  664  862  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1304 1668  256  124 -124    0 zi4 chunked
+  110 sprites/water_flats.png 8bpp  412  459   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  796  862  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1564 1668  256  124 -124    0 zi4 chunked
+  111 sprites/water_flats.png 8bpp  480  459   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  928  862  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1824 1668  256  124 -124    0 zi4 chunked
+  112 sprites/water_flats.png 8bpp    4  494   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp    4  928  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp    4 1796  256  124 -124    0 zi4 chunked
+  113 sprites/water_flats.png 8bpp   72  494   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  136  928  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  264 1796  256  124 -124    0 zi4 chunked
+  114 sprites/water_flats.png 8bpp  140  494   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  268  928  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  524 1796  256  124 -124    0 zi4 chunked
+  115 sprites/water_flats.png 8bpp  208  494   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  400  928  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp  784 1796  256  124 -124    0 zi4 chunked
+  116 sprites/water_flats.png 8bpp  276  494   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  532  928  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1044 1796  256  124 -124    0 zi4 chunked
+  117 sprites/water_flats.png 8bpp  344  494   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  664  928  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1304 1796  256  124 -124    0 zi4 chunked
+  118 sprites/water_flats.png 8bpp  412  494   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  796  928  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1564 1796  256  124 -124    0 zi4 chunked
+  119 sprites/water_flats.png 8bpp  480  494   64   31  -31    0 normal
+    | sprites/water_flats_2x.png 8bpp  928  928  128   62  -62    0 zi2 chunked
+    | sprites/water_flats_4x.png 8bpp 1824 1796  256  124 -124    0 zi4 chunked

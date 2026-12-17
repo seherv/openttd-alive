@@ -1,0 +1,93 @@
+##grflangid 0x01
+STR_GRF_NAME                :openttd-alive stores
+STR_GRF_DESC                :Stores for the openttd-alive people mod, as industries, and the houses of its town quarters, temperate only, loaded beside a town house set and the openttd-alive industries. Towns found the stores they are due, players found more in towns, and the map never places one at random.{}Art drawn for this set. GPL v2.
+STR_ERR_TEMPERATE_ONLY      :works in temperate only
+
+STR_BADGE_ROLE              :Role
+STR_BADGE_HOME              :Home
+STR_BADGE_WORKPLACE         :Workplace
+STR_BADGE_HOME_ABOVE_SHOP   :Home above a shop
+STR_BADGE_HOTEL             :Hotel
+STR_BADGE_SIGHT             :Sight
+STR_BADGE_GROCERY           :Grocery
+STR_BADGE_RESTAURANT        :Restaurant
+STR_BADGE_GAS_STATION       :Petrol station
+STR_BADGE_GENERAL_STORE     :General store
+STR_BADGE_SCHOOL            :School
+STR_BADGE_HOSPITAL          :Hospital
+STR_BADGE_BUILDERS_YARD     :Builders' yard
+STR_BADGE_UNIVERSITY        :University
+STR_BADGE_CHURCH            :Church
+STR_BADGE_TOWN_HALL         :Town hall
+STR_BADGE_POST_OFFICE       :Post office
+STR_BADGE_LIBRARY           :Library
+STR_BADGE_POLICE            :Police
+STR_BADGE_FIRE_STATION      :Fire station
+STR_BADGE_OFFICES           :Offices
+STR_BADGE_CONTAINER_HOME    :Container home
+STR_BADGE_LOOK              :Look
+STR_BADGE_LOOK_VILLAGE      :Village
+STR_BADGE_LOOK_TOWN         :Town
+STR_BADGE_LOOK_CITY         :City
+STR_BADGE_QUARTER           :Quarter
+STR_BADGE_QUARTER_WAREHOUSE :Warehouse
+STR_BADGE_QUARTER_WORKS     :Old works
+STR_BADGE_QUARTER_ROW       :Row houses
+STR_BADGE_QUARTER_BACKYARD  :Backyard
+STR_BADGE_QUARTER_ALLOTMENT :Allotments
+STR_BADGE_QUARTER_PITCH     :Sports field
+STR_BADGE_FRONT             :Front faces
+STR_BADGE_FRONT_NE          :North-east
+STR_BADGE_FRONT_SE          :South-east
+STR_BADGE_FRONT_SW          :South-west
+STR_BADGE_FRONT_NW          :North-west
+STR_BADGE_PEOPLE            :People
+STR_BADGE_PEOPLE_375        :375
+
+STR_STORE_village_shop      :Village Shop
+STR_STORE_grocery           :Grocery
+STR_STORE_cafe              :Café
+STR_STORE_petrol_station    :Petrol Station
+STR_STORE_general_store     :General Store
+STR_STORE_school            :School
+STR_STORE_service_station   :Service Station
+STR_STORE_restaurant        :Restaurant
+STR_STORE_supermarket       :Supermarket
+STR_STORE_department_store  :Department Store
+STR_STORE_secondary_school  :Secondary School
+STR_STORE_clinic            :Clinic
+STR_STORE_hospital          :Hospital
+STR_STORE_builders_yard     :Builders' Yard
+STR_STORE_builders_merchant :Builders' Merchant
+STR_STORE_university        :University
+STR_STORE_church            :Church
+STR_STORE_village_hall      :Village Hall
+STR_STORE_village_post_office :Village Post Office
+STR_STORE_village_library   :Library and Social Centre
+STR_STORE_town_hall         :Town Hall
+STR_STORE_post_office       :Post Office
+STR_STORE_library           :Library
+STR_STORE_police_station    :Police Station
+STR_STORE_fire_station      :Fire Station
+STR_STORE_offices           :Offices
+STR_STORE_city_hall         :City Hall
+STR_STORE_main_post_office  :Main Post Office
+STR_STORE_central_library   :Central Library
+STR_STORE_police_headquarters :Police Headquarters
+STR_STORE_office_block      :Office Block
+STR_STORE_office_tower      :Office Tower
+STR_STORE_office_complex    :Office Complex
+STR_STORE_office_building   :Office Building
+STR_STORE_business_centre   :Business Centre
+
+STR_QUARTER_ROW             :Row Houses
+STR_QUARTER_BACKYARD        :Backyard
+STR_QUARTER_ALLOTMENT       :Allotments
+STR_QUARTER_WAREHOUSE       :Warehouse
+STR_QUARTER_WORKS           :Old Works
+STR_QUARTER_PITCH           :Sports Field
+STR_QUARTER_CONTAINER       :Container Homes
+
+STR_HOTEL_GUESTHOUSE        :Guesthouse
+STR_HOTEL_TOWN              :Hotel
+STR_HOTEL_RESORT            :Resort Hotel

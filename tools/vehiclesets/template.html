@@ -1,0 +1,300 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vehicle Set Scouting</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap">
+<style>
+/* A depot ledger: filter bar, money table check and job counts per mode, then rows on the depot grey. */
+:root {
+	--bg: #e6e8e4;
+	--surface: #f1f2ef;
+	--ink: #23272a;
+	--muted: #5b6268;
+	--rule: #c8ccc8;
+	--well: #838583;
+	--accent: #2b5d86;
+	--ok: #2f6b34;
+	--ok-bg: #d6e6d2;
+	--warn: #84560a;
+	--warn-bg: #efe0c2;
+	--no: #8d3f35;
+	--no-bg: #eedfdb;
+	--chip: #dde1e3;
+	--body: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+	--mono: "IBM Plex Mono", ui-monospace, "DejaVu Sans Mono", monospace;
+	--z: 2;
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--bg: #1d2124; --surface: #252a2e; --ink: #d6dad6; --muted: #949c9f; --rule: #3a4146; --well: #838583;
+		--accent: #86b4d8; --ok: #8cc583; --ok-bg: #22331f; --warn: #e0b45e; --warn-bg: #3a2f18; --no: #e3907f;
+		--no-bg: #3c2420; --chip: #30363b; color-scheme: dark;
+	}
+}
+:root[data-theme="dark"] {
+	--bg: #1d2124; --surface: #252a2e; --ink: #d6dad6; --muted: #949c9f; --rule: #3a4146; --well: #838583;
+	--accent: #86b4d8; --ok: #8cc583; --ok-bg: #22331f; --warn: #e0b45e; --warn-bg: #3a2f18; --no: #e3907f;
+	--no-bg: #3c2420; --chip: #30363b; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+	background: var(--bg);
+	color: var(--ink);
+	font: 14px/1.4 var(--body);
+	padding-left: max(16px, env(safe-area-inset-left, 0px));
+	padding-right: max(16px, env(safe-area-inset-right, 0px));
+	padding-block: 0 48px;
+	font-variant-numeric: tabular-nums;
+}
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, label:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+header.intro { max-width: 78ch; padding-block: 20px 8px; display: grid; gap: 6px; }
+h1 { font-size: 20px; font-weight: 600; margin: 0; text-wrap: balance; }
+h2 { font-size: 17px; font-weight: 600; margin: 0; }
+h3 { font-size: 14px; font-weight: 600; margin: 0; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.count { color: var(--muted); font-weight: 400; }
+.none-shown { color: var(--muted); margin: 0; }
+/* Author display rules beat the browser's own [hidden], so filtered groups need this. */
+[hidden] { display: none !important; }
+.bar {
+	position: sticky;
+	top: env(safe-area-inset-top, 0px);
+	z-index: 5;
+	background: var(--bg);
+	border-bottom: 1px solid var(--rule);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 14px;
+	padding-block: 8px;
+}
+.bar nav { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.bar nav a { text-decoration: none; font-weight: 500; }
+.controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip {
+	display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px;
+	background: var(--chip); border: 1px solid var(--rule); border-radius: 3px; font-size: 13px; cursor: pointer; user-select: none;
+}
+.chip input { margin: 0; accent-color: var(--accent); }
+.chip:has(input:not(:checked)) { color: var(--muted); background: transparent; }
+input[type="search"], select {
+	height: 24px; border: 1px solid var(--rule); border-radius: 3px; background: var(--surface); color: var(--ink);
+	font: 13px var(--body); padding: 0 6px;
+}
+input[type="search"] { width: 15em; max-width: 100%; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; margin-block: 10px 0; max-width: 100%; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; min-width: 0; }
+.scroll { overflow-x: auto; max-width: 100%; }
+/* A table that fits scrolls with the page, so its sticky header can follow. The script marks it. */
+.scroll.fits { overflow-x: visible; }
+table { border-collapse: collapse; }
+th, td { text-align: left; padding: 2px 8px; vertical-align: middle; border-bottom: 1px solid var(--rule); }
+th { font-weight: 500; color: var(--muted); white-space: nowrap; }
+.num { text-align: right; white-space: nowrap; }
+.sets td { font-size: 13px; }
+.modecount + .modecount { margin-left: 10px; }
+section.mode { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding-top: 24px; scroll-margin-top: calc(var(--bar-h, 0px) + 8px); }
+section.group { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; scroll-margin-top: calc(var(--bar-h, 0px) + 8px); }
+.summary { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: flex-start; }
+.summary > .scroll { min-width: 0; }
+.matrix { font-size: 13px; }
+.matrix th a { color: var(--ink); text-decoration: none; }
+.matrix th a:hover { text-decoration: underline; }
+.matrix td.gap { color: var(--no); background: var(--no-bg); }
+.targets td { max-width: 28ch; }
+.fitcount { color: var(--ok); }
+.list { font-size: 13px; table-layout: fixed; width: calc(var(--z) * var(--pic) * 1px + var(--cols) * 1em); }
+.list th.pic { width: calc(var(--z) * var(--pic) * 1px + 16px); }
+.list td { overflow-wrap: anywhere; }
+.list td.load { white-space: normal; }
+.list thead th { position: sticky; top: var(--bar-h, 0px); z-index: 1; background: var(--bg); }
+.list td.pic { padding: 1px 8px 1px 0; }
+.well {
+	background: var(--well);
+	min-width: calc(var(--z) * var(--pic) * 1px + 8px);
+	padding: 3px 4px;
+	display: flex;
+	align-items: flex-end;
+	min-height: calc(var(--z) * 12px + 6px);
+}
+.well img { image-rendering: pixelated; width: calc(var(--z) * var(--w) * 1px); height: calc(var(--z) * var(--h) * 1px); max-width: none; display: block; }
+.name span { font-weight: 500; }
+.name small, .load small { color: var(--muted); margin-left: 6px; font-size: 12px; }
+.tenth { color: var(--warn); margin-left: 6px; font-size: 12px; white-space: nowrap; }
+.parts { color: var(--muted); font-size: 12px; margin-left: 6px; }
+.parts::before { content: "x"; }
+.set { color: var(--muted); }
+.kinds { white-space: nowrap; }
+.kind, .slot { display: inline-block; width: 16px; margin-right: 2px; font: 500 11px/16px var(--mono); text-align: center; border-radius: 2px; vertical-align: middle; }
+.kind { background: var(--chip); }
+.fit { display: inline-block; font-size: 12px; line-height: 18px; padding: 0 6px; border-radius: 2px; white-space: nowrap; }
+.fit.fits { color: var(--ok); background: var(--ok-bg); }
+.fit.near { color: var(--warn); background: var(--warn-bg); }
+section.shortlist, .job { display: grid; grid-template-columns: minmax(0, 1fr); scroll-margin-top: calc(var(--bar-h, 0px) + 8px); }
+section.shortlist { gap: 12px; }
+.job { gap: 4px; padding-top: 10px; border-top: 1px solid var(--rule); }
+h4 { font-size: 13px; font-weight: 600; margin: 0; }
+.lede, .job > p { max-width: 78ch; }
+.picks { font-size: 13px; }
+.picks td.pic { padding: 1px 8px 1px 0; }
+.picks td.name { min-width: 15ch; }
+.picks td.why { min-width: 26ch; max-width: 56ch; }
+.load small.both { display: block; margin-left: 0; }
+/* The well stays the depot grey in both themes, so its note keeps one dark ink. */
+.well.undrawn { align-items: center; justify-content: center; color: #23272a; font-size: 12px; }
+.roster { font-size: 13px; }
+.mode > .facts { max-width: 90ch; margin-block: 0; }
+.figures { font-size: 13px; }
+.figures td { vertical-align: top; padding-block: 3px; }
+.figures td.name { min-width: 14ch; }
+.figures td.fitlines { min-width: 30ch; max-width: 52ch; }
+.fitlines span { display: block; }
+.load small.alt { display: block; margin-left: 0; }
+.questions, .options, .defaults { margin: 0; padding-left: 22px; }
+.questions { display: grid; gap: 12px; max-width: 78ch; }
+.questions > li > * + * { margin-top: 4px; }
+.questions > li::marker { font-weight: 600; }
+.options { display: grid; gap: 2px; }
+.defaults { max-width: 78ch; }
+@media (max-width: 640px) {
+	.facts { grid-template-columns: 1fr; }
+	input[type="search"] { width: 100%; }
+	/* Wrapped to several lines, a sticky bar would cover most of a phone screen. */
+	.bar { position: static; }
+}
+</style>
+
+<header class="intro">
+	<h1>Vehicle Set Scouting</h1>
+	<p>Every vehicle of each candidate set, bought one of each in our build with our industry set's cargos, cut from the depot windows and the road vehicle list at 1x. {{COUNT}} vehicles. Hover a load for what the vehicle takes of each cargo in our build, and a column header for what the column means.</p>
+	<dl class="facts">
+		<dt>Money table</dt><dd>5 t van and 30 seat bus £20,000, running £7,000 a year. 25 t wagon £30,000. Locomotive £150,000, a train of four running £100,000 a year. Smallest food vehicles 2 to 5 t or 2,000 to 5,000 L.</dd>
+		<dt>Marks</dt><dd><span class="fit fits">fits</span> a bus of 25 to 35 seats, a road vehicle that takes 2 to 5 t or 2,000 to 5,000 L of a food, or a wagon of 20 to 30 t. <span class="fit near">nearest</span> the set's closest where none fits.</dd>
+		<dt>Loads</dt><dd>A set's own number for its vehicle's default cargo, in the base game's tonnes, litres, crates, head, seats and bags. Hover a load for what the vehicle takes of each cargo in our build. Our industry set counts food, farm produce, milk, fuel, goods and medicine in 100 kg or 100 L units, so another set's vehicle whose default cargo is one of those holds a tenth of its load (<small class="tenth">tenth here</small>). Our build scales the base game's own vehicles, which hold their full mass. The marks test a set's own number, a crate or a head of livestock counting as a tonne.</dd>
+		<dt>Refits to</dt><dd>One slot a kind: <span class="kind">B</span> box, <span class="kind">R</span> fridge box, <span class="kind">T</span> tanker, <span class="kind">M</span> fridge tanker, <span class="kind">H</span> hopper, <span class="kind">F</span> flatbed, <span class="kind">L</span> livestock, from the cargos it takes in our build.</dd>
+		<dt>Prices</dt><dd>What our price table makes of each set's cost factor. Our own set prices by the table, so these show only how far a set is from it.</dd>
+		<dt>Figures</dt><dd>A draft of each pick's load, speed, price and running cost by the money table's rule, with what one load feeds and the points still open. Nothing built yet.</dd>
+		<dt>Shortlist</dt><dd>At the top of each mode: two or three candidates for each job, my pick first. Trains show 2cc's engines pulling its own wagons or coaches, then the fridge and livestock wagons on offer. Road vehicles weigh Road Hog against pictures Gemini would draw, trams a Road Hog tram against its front car alone. Each mode but trains ends with its picks in one table.</dd>
+		<dt>Years</dt><dd>The first and last year it could be bought in a game with models expiring, played to {{YEAR}}. "On" means still sold then, "never sold" that it never was, beside its design year.</dd>
+	</dl>
+</header>
+
+<div class="bar" role="toolbar" aria-label="Filters">
+	<nav aria-label="Modes">{{NAV}}</nav>
+	<div class="controls">
+		<input type="search" id="search" placeholder="Search names, cargos, kinds" title="Search names, cargos and kinds (/)" aria-label="Search">
+		<label class="chip" title="Only vehicles that fit the money table or are a set's nearest (f)"><input type="checkbox" id="fits-only"> Table marks only</label>
+		<select id="zoom" title="Picture size (z)" aria-label="Picture size"><option value="2">2x</option><option value="3">3x</option></select>
+	</div>
+	<div class="chips" id="set-chips" aria-label="Sets"></div>
+</div>
+
+<section class="mode" id="sets">
+	<h2>Sets</h2>
+	<div class="scroll"><table class="sets"><tr><th>Show</th><th>Set</th><th>Licence</th><th>Vehicles</th></tr>{{SETS}}</table></div>
+</section>
+
+{{SECTIONS}}
+
+<script>
+(() => {
+	const store = {
+		get(key) { try { return JSON.parse(localStorage.getItem("vehscout:" + key)); } catch { return null; } },
+		set(key, value) { try { localStorage.setItem("vehscout:" + key, JSON.stringify(value)); } catch {} },
+	};
+	const boxes = [...document.querySelectorAll('.sets input[data-set]')];
+	const chipRow = document.getElementById("set-chips");
+	const mirrors = boxes.map((box) => {
+		const label = document.createElement("label");
+		label.className = "chip";
+		label.title = "Show " + box.closest("tr").children[1].textContent;
+		const mirror = document.createElement("input");
+		mirror.type = "checkbox";
+		mirror.checked = true;
+		mirror.dataset.set = box.dataset.set;
+		mirror.id = "chip-" + box.dataset.set;
+		label.append(mirror, " " + box.dataset.set);
+		chipRow.append(label);
+		return mirror;
+	});
+	const search = document.getElementById("search");
+	const fitsOnly = document.getElementById("fits-only");
+	const zoom = document.getElementById("zoom");
+	const rows = [...document.querySelectorAll(".list tbody tr")];
+	const bar = document.querySelector(".bar");
+	const scrollers = [...document.querySelectorAll(".scroll")];
+	const modes = [...document.querySelectorAll("section.mode")].filter((mode) => mode.querySelector(".list"));
+	for (const mode of modes) {
+		const note = document.createElement("p");
+		note.className = "none-shown";
+		note.textContent = "No vehicle here matches the sets, search and table marks chosen.";
+		mode.querySelector("h2").after(note);
+	}
+
+	function layout() {
+		const sticky = getComputedStyle(bar).position === "sticky";
+		document.documentElement.style.setProperty("--bar-h", sticky ? bar.offsetHeight + "px" : "0px");
+		for (const box of scrollers) box.classList.remove("fits");
+		const fitting = scrollers.filter((box) => box.scrollWidth <= box.clientWidth);
+		for (const box of fitting) box.classList.add("fits");
+	}
+	const hidden = new Set(store.get("hidden") || []);
+	fitsOnly.checked = !!store.get("fits");
+	zoom.value = String(store.get("zoom") || 2);
+
+	function apply() {
+		for (const box of [...boxes, ...mirrors]) box.checked = !hidden.has(box.dataset.set);
+		document.documentElement.style.setProperty("--z", zoom.value);
+		const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+		for (const row of rows) {
+			const show = !hidden.has(row.dataset.set)
+				&& (!fitsOnly.checked || row.dataset.fit)
+				&& words.every((word) => row.dataset.search.includes(word));
+			row.hidden = !show;
+		}
+		for (const group of document.querySelectorAll("section.group")) {
+			const visible = group.querySelectorAll("tbody tr:not([hidden])").length;
+			group.hidden = visible === 0;
+			group.querySelector("h3 .count").textContent = visible;
+		}
+		for (const mode of modes) {
+			const visible = mode.querySelectorAll(".list tbody tr:not([hidden])").length;
+			mode.querySelector("h2 .count").textContent = visible;
+			document.querySelector(`nav a[href="#${mode.id}"] .count`).textContent = visible;
+			mode.querySelector(".none-shown").hidden = visible > 0;
+		}
+		store.set("hidden", [...hidden]);
+		store.set("fits", fitsOnly.checked);
+		store.set("zoom", Number(zoom.value));
+		layout();
+	}
+	for (const box of [...boxes, ...mirrors]) {
+		box.addEventListener("change", () => {
+			if (box.checked) hidden.delete(box.dataset.set); else hidden.add(box.dataset.set);
+			apply();
+		});
+	}
+	let timer = 0;
+	search.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(apply, 120); });
+	fitsOnly.addEventListener("change", apply);
+	zoom.addEventListener("change", apply);
+	document.addEventListener("keydown", (event) => {
+		const typing = event.target instanceof HTMLInputElement && event.target.type === "search";
+		if (event.key === "Escape" && typing) { search.value = ""; apply(); search.blur(); return; }
+		if (typing || event.ctrlKey || event.metaKey || event.altKey) return;
+		if (event.key === "/") { event.preventDefault(); search.focus(); }
+		if (event.key === "f") { fitsOnly.checked = !fitsOnly.checked; apply(); }
+		if (event.key === "z") { zoom.value = zoom.value === "2" ? "3" : "2"; apply(); }
+	});
+	let resizing = 0;
+	addEventListener("resize", () => { cancelAnimationFrame(resizing); resizing = requestAnimationFrame(layout); });
+	apply();
+})();
+</script>

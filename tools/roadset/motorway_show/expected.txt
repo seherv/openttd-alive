@@ -1,0 +1,252 @@
+motorway,tunnel,51,136,ok
+motorway,tunnel,53,137,ok
+motorway,build,48,136,73,136,2,ok
+motorway,build,73,136,73,140,4,ok
+motorway,bridge,73,141,73,143,ok
+motorway,build,73,144,73,148,4,ok
+motorway,build,72,148,72,144,1,ok
+motorway,bridge,72,143,72,141,ok
+motorway,build,72,140,72,137,1,ok
+motorway,build,72,137,69,137,8,ok
+motorway,build,69,137,69,140,4,ok
+motorway,build,69,140,63,140,8,ok
+motorway,build,63,140,63,137,1,ok
+motorway,build,63,137,48,137,8,ok
+motorway,build,66,140,66,143,4,ok
+motorway,build,66,143,60,143,8,ok
+motorway,build,60,143,60,137,1,ok
+motorway,try,waypoint,66,136,66,136,ok
+motorway,try,waypoint,72,139,72,139,ok
+motorway,build,48,182,78,182,2,ok
+motorway,build,78,182,78,184,4,ok
+motorway,build,78,184,48,184,8,ok
+motorway,build,48,184,48,182,1,ok
+motorway,build,68,182,68,184,4,ok
+motorway,build,78,189,48,189,8,ok
+motorway,build,48,189,48,191,4,ok
+motorway,build,48,191,78,191,2,ok
+motorway,build,78,191,78,189,1,ok
+motorway,try,waypoint,72,191,72,191,ok
+motorway,build,48,154,58,154,2,ok
+motorway,build,58,154,58,158,4,ok
+motorway,build,57,155,48,155,8,ok
+motorway,build,51,155,53,155,2,refused,... this side's traffic runs the other way. Drag the way it runs
+motorway,build,57,155,57,152,1,refused,... this side's traffic runs the other way. Drag the way it runs
+motorway,try,road,50,153,50,154,ok
+motorway,info,50,154,type,MWAY,bits,11,drd,0,rcows,4,kind,ramp,flow,2,median,2,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,try,waypoint,50,154,50,154,refused,... a motorway waypoint needs a straight, flat motorway tile
+motorway,try,road,51,153,51,154,refused,... a ramp needs straight motorway either side
+motorway,try,road,52,153,52,154,refused,... too close to another ramp or a bend
+motorway,try,road,53,153,53,154,refused,... too close to another ramp or a bend
+motorway,try,road,54,153,54,154,ok
+motorway,try,road,57,153,57,154,refused,... a ramp needs straight motorway either side
+motorway,try,road,52,156,52,155,ok
+motorway,try,road,59,156,58,156,refused,... too close to another ramp or a bend
+motorway,try,road,55,154,55,155,refused,... join two motorway sides with the motorway tool
+motorway,try,scriptroad,51,152,51,157,refused,... motorways cross roads only by bridge or tunnel
+motorway,try,mwayroad,48,151,52,151,refused,... motorways are laid with the motorway tool
+motorway,try,oneway,49,154,50,154,refused,... motorway tiles and their ramps keep their own one-way
+motorway,try,tram,49,154,50,154,refused,... motorways carry no tram tracks
+motorway,try,stop,49,154,49,154,refused,... motorways have no stops. Build one on a road off a ramp
+motorway,try,depot,49,151,49,151,refused,... motorways have no depots. Build one on a road off a ramp
+motorway,try,waypoint,58,154,58,154,refused,... a motorway waypoint needs a straight, flat motorway tile
+motorway,try,lights,49,154,49,154,refused,... motorways have no traffic lights or crossings
+motorway,try,rail,49,154,49,154,refused,... motorways cross railways only by bridge or tunnel
+motorway,try,convert,48,154,52,154,refused,... motorways don't convert to or from other road types
+motorway,try,road,48,151,52,151,ok
+motorway,try,convertto,48,151,52,151,refused,... motorways don't convert to or from other road types
+motorway,try,roadremove,49,154,50,154,refused,... take motorways up with the motorway tool's remove button
+motorway,try,roadremove,50,153,50,154,ok
+motorway,info,50,154,type,MWAY,bits,10,drd,1,rcows,1,kind,straight,flow,2,median,2,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,build,48,162,58,162,2,ok
+motorway,build,53,162,53,159,1,ok
+motorway,info,53,162,type,MWAY,bits,11,drd,0,rcows,4,kind,split,flow,2,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,build,49,159,49,162,4,ok
+motorway,info,49,162,type,MWAY,bits,11,drd,0,rcows,5,kind,merge,flow,2,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,build,57,159,57,162,4,ok
+motorway,info,57,162,type,MWAY,bits,11,drd,0,rcows,5,kind,merge,flow,2,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,build,55,165,55,162,1,refused,... too close to another ramp or a bend
+motorway,build,55,159,55,162,4,refused,... too close to another ramp or a bend
+motorway,build,58,156,58,156,2,refused,... drag on at least one tile off the motorway side
+motorway,remove,53,159,53,161,4,ok
+motorway,info,53,162,type,MWAY,bits,10,drd,1,rcows,1,kind,straight,flow,2,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,build,60,158,62,158,2,ok
+motorway,bridge,63,158,66,158,ok
+motorway,info,63,158,type,MWAY,bits,8,drd,1,rcows,1,kind,bridge,flow,2,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,try,waypoint,63,158,63,158,refused,... a motorway waypoint needs a straight, flat motorway tile
+motorway,build,67,158,71,158,2,ok
+motorway,build,68,155,68,158,4,refused,... too close to a motorway bridge head or tunnel mouth. Keep ramps, merges, splits, ends and bends 3 tiles away
+motorway,try,road,68,157,68,158,refused,... too close to a motorway bridge head or tunnel mouth. Keep ramps, merges, splits, ends and bends 3 tiles away
+motorway,try,road,69,157,69,158,ok
+motorway,build,71,159,67,159,8,ok
+motorway,bridge,66,159,63,159,ok
+motorway,info,66,159,type,MWAY,bits,2,drd,2,rcows,2,kind,bridge,flow,0,median,8,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,build,62,159,61,159,8,ok
+motorway,build,61,159,61,162,4,refused,... too close to a motorway bridge head or tunnel mouth. Keep ramps, merges, splits, ends and bends 3 tiles away
+motorway,build,60,159,60,159,2,refused,... this side's traffic runs the other way. Drag the way it runs
+motorway,try,road,59,159,60,159,refused,... too close to a motorway bridge head or tunnel mouth. Keep ramps, merges, splits, ends and bends 3 tiles away
+motorway,build,64,163,65,163,2,ok
+motorway,try,road,66,163,67,163,ok
+motorway,bridge,63,163,60,163,refused,... too close to a motorway bridge head or tunnel mouth. Keep ramps, merges, splits, ends and bends 3 tiles away
+motorway,bridge,63,164,60,164,ok
+motorway,try,road,64,164,65,164,refused,... too close to a motorway bridge head or tunnel mouth. Keep ramps, merges, splits, ends and bends 3 tiles away
+motorway,try,stub,66,164,67,164,ok
+motorway,build,65,164,64,164,8,refused,... too close to a motorway bridge head or tunnel mouth. Keep ramps, merges, splits, ends and bends 3 tiles away
+motorway,remove,60,158,71,158,2,ok
+motorway,info,64,158,type,none,bits,0,drd,0,rcows,0,kind,none,flow,255,median,0,peel,none,crosswalks,0,drawn,0,walk,walk arms 0 edges 0
+motorway,info,64,159,type,none,bits,0,drd,0,rcows,0,kind,none,flow,255,median,0,peel,none,crosswalks,0,drawn,0,walk,walk arms 0 edges 0
+motorway,build,58,166,70,166,2,ok
+motorway,try,road,61,165,61,166,refused,... ramps, merges and splits need flat land
+motorway,build,64,167,62,167,8,refused,... a motorway needs flat land where its sides part
+motorway,build,64,167,60,167,8,ok
+motorway,build,61,168,65,168,2,ok
+motorway,try,road,59,168,60,168,refused,... a motorway needs flat land where it ends at a road
+motorway,try,stub,69,168,70,168,ok
+motorway,build,66,168,68,168,2,refused,... a motorway needs flat land where it ends at a road
+motorway,build,48,171,52,171,2,ok
+motorway,build,52,171,52,173,4,ok
+motorway,remove,52,172,52,173,4,ok
+motorway,try,road,52,173,52,172,refused,... a bend needs a straight motorway tile between it and a road
+motorway,build,56,171,56,171,2,ok
+motorway,try,road,57,171,59,171,ok
+motorway,build,56,173,56,171,1,refused,... a bend needs a straight motorway tile between it and a road
+motorway,info,49,171,type,MWAY,bits,10,drd,1,rcows,1,kind,straight,flow,2,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,try,waypoint,49,171,49,171,ok
+motorway,info,49,171,type,MWAY,bits,10,drd,1,rcows,1,kind,waypoint,flow,2,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,build,48,171,51,171,2,refused,already built
+motorway,remove,48,171,50,171,2,refused,... a waypoint stands on this motorway. Remove it first
+motorway,try,waypointremove,49,171,49,171,ok
+motorway,info,49,171,type,MWAY,bits,10,drd,1,rcows,1,kind,straight,flow,2,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,build,76,155,76,165,4,ok
+motorway,build,75,165,75,155,1,ok
+motorway,try,roadbridge,74,164,77,164,ok
+motorway,try,waypoint,75,164,75,164,refused,... a motorway waypoint's sign gantry can't stand under a bridge
+motorway,try,waypoint,76,156,76,156,ok
+motorway,try,roadbridge,74,156,77,156,refused,... a motorway waypoint's sign gantry can't stand under a bridge
+motorway,try,waypoint,75,159,75,159,ok
+motorway,try,waypointremove,75,159,75,159,ok
+motorway,remove,75,160,75,158,1,ok
+motorway,build,75,160,75,158,1,ok
+motorway,build,72,167,76,167,2,ok
+motorway,build,76,167,76,170,4,ok
+motorway,remove,76,168,76,170,4,ok
+motorway,build,76,169,76,168,1,refused,... this side's traffic runs the other way. Drag the way it runs
+motorway,build,76,168,76,170,4,ok
+motorway,build,61,174,63,174,2,ok
+motorway,build,71,174,67,174,8,ok
+motorway,bridge,64,174,66,174,refused,... the motorway at either end runs opposite ways
+motorway,try,stub,78,159,79,159,ok
+motorway,tunnel,77,159,refused,... a motorway tunnel opens only onto motorway
+motorway,build,79,160,78,160,8,ok
+motorway,build,70,160,72,160,2,ok
+motorway,tunnel,77,160,refused,... the motorway at either end runs opposite ways
+motorway,tunnel,77,161,ok
+motorway,try,road,79,161,78,161,refused,... a motorway tunnel opens only onto motorway
+motorway,try,stop,78,161,79,161,refused,... a motorway tunnel opens only onto motorway
+motorway,build,78,166,78,170,4,ok
+motorway,build,79,166,79,170,4,ok
+motorway,try,road,78,168,79,168,refused,... join two motorway sides with the motorway tool
+motorway,build,61,172,69,172,2,ok
+motorway,build,65,170,65,172,4,ok
+motorway,info,65,172,type,MWAY,bits,11,drd,0,rcows,5,kind,merge,flow,2,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,try,clear,65,171,65,171,ok
+motorway,info,65,172,type,MWAY,bits,10,drd,1,rcows,1,kind,straight,flow,2,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,build,74,174,78,174,2,ok
+motorway,build,78,173,74,173,8,ok
+motorway,build,76,174,76,173,1,refused,... a ramp can't join across the median
+motorway,try,roaddepot,60,168,61,168,refused,... a motorway needs flat land where it ends at a road
+motorway,try,roadbridge,57,168,60,168,refused,... a motorway needs flat land where it ends at a road
+motorway,build,56,154,56,155,4,refused,... a ramp can't join across the median
+motorway,tunnel,52,194,ok
+motorway,build,50,194,60,194,2,ok
+motorway,try,road,56,193,56,194,refused,... too close to a motorway bridge head or tunnel mouth. Keep ramps, merges, splits, ends and bends 3 tiles away
+motorway,try,road,57,193,57,194,ok
+motorway,build,50,192,50,194,4,refused,... too close to a motorway bridge head or tunnel mouth. Keep ramps, merges, splits, ends and bends 3 tiles away
+motorway,try,road,49,194,50,194,refused,... too close to a motorway bridge head or tunnel mouth. Keep ramps, merges, splits, ends and bends 3 tiles away
+motorway,build,55,195,60,195,2,ok
+motorway,try,road,56,196,56,195,ok
+motorway,tunnel,54,195,refused,... too close to a motorway bridge head or tunnel mouth. Keep ramps, merges, splits, ends and bends 3 tiles away
+motorway,tunnel,68,197,ok
+motorway,build,68,194,68,204,4,ok
+motorway,try,road,69,201,68,201,refused,... too close to a motorway bridge head or tunnel mouth. Keep ramps, merges, splits, ends and bends 3 tiles away
+motorway,try,townroad,68,205,68,204,refused,... towns and public roads never join a motorway
+motorway,try,road,68,205,68,204,ok
+motorway,build,68,204,70,204,2,refused,... a road joins the motorway here. Remove it before turning the motorway
+motorway,build,70,194,78,194,2,ok
+motorway,build,74,197,74,194,1,ok
+motorway,info,74,194,type,MWAY,bits,14,drd,0,rcows,7,kind,merge,flow,2,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,remove,74,197,74,195,1,ok
+motorway,info,74,194,type,MWAY,bits,10,drd,1,rcows,1,kind,straight,flow,2,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,build,46,200,48,200,2,ok
+motorway,bridge,49,200,54,200,ok
+motorway,build,55,200,60,200,2,ok
+motorway,try,road,57,202,57,200,ok
+motorway,build,61,206,57,206,8,ok
+motorway,bridge,56,206,52,206,ok
+motorway,build,51,206,46,206,8,ok
+motorway,build,78,196,78,199,4,ok
+motorway,bridge,78,200,78,204,ok
+motorway,build,78,205,78,207,4,ok
+motorway,build,77,207,77,205,1,ok
+motorway,bridge,77,204,77,200,ok
+motorway,build,77,199,77,196,1,ok
+motorway,build,64,194,64,196,4,ok
+motorway,bridge,64,197,64,202,ok
+motorway,build,64,203,64,206,4,ok
+motorway,try,road,62,205,64,205,ok
+motorway,info,48,200,type,MWAY,bits,10,drd,1,rcows,1,kind,straight,flow,2,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,56,200,type,MWAY,bits,10,drd,1,rcows,1,kind,straight,flow,2,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,64,196,type,MWAY,bits,5,drd,2,rcows,2,kind,straight,flow,1,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,64,204,type,MWAY,bits,5,drd,2,rcows,2,kind,straight,flow,1,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,76,157,type,MWAY,bits,5,drd,2,rcows,2,kind,straight,flow,1,median,1,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,75,157,type,MWAY,bits,5,drd,1,rcows,1,kind,straight,flow,3,median,4,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,76,162,type,MWAY,bits,5,drd,2,rcows,2,kind,straight,flow,1,median,1,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,75,162,type,MWAY,bits,5,drd,1,rcows,1,kind,straight,flow,3,median,4,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,58,154,type,MWAY,bits,12,drd,0,rcows,2,kind,bend,flow,255,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,61,166,type,MWAY,bits,10,drd,1,rcows,1,kind,straight,flow,2,median,2,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,61,167,type,MWAY,bits,10,drd,2,rcows,2,kind,straight,flow,0,median,10,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,60,166,type,MWAY,bits,10,drd,1,rcows,1,kind,straight,flow,2,median,2,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,52,171,type,MWAY,bits,12,drd,0,rcows,0,kind,bend,flow,255,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,57,136,type,MWAY,bits,11,drd,0,rcows,4,kind,ramp,flow,2,median,2,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,56,137,type,MWAY,bits,14,drd,0,rcows,4,kind,ramp,flow,0,median,8,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,73,146,type,MWAY,bits,7,drd,0,rcows,4,kind,ramp,flow,1,median,1,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,72,146,type,MWAY,bits,13,drd,0,rcows,4,kind,ramp,flow,3,median,4,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,63,143,type,MWAY,bits,14,drd,0,rcows,4,kind,ramp,flow,0,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,60,137,type,MWAY,bits,14,drd,0,rcows,5,kind,merge,flow,0,median,8,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,66,140,type,MWAY,bits,14,drd,0,rcows,4,kind,split,flow,0,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,66,143,type,MWAY,bits,9,drd,0,rcows,2,kind,bend,flow,255,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,60,143,type,MWAY,bits,3,drd,0,rcows,1,kind,bend,flow,255,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,73,136,type,MWAY,bits,12,drd,0,rcows,2,kind,bend,flow,255,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,72,137,type,MWAY,bits,12,drd,0,rcows,1,kind,bend,flow,255,median,12,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,69,137,type,MWAY,bits,6,drd,0,rcows,2,kind,bend,flow,255,median,8,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,69,140,type,MWAY,bits,9,drd,0,rcows,2,kind,bend,flow,255,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,63,140,type,MWAY,bits,3,drd,0,rcows,1,kind,bend,flow,255,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,63,137,type,MWAY,bits,12,drd,0,rcows,1,kind,bend,flow,255,median,8,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,51,136,type,MWAY,bits,8,drd,0,rcows,1,kind,tunnel,flow,2,median,2,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,53,136,type,MWAY,bits,2,drd,0,rcows,1,kind,tunnel,flow,2,median,2,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,53,137,type,MWAY,bits,2,drd,0,rcows,2,kind,tunnel,flow,0,median,8,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,51,137,type,MWAY,bits,8,drd,0,rcows,2,kind,tunnel,flow,0,median,8,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,73,141,type,MWAY,bits,1,drd,2,rcows,2,kind,bridge,flow,1,median,1,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,72,143,type,MWAY,bits,4,drd,1,rcows,1,kind,bridge,flow,3,median,4,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,62,136,type,MWAY,bits,10,drd,1,rcows,1,kind,straight,flow,2,median,2,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,63,136,type,MWAY,bits,10,drd,1,rcows,1,kind,straight,flow,2,median,2,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,64,136,type,MWAY,bits,10,drd,1,rcows,1,kind,straight,flow,2,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,68,136,type,MWAY,bits,10,drd,1,rcows,1,kind,straight,flow,2,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,69,136,type,MWAY,bits,10,drd,1,rcows,1,kind,straight,flow,2,median,2,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,48,136,type,MWAY,bits,10,drd,1,rcows,1,kind,straight,flow,2,median,2,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,66,136,type,MWAY,bits,10,drd,1,rcows,1,kind,waypoint,flow,2,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,72,139,type,MWAY,bits,5,drd,1,rcows,1,kind,waypoint,flow,3,median,4,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,56,182,type,MWAY,bits,14,drd,0,rcows,6,kind,ramp,flow,2,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,60,182,type,MWAY,bits,14,drd,0,rcows,6,kind,ramp,flow,2,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,56,184,type,MWAY,bits,11,drd,0,rcows,6,kind,ramp,flow,0,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,60,184,type,MWAY,bits,11,drd,0,rcows,6,kind,ramp,flow,0,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,68,182,type,MWAY,bits,14,drd,0,rcows,6,kind,split,flow,2,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,68,183,type,MWAY,bits,5,drd,2,rcows,2,kind,straight,flow,1,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,68,184,type,MWAY,bits,11,drd,0,rcows,7,kind,merge,flow,0,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,64,182,type,MWAY,bits,11,drd,0,rcows,4,kind,ramp,flow,2,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,52,184,type,MWAY,bits,14,drd,0,rcows,4,kind,ramp,flow,0,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,56,189,type,MWAY,bits,14,drd,0,rcows,4,kind,ramp,flow,0,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,info,60,191,type,MWAY,bits,11,drd,0,rcows,4,kind,ramp,flow,2,median,0,peel,none,crosswalks,0,drawn,0,walk,blocked arms 0 edges 0
+motorway,try,road,74,140,73,140,refused,... too close to a motorway bridge head or tunnel mouth. Keep ramps, merges, splits, ends and bends 3 tiles away
+motorway,try,road,64,183,64,182,refused,... a motorway tile takes a road on one edge only
+motorway,build,64,183,64,182,1,refused,... a motorway tile takes a road on one edge only

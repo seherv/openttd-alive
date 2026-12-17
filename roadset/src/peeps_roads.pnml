@@ -1,0 +1,10 @@
+grf {
+	grfid: "OAI\03";
+	name: string(STR_GRF_NAME);
+	desc: string(STR_GRF_DESC);
+	version: 7;
+	min_compatible_version: 1;
+}
+
+#include "junction_sprites.pnml"
+#include "roadtypes.pnml"

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One demand rule</title>
+<style>
+  :root {
+    --ground: #23272d; --panel: #2c3138; --edge: #3d434c; --text: #d9d5cd; --muted: #9aa1a9;
+    --cargo: #d9a441; --demand: #5fa8d3; --works: #8cbf6a; --partly: #ab9dd8; --nothing: #d67c7c; --idle: #8a9098;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px 18px 24px; background: var(--ground); color: var(--text);
+         font: 12.5px/1.4 system-ui, sans-serif; }
+  h2 { font-size: 13.5px; font-weight: 650; margin: 18px 0 6px; color: #ece8e0; }
+  h2:first-child { margin-top: 0; }
+  .sub { color: var(--muted); margin: 0 0 8px; }
+  .panel { background: var(--panel); border: 1px solid var(--edge); border-radius: 6px; padding: 10px 12px; }
+  svg text { font-family: system-ui, sans-serif; }
+  .legend { display: flex; gap: 18px; color: var(--muted); margin-top: 6px; }
+  .legend span::before { content: ""; display: inline-block; width: 18px; height: 3px; margin-right: 6px;
+                         vertical-align: middle; background: var(--c); }
+  .formula { margin-top: 8px; padding: 6px 10px; border-left: 3px solid var(--demand); background: #262b31; }
+  .formula b { color: #ece8e0; font-weight: 600; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .card { background: var(--panel); border: 1px solid var(--edge); border-left: 3px solid var(--c);
+          border-radius: 5px; padding: 7px 10px; }
+  .card .head { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; color: #ece8e0; }
+  .card .tag { font-weight: 600; font-size: 11.5px; color: var(--c); white-space: nowrap; }
+  .card .chain { color: var(--cargo); font-size: 11.5px; margin: 2px 0 3px; }
+  .card p { margin: 0; color: var(--muted); }
+  .works { --c: var(--works); } .partly { --c: var(--partly); } .nothing { --c: var(--nothing); }
+  .days { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 8px; margin: 3px 0; }
+  .row .bar { height: 14px; border-radius: 3px; background: var(--c, #5b626c); color: #1d2125;
+              font-size: 11px; font-weight: 600; padding-left: 5px; line-height: 14px; }
+  .row .what { color: var(--muted); font-size: 11.5px; }
+  .row .name { text-align: right; }
+  .note { color: var(--muted); margin-top: 6px; }
+</style>
+</head>
+<body>
+
+<h2>How the numbers flow</h2>
+<p class="sub">Demand starts with people and moves up the lines. Cargo moves down them. Example: one town of 10,000 people.</p>
+<div class="panel">
+<svg viewBox="0 0 960 250" width="100%">
+  <defs>
+    <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d9a441"/></marker>
+    <marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5fa8d3"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a9098"/></marker>
+    <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8cbf6a"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d67c7c"/></marker>
+    <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ab9dd8"/></marker>
+  </defs>
+  <g font-size="12.5" fill="#d9d5cd">
+    <!-- cargo arrows, left to right -->
+    <line x1="212" y1="40" x2="262" y2="40" stroke="#d9a441" stroke-width="2" marker-end="url(#ac)"/>
+    <text x="237" y="30" text-anchor="middle" fill="#d9a441" font-size="11.5">grain</text>
+    <line x1="452" y1="40" x2="502" y2="40" stroke="#d9a441" stroke-width="2" marker-end="url(#ac)"/>
+    <text x="477" y="30" text-anchor="middle" fill="#d9a441" font-size="11.5">bread</text>
+    <line x1="692" y1="40" x2="742" y2="40" stroke="#d9a441" stroke-width="2" marker-end="url(#ac)"/>
+    <text x="717" y="30" text-anchor="middle" fill="#d9a441" font-size="11.5">sold</text>
+
+    <!-- nodes -->
+    <rect x="20" y="14" width="190" height="132" rx="5" fill="#262b31" stroke="#3d434c"/>
+    <text x="32" y="36" font-weight="650" fill="#ece8e0">Farm</text>
+    <text x="32" y="60" fill="#9aa1a9">crew could make 30 t</text>
+    <text x="32" y="78">makes only what's asked</text>
+    <text x="32" y="96" fill="#9aa1a9">keeps 2 days ready</text>
+    <text x="32" y="114" fill="#9aa1a9">for a new line's first truck</text>
+
+    <rect x="264" y="14" width="186" height="132" rx="5" fill="#262b31" stroke="#3d434c"/>
+    <text x="276" y="36" font-weight="650" fill="#ece8e0">Bakery</text>
+    <text x="276" y="60">buyers need 2.5 t bread</text>
+    <text x="276" y="78" fill="#9aa1a9">= 2.5 t grain, 1 to 1</text>
+    <text x="276" y="96">keeps 14 days: 35 t</text>
+    <text x="276" y="114" fill="#9aa1a9">room 52 t, two loads</text>
+
+    <rect x="504" y="14" width="186" height="132" rx="5" fill="#262b31" stroke="#3d434c"/>
+    <text x="516" y="36" font-weight="650" fill="#ece8e0">Store</text>
+    <text x="516" y="60">shoppers use 2.5 t</text>
+    <text x="516" y="78">keeps 3 days: 7.5 t</text>
+    <text x="516" y="96" fill="#9aa1a9">bread is fresh</text>
+
+    <rect x="744" y="14" width="196" height="132" rx="5" fill="#262b31" stroke="#3d434c"/>
+    <text x="756" y="36" font-weight="650" fill="#ece8e0">Town</text>
+    <text x="756" y="60">10,000 people</text>
+    <text x="756" y="78" fill="#9aa1a9">250 g of bread each</text>
+    <text x="756" y="96">= 2.5 t a day</text>
+
+    <!-- demand arrows, right to left -->
+    <path d="M800 148 V188 H650 V150" fill="none" stroke="#5fa8d3" stroke-width="2" marker-end="url(#ad)"/>
+    <text x="725" y="206" text-anchor="middle" fill="#5fa8d3">2.5 t a day</text>
+    <path d="M560 148 V188 H410 V150" fill="none" stroke="#5fa8d3" stroke-width="2" marker-end="url(#ad)"/>
+    <text x="485" y="206" text-anchor="middle" fill="#5fa8d3">2.5 t a day</text>
+    <path d="M320 148 V188 H150 V150" fill="none" stroke="#5fa8d3" stroke-width="2" marker-end="url(#ad)"/>
+    <text x="235" y="206" text-anchor="middle" fill="#5fa8d3">5 t a day while filling</text>
+    <text x="235" y="223" text-anchor="middle" fill="#5fa8d3">2.5 t once it holds 35 t</text>
+  </g>
+</svg>
+<div class="legend"><span style="--c: var(--cargo)">cargo</span><span style="--c: var(--demand)">demand, updated every hour</span></div>
+<div class="formula"><b>need</b> = what its buyers need + (days of stock to keep × that − stock now) ÷ days.
+  A store's buyers are its shoppers, a power station's are its towns, a factory's are whoever its lines reach.</div>
+</div>
+
+<h2>States of a factory</h2>
+<div class="panel">
+<svg viewBox="0 0 960 330" width="100%">
+  <g font-size="12.5" fill="#d9d5cd">
+    <line x1="222" y1="112" x2="378" y2="112" stroke="#5fa8d3" stroke-width="2" marker-end="url(#ad)"/>
+    <text x="300" y="100" text-anchor="middle" fill="#9aa1a9" font-size="11.5">a line takes its</text>
+    <text x="300" y="130" text-anchor="middle" fill="#9aa1a9" font-size="11.5">product to a buyer</text>
+
+    <line x1="582" y1="100" x2="738" y2="100" stroke="#8cbf6a" stroke-width="2" marker-end="url(#aw)"/>
+    <text x="660" y="90" text-anchor="middle" fill="#9aa1a9" font-size="11.5">stock reaches its days</text>
+    <line x1="738" y1="126" x2="582" y2="126" stroke="#5fa8d3" stroke-width="2" marker-end="url(#ad)"/>
+    <text x="660" y="146" text-anchor="middle" fill="#9aa1a9" font-size="11.5">buyers need more</text>
+
+    <path d="M840 72 V34 H120 V70" fill="none" stroke="#8a9098" stroke-width="2" marker-end="url(#ag)"/>
+    <text x="480" y="26" text-anchor="middle" fill="#9aa1a9" font-size="11.5">its last buyer's line closes, or its buyers need none (from any state)</text>
+
+    <line x1="460" y1="156" x2="460" y2="232" stroke="#d67c7c" stroke-width="2" marker-end="url(#ar)"/>
+    <text x="450" y="190" text-anchor="end" fill="#9aa1a9" font-size="11.5">no input comes,</text>
+    <text x="450" y="205" text-anchor="end" fill="#9aa1a9" font-size="11.5">stock runs out</text>
+    <line x1="500" y1="232" x2="500" y2="156" stroke="#5fa8d3" stroke-width="2" marker-end="url(#ad)"/>
+    <text x="510" y="198" fill="#9aa1a9" font-size="11.5">input arrives</text>
+
+    <line x1="820" y1="156" x2="820" y2="232" stroke="#ab9dd8" stroke-width="2" marker-end="url(#ap)"/>
+    <text x="810" y="190" text-anchor="end" fill="#9aa1a9" font-size="11.5">a delivery</text>
+    <text x="810" y="205" text-anchor="end" fill="#9aa1a9" font-size="11.5">fills the room</text>
+    <line x1="860" y1="232" x2="860" y2="156" stroke="#8cbf6a" stroke-width="2" marker-end="url(#aw)"/>
+    <text x="870" y="190" fill="#9aa1a9" font-size="11.5">worked down</text>
+    <text x="870" y="205" fill="#9aa1a9" font-size="11.5">to half</text>
+
+    <rect x="20" y="74" width="200" height="80" rx="6" fill="#262b31" stroke="#8a9098" stroke-width="1.5"/>
+    <text x="32" y="96" font-weight="650" fill="#8a9098">No buyer</text>
+    <text x="32" y="116">asks 0, makes 0</text>
+    <text x="32" y="134" fill="#9aa1a9">trucks keep their load</text>
+
+    <rect x="380" y="74" width="200" height="80" rx="6" fill="#262b31" stroke="#5fa8d3" stroke-width="1.5"/>
+    <text x="392" y="96" font-weight="650" fill="#5fa8d3">Filling</text>
+    <text x="392" y="116">asks buyers' need + refill</text>
+    <text x="392" y="134" fill="#9aa1a9">makes what buyers need</text>
+
+    <rect x="740" y="74" width="200" height="80" rx="6" fill="#262b31" stroke="#8cbf6a" stroke-width="1.5"/>
+    <text x="752" y="96" font-weight="650" fill="#8cbf6a">Steady</text>
+    <text x="752" y="116">asks what its buyers need</text>
+    <text x="752" y="134" fill="#9aa1a9">and makes the same</text>
+
+    <rect x="380" y="234" width="200" height="80" rx="6" fill="#262b31" stroke="#d67c7c" stroke-width="1.5"/>
+    <text x="392" y="256" font-weight="650" fill="#d67c7c">Starved</text>
+    <text x="392" y="276">asks the same, makes 0</text>
+    <text x="392" y="294" fill="#9aa1a9">"no grain delivered"</text>
+
+    <rect x="740" y="234" width="200" height="80" rx="6" fill="#262b31" stroke="#ab9dd8" stroke-width="1.5"/>
+    <text x="752" y="256" font-weight="650" fill="#ab9dd8">Full</text>
+    <text x="752" y="276">intake closed</text>
+    <text x="752" y="294" fill="#9aa1a9">"Holding grain, bakery is full"</text>
+  </g>
+</svg>
+<div class="note">A size-limited type (dairy, steel mill...) never asks past its limit, in any state. The other buyers on its lines take the rest.</div>
+</div>
+
+<h2>States of a farm or mine</h2>
+<div class="panel">
+<svg viewBox="0 0 960 120" width="100%">
+  <g font-size="12.5" fill="#d9d5cd">
+    <line x1="222" y1="50" x2="378" y2="50" stroke="#5fa8d3" stroke-width="2" marker-end="url(#ad)"/>
+    <text x="300" y="40" text-anchor="middle" fill="#9aa1a9" font-size="11.5">a buyer on its line asks</text>
+    <line x1="378" y1="76" x2="222" y2="76" stroke="#8a9098" stroke-width="2" marker-end="url(#ag)"/>
+    <text x="300" y="96" text-anchor="middle" fill="#9aa1a9" font-size="11.5">buyers need none</text>
+
+    <line x1="582" y1="50" x2="738" y2="50" stroke="#d67c7c" stroke-width="2" marker-end="url(#ar)"/>
+    <text x="660" y="40" text-anchor="middle" fill="#9aa1a9" font-size="11.5">buyers ask more</text>
+    <line x1="738" y1="76" x2="582" y2="76" stroke="#8cbf6a" stroke-width="2" marker-end="url(#aw)"/>
+    <text x="660" y="96" text-anchor="middle" fill="#9aa1a9" font-size="11.5">more crew, or asks drop</text>
+
+    <rect x="20" y="22" width="200" height="80" rx="6" fill="#262b31" stroke="#8a9098" stroke-width="1.5"/>
+    <text x="32" y="44" font-weight="650" fill="#8a9098">Idle</text>
+    <text x="32" y="64">keeps 2 days ready</text>
+    <text x="32" y="82" fill="#9aa1a9">"no buyer in reach"</text>
+
+    <rect x="380" y="22" width="200" height="80" rx="6" fill="#262b31" stroke="#8cbf6a" stroke-width="1.5"/>
+    <text x="392" y="44" font-weight="650" fill="#8cbf6a">Making to order</text>
+    <text x="392" y="64">makes what its buyers ask</text>
+    <text x="392" y="82" fill="#9aa1a9">"1,200 of 2,800 t a day"</text>
+
+    <rect x="740" y="22" width="200" height="80" rx="6" fill="#262b31" stroke="#d67c7c" stroke-width="1.5"/>
+    <text x="752" y="44" font-weight="650" fill="#d67c7c">At crew limit</text>
+    <text x="752" y="64">makes all its crew can</text>
+    <text x="752" y="82" fill="#9aa1a9">other suppliers take the rest</text>
+  </g>
+</svg>
+</div>
+
+<h2>What happens with each kind of line</h2>
+<div class="cards">
+  <div class="card nothing"><div class="head">Grain line only<span class="tag">earns nothing</span></div>
+    <div class="chain">farm → bakery, no bread line</div>
+    <p>The first truck takes the farm's 2 days. The bakery has no buyers, so no room, and the truck keeps its grain.</p></div>
+  <div class="card works"><div class="head">Bread line first<span class="tag">works</span></div>
+    <div class="chain">bakery → stores, then farm → bakery</div>
+    <p>The bakery starts asking within the hour. The grain line then runs full from its first trip.</p></div>
+  <div class="card works"><div class="head">Coal to power<span class="tag">works</span></div>
+    <div class="chain">mine → power station</div>
+    <p>One line, earns from day one. The station's towns are its buyers.</p></div>
+  <div class="card works"><div class="head">A round through towns<span class="tag">works</span></div>
+    <div class="chain">bakery → store A → store B → store C</div>
+    <p>Each store takes what it has room for. The truck comes back empty.</p></div>
+  <div class="card partly"><div class="head">Semi bigger than the store<span class="tag">partly</span></div>
+    <div class="chain">bakery ⇄ one village store</div>
+    <p>It drops what fits and takes the rest back. A van, or a round, fits better.</p></div>
+  <div class="card works"><div class="head">The towns grow<span class="tag">works</span></div>
+    <div class="chain">a second town joins the bread line</div>
+    <p>The bakery asks more within the hour, and the farm makes more.</p></div>
+  <div class="card works"><div class="head">Two bakeries, same stores<span class="tag">works</span></div>
+    <div class="chain">bakery 1 + bakery 2 → stores</div>
+    <p>They share the towns' need by what each can make. Together they never ask more than the towns eat.</p></div>
+  <div class="card partly"><div class="head">Full load, small flow<span class="tag">partly</span></div>
+    <div class="chain">village chain, semi on full load</div>
+    <p>The truck waits days at the farm. A timed line with full load off fits.</p></div>
+  <div class="card works"><div class="head">Small dairy, big city<span class="tag">works</span></div>
+    <div class="chain">dairy with a 5 t limit → city stores</div>
+    <p>It asks no more than its limit. Other dairies on the line get the rest.</p></div>
+</div>
+
+<h2>Stock lengths</h2>
+<div class="days">
+  <div class="panel">
+    <div style="font-weight:600; margin-bottom:4px">Today: by building, 5 different lengths</div>
+    <div class="row"><span class="name">store shelves</span><div class="bar" style="width:14%">2</div></div>
+    <div class="row"><span class="name">fresh, sized factory</span><div class="bar" style="width:21%">3</div></div>
+    <div class="row"><span class="name">builders' yard</span><div class="bar" style="width:50%">7</div></div>
+    <div class="row"><span class="name">restaurant kitchen</span><div class="bar" style="width:50%">7</div></div>
+    <div class="row"><span class="name">factory</span><div class="bar" style="width:57%">8</div></div>
+    <div class="row"><span class="name">power station</span><div class="bar" style="width:57%">8</div></div>
+    <div class="row"><span class="name">platform</span><div class="bar" style="width:100%">14</div></div>
+  </div>
+  <div class="panel">
+    <div style="font-weight:600; margin-bottom:4px">Proposed: by cargo, the same at every building</div>
+    <div class="row"><span class="name">fresh</span><div class="bar" style="width:21%; --c: var(--works)">3</div></div>
+    <div class="row"><span class="name"></span><span class="what">milk, eggs, vegetables, fish, dairy, meat, bugos, bread, livestock</span></div>
+    <div class="row"><span class="name">made goods</span><div class="bar" style="width:50%; --c: var(--works)">7</div></div>
+    <div class="row"><span class="name"></span><span class="what">goods, clothing, furniture, medicine, glass, steel, plastics, textiles</span></div>
+    <div class="row"><span class="name">bulk</span><div class="bar" style="width:100%; --c: var(--works)">14</div></div>
+    <div class="row"><span class="name"></span><span class="what">coal, ore, grain, soybeans, sand, wood, oil, fuel</span></div>
+    <div class="note">Platforms keep 14 days of everything, since supply boats are slow. Factories and power stations always have room for two loads while anyone needs it, except for an input that spoils, which has room only for its 3 days.</div>
+  </div>
+</div>
+
+</body>
+</html>

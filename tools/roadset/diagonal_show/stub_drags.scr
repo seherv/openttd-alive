@@ -1,0 +1,45 @@
+peeps_motorway try stub 40 140 40 144
+peeps_diagroad build 40 144 42 146 right
+peeps_motorway try stub 60 140 60 144
+peeps_diagroad build 62 146 60 144 right
+peeps_diagroad build 80 144 82 146 right
+peeps_diagroad build 81 145 79 147 upper
+peeps_motorway try stub 100 140 100 144
+peeps_diagroad oneway 100 144 102 146 right
+peeps_diagroad oneway 140 144 141 145 right
+peeps_diagroad oneway 140 144 138 145 upper
+peeps_diagroad oneway 161 145 160 144 right
+peeps_diagroad oneway 160 144 158 145 upper
+peeps_diagroad oneway 180 144 181 145 right
+peeps_diagroad oneway 178 145 180 144 lower
+peeps_motorway try stub 124 150 128 150
+peeps_motorway try stop 125 150
+peeps_diagroad build 121 148 123 150 left
+peeps_diagroad look 118 145 130 153 paved
+peeps_motorway try stub 40 160 40 164
+peeps_diagroad build 40 164 42 166 left
+peeps_motorway try road 60 160 60 164
+peeps_diagroad info 60 164
+peeps_diagroad build 60 164 62 166 left
+peeps_motorway try stub 80 160 80 164
+peeps_diagroad build 82 166 80 164 left
+peeps_motorway try oneway 100 160 100 165
+peeps_motorway try roadremove 100 165 100 165
+peeps_diagroad oneway 100 164 102 166 left
+peeps_motorway try oneway 120 160 120 165
+peeps_motorway try roadremove 120 165 120 165
+peeps_diagroad info 120 164
+peeps_diagroad build 120 164 122 166 left
+peeps_motorway try townroad 140 160 140 161
+peeps_motorway try townroad 140 161 140 162
+peeps_motorway try townroad 140 162 140 163
+peeps_diagroad build 140 162 142 164 left
+peeps_motorway try stub 160 160 160 166
+peeps_diagroad build 160 163 162 165 left
+peeps_motorway try townroad 180 160 180 161
+peeps_motorway try townroad 180 161 180 162
+peeps_motorway try townroad 180 162 180 163
+peeps_diagroad oneway 180 162 182 164 left
+peeps_motorway try stub 200 162 200 167
+peeps_diagroad build 200 163 202 165 left
+peeps_diagroad build 200 162 198 160 right
